@@ -1,3 +1,5 @@
+from importlib.util import find_spec as _find_spec
+
 app_name = "ekyc_india"
 app_title = "eKYC India"
 app_publisher = "hello@frappe.io"
@@ -266,6 +268,22 @@ workflow_methods = [
 		"method": "ekyc_india.ekyc_india.doctype.digio_settings.digio_settings.make_ekyc_request",
 	},
 ]
+
+# The borrower portal's KYC and eSign, chosen in Loan Origination Settings. Registered only
+# when lending ships the portal's adapters: one bad path breaks every adapter lending loads.
+try:
+	_has_portal_adapters = bool(_find_spec("lending.loan_integrations.verification"))
+except ModuleNotFoundError:
+	_has_portal_adapters = False
+
+lending_integration_adapters = (
+	[
+		"ekyc_india.integrations.digio.DigioKycAdapter",
+		"ekyc_india.integrations.digio.DigioESignAdapter",
+	]
+	if _has_portal_adapters
+	else []
+)
 
 # Fixtures
 # --------
