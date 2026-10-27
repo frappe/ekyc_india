@@ -17,7 +17,7 @@ HAS_VERIFICATION = "lending" in frappe.get_installed_apps() and bool(
 )
 
 if HAS_VERIFICATION:
-	from lending.loan_integrations.base import IntegrationError
+	from lending.loan_integrations.base import IntegrationError, RateLimited
 
 	from ekyc_india.integrations.digio import DigioAdapter, DigioESignAdapter, DigioKycAdapter
 
@@ -253,24 +253,23 @@ class TestDigio(IntegrationTestCase):
 				self.assertEqual(DigioESignAdapter().fetch({"request_id": "DID1"})["status"], status)
 
 	def test_a_failed_download_keeps_the_unsigned_letter(self):
-		session = MagicMock()
-		session.get.side_effect = requests.ConnectionError()
-
-		with patch("ekyc_india.integrations.digio.get_request_session", return_value=session):
-			self.assertIsNone(DigioESignAdapter().download({"request_id": "DID1"}))
+		for error in (requests.ConnectionError(), RateLimited("Digio is rate limiting us.")):
+			with patch.object(DigioAdapter, "request", side_effect=error):
+				self.assertIsNone(DigioESignAdapter().download({"request_id": "DID1"}))
 
 	def test_the_signed_copy_is_downloaded(self):
 		session = MagicMock()
-		session.get.return_value.content = b"%PDF-1.4 signed"
+		session.request.return_value.status_code = 200
+		session.request.return_value.content = b"%PDF-1.4 signed"
 
-		with patch("ekyc_india.integrations.digio.get_request_session", return_value=session):
+		with patch("lending.loan_integrations.base.get_request_session", return_value=session):
 			self.assertEqual(DigioESignAdapter().download({"request_id": "DID1"}), b"%PDF-1.4 signed")
 
-		self.assertEqual(session.get.call_args.kwargs["params"], {"document_id": "DID1"})
+		self.assertEqual(session.request.call_args.kwargs["params"], {"document_id": "DID1"})
+		self.assertEqual(session.request.call_args.kwargs["headers"]["Accept"], "application/pdf")
 
 	def test_a_download_that_is_not_a_pdf_keeps_the_unsigned_letter(self):
-		session = MagicMock()
-		session.get.return_value.content = b'{"message": "Document not yet completed"}'
+		not_a_pdf = MagicMock(content=b'{"message": "Document not yet completed"}')
 
-		with patch("ekyc_india.integrations.digio.get_request_session", return_value=session):
+		with patch.object(DigioAdapter, "request", return_value=not_a_pdf):
 			self.assertIsNone(DigioESignAdapter().download({"request_id": "DID1"}))

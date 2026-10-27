@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 import frappe
 import requests
-from frappe.utils import get_request_session, get_url
+from frappe.utils import get_url
 from lending.loan_integrations.base import BaseAdapter, IntegrationError
 from lending.loan_integrations.verification import ESignAdapter, KycAdapter
 
@@ -162,16 +162,15 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 		return {"status": "Pending"}
 
 	def download(self, context):
-		session = get_request_session(max_retries=0)
 		try:
-			response = session.get(
-				f"{self.get_base_url()}/v2/client/document/download",
+			response = self.request(
+				"GET",
+				"/v2/client/document/download",
+				headers={"Accept": "application/pdf"},
+				raw=True,
 				params={"document_id": context.get("request_id")},
-				headers={**self.auth_headers(), "Accept": "application/pdf"},
-				timeout=self.settings.get("timeout") or 30,
 			)
-			response.raise_for_status()
-		except requests.RequestException:
+		except (requests.RequestException, IntegrationError):
 			# The letter is signed whatever happens here, so the unsigned copy stays and staff fetch it.
 			frappe.log_error(f"Digio signed copy of {context.get('request_id')} not downloaded")
 			return None
