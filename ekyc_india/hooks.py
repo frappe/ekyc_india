@@ -154,6 +154,9 @@ doc_events = {
 	"Loan": {
 		"before_submit": "ekyc_india.kfs.loan_before_submit",
 	},
+	"Loan Mandate": {
+		"validate": "ekyc_india.digio_collect.india_rules.validate_loan_mandate",
+	},
 }
 
 # JS for the Generate KFS button on Loan Application, and for filling mutual fund prices from AMFI.
