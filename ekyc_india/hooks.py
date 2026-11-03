@@ -174,6 +174,15 @@ except ModuleNotFoundError:
 
 lending_integration_adapters = ["ekyc_india.mutual_fund.amfi.AmfiNavAdapter"] if _has_nav_adapter else []
 
+# Mandate debits through Digio Collect. Registered only when lending ships the collection adapter.
+try:
+	_has_collection_adapter = bool(_find_spec("lending.loan_integrations.collection"))
+except ModuleNotFoundError:
+	_has_collection_adapter = False
+
+if _has_collection_adapter:
+	lending_integration_adapters += ["ekyc_india.digio_collect.adapter.DigioCollectAdapter"]
+
 # Scheduled Tasks
 # ---------------
 

@@ -1,0 +1,93 @@
+# Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
+# For license information, please see license.txt
+
+from frappe.tests import UnitTestCase
+
+from ekyc_india.digio_collect import NACH, UPI, mapping
+from ekyc_india.digio_collect.tests import samples
+
+
+class TestDigioCollectMapping(UnitTestCase):
+	def test_new_nach_mandate_waits_for_the_customer(self):
+		update = mapping.mandate_update_from_response(samples.NACH_CREATE_MANDATE, NACH)
+
+		self.assertEqual(update["status"], "Pending Authorisation")
+		self.assertEqual(update["provider_mandate_id"], "ENA000000000000001TESTNACHMANDAT")
+		self.assertTrue(update["authentication_url"].startswith("https://"))
+
+	def test_nach_mandate_is_active_from_the_bank_state_not_the_top_state(self):
+		update = mapping.mandate_update_from_response(samples.NACH_GET_MANDATE_REGISTERED, NACH)
+
+		self.assertEqual(update["status"], "Active")
+		self.assertEqual(update["umrn"], "UMRN0000000000000001")
+
+	def test_upi_mandate_reads_its_own_status_field(self):
+		update = mapping.mandate_update_from_response(samples.UPI_GET_MANDATE, UPI)
+
+		self.assertEqual(update["status"], "Active")
+		self.assertEqual(update["umrn"], "UMPS000000000000001TESTUPI01@ybl")
+
+	def test_mandate_events(self):
+		accept = mapping.mandate_update_from_event("apimndt.destaccept", samples.api_mandate("ENA1"))
+		self.assertEqual(accept, {"status": "Active", "umrn": "UMRN1"})
+
+		reject = mapping.mandate_update_from_event(
+			"apimndt.destreject",
+			samples.api_mandate("ENA1", status="register_failed", code="AP21", reason="No such account"),
+		)
+		self.assertEqual(reject["status"], "Rejected")
+		self.assertEqual(reject["reject_code"], "AP21")
+		self.assertEqual(reject["reject_reason"], "No such account")
+
+		self.assertEqual(mapping.mandate_update_from_event("mndt.bankcancel", {})["status"], "Revoked")
+		self.assertEqual(
+			mapping.mandate_update_from_event(
+				"upi.mndt.autodebit.success", {"current_status": "register_success"}
+			)["status"],
+			"Active",
+		)
+		self.assertNotIn(
+			"status", mapping.mandate_update_from_event("upi.mndt.paused", {"current_status": "paused"})
+		)
+
+	def test_created_debit_is_only_sent_whatever_the_plan_status_says(self):
+		update = mapping.debit_update_from_create(samples.NACH_CREATE_DEBIT)
+
+		self.assertEqual(update["status"], "Sent")
+		self.assertEqual(update["provider_plan_id"], "NSP000000000000001TESTPLAN00001")
+		self.assertEqual(update["provider_txn_id"], "NPT000000000000001TESTNACHTXN01")
+
+	def test_debit_reads(self):
+		self.assertNotIn("status", mapping.debit_update_from_get(samples.UPI_GET_DEBIT_PROCESSING))
+
+		failed = mapping.debit_update_from_get(samples.NACH_GET_DEBIT_FAILED)
+		self.assertEqual(failed["status"], "Failed")
+		self.assertEqual(failed["failure_code"], "04")
+		self.assertEqual(failed["failure_reason"], "Balance Insufficient")
+
+	def test_debit_events(self):
+		success = mapping.debit_update_from_event(samples.nach_debit("NPT1", "payment_success", utr="UTR1"))
+		self.assertEqual(success["status"], "Collected")
+		self.assertEqual(success["utr"], "UTR1")
+		self.assertTrue(success["collected_on"])
+
+		failed = mapping.debit_update_from_event(
+			samples.nach_debit(
+				"NPT1", "payment_failed", failure_reason="B3", failure_description="Not permitted"
+			)
+		)
+		self.assertEqual((failed["failure_code"], failed["failure_reason"]), ("B3", "Not permitted"))
+
+		technical = mapping.debit_update_from_event(
+			samples.nach_debit(
+				"NPT1", "digio_technical_error", failure_reason="Error: account not maintained for utility"
+			)
+		)
+		self.assertEqual(technical["status"], "Not Sent")
+
+		self.assertNotIn(
+			"status", mapping.debit_update_from_event(samples.nach_debit("NPT1", "payment_delayed"))
+		)
+		self.assertEqual(
+			mapping.debit_update_from_event(samples.nach_debit("NPT1", "skipped"))["status"], "Cancelled"
+		)
