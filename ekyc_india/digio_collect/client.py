@@ -17,6 +17,7 @@ from frappe import _
 from frappe.utils import cint, flt, get_datetime, get_request_session, getdate, now_datetime
 
 from ekyc_india.digio_collect import NACH, UPI
+from ekyc_india.digio_collect.settings import SETTINGS, get_settings
 from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import (
 	get_api_credentials_and_url,
 	get_auth_headers,
@@ -45,15 +46,6 @@ class DigioCollectError(Exception):
 		self.body = body
 
 
-def get_settings():
-	settings = frappe.get_cached_doc("Digio Collect Settings")
-
-	if not settings.enabled:
-		frappe.throw(_("Digio Collect is not enabled in Digio Collect Settings."))
-
-	return settings
-
-
 # Mandates
 
 
@@ -68,7 +60,9 @@ def build_mandate_body(context: dict, settings) -> dict:
 	)
 
 	if not config_id:
-		frappe.throw(_("Set the {0} Corporate Config Id in Digio Collect Settings.").format(mandate_type))
+		frappe.throw(
+			_("Set the {0} Corporate Config Id in the Collect tab of Digio Settings.").format(mandate_type)
+		)
 
 	data = {
 		"customer_ref_number": context["crn"],
@@ -103,7 +97,7 @@ def build_mandate_body(context: dict, settings) -> dict:
 		"mandate_type": "CREATE",
 		"auth_mode": "API" if mandate_type == NACH else "upi",
 		"customer_identifier": context["customer_email"],
-		"notify_customer": bool(settings.notify_customer),
+		"notify_customer": bool(settings.collect_notify_customer),
 		"include_authentication_url": True,
 		"expire_in_days": cint(settings.mandate_link_expiry_days) or 2,
 		"mandate_data": data,
@@ -138,7 +132,7 @@ def create_debit(context: dict) -> dict:
 	settings = get_settings()
 
 	if not settings.corporate_account_number:
-		frappe.throw(_("Set the Corporate Account Number in Digio Collect Settings."))
+		frappe.throw(_("Set the Corporate Account Number in the Collect tab of Digio Settings."))
 
 	body = {
 		"umrn": context["umrn"],
@@ -208,7 +202,7 @@ def request(method: str, path: str, body: dict | None = None) -> dict:
 	if frappe.cache.get_value(PAUSED_KEY):
 		raise DigioCollectError(
 			_(
-				"Calls to Digio are paused after {0} failures in a row. Check the Error Log, then use Resume Calls in Digio Collect Settings."
+				"Calls to Digio are paused after {0} failures in a row. Check the Error Log, then use Resume Collect Calls in Digio Settings."
 			).format(MAX_FAILURES_IN_A_ROW)
 		)
 
@@ -262,8 +256,8 @@ def resume_calls():
 
 
 def wait_for_turn():
-	"""Keep all workers together under the per second limit set in Digio Collect Settings."""
-	limit = cint(frappe.db.get_single_value("Digio Collect Settings", "max_requests_per_second")) or 5
+	"""Keep all workers together under the per second limit set in Digio Settings."""
+	limit = cint(frappe.db.get_single_value(SETTINGS, "max_requests_per_second")) or 5
 
 	for _attempt in range(50):
 		second = int(time.time())

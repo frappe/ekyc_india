@@ -18,7 +18,7 @@ class DigioCollectAdapter(CollectionAdapter):
 	"""Frappe Lending's collection provider backed by Digio DigiCollect. Loaded only by lending."""
 
 	key = ADAPTER_KEY
-	settings_doctype = "Digio Collect Settings"
+	settings_doctype = "Digio Settings"
 
 	def target_url(self) -> str | None:
 		try:

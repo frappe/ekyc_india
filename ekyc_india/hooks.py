@@ -150,13 +150,19 @@ doc_events = {
 	"Loan Mandate": {
 		"validate": "ekyc_india.digio_collect.india_rules.validate_loan_mandate",
 	},
+	"Digio Settings": {
+		"validate": "ekyc_india.digio_collect.settings.validate_digio_settings",
+	},
 }
 
 # Read by Frappe Lending only. Without lending installed, nothing loads it.
 lending_integration_adapters = ["ekyc_india.digio_collect.adapter.DigioCollectAdapter"]
 
 # JS for the Generate KFS button on Loan Application.
-doctype_js = {"Loan Application": "public/js/loan_application.js"}
+doctype_js = {
+	"Loan Application": "public/js/loan_application.js",
+	"Digio Settings": "public/js/digio_settings_collect.js",
+}
 
 # Scheduled Tasks
 # ---------------

@@ -12,13 +12,13 @@ from ekyc_india.digio_collect import NACH, UPI, client
 
 def settings(**overrides):
 	values = {
-		"enabled": 1,
+		"collect_enabled": 1,
 		"nach_corporate_config_id": "TSE000000000000001TESTNACHCONFIG",
 		"upi_corporate_config_id": "TSE000000000000002TESTUPICONFIG0",
 		"corporate_account_number": "1111111111",
 		"management_category": "L001",
 		"mandate_link_expiry_days": 2,
-		"notify_customer": 0,
+		"collect_notify_customer": 0,
 	}
 	values.update(overrides)
 	return frappe._dict(values)
@@ -161,7 +161,7 @@ class TestDigioCollectClient(IntegrationTestCase):
 		self.assertFalse(frappe.cache.get_value(client.PAUSED_KEY))
 
 	def test_rate_limit_waits_for_the_next_second(self):
-		frappe.db.set_single_value("Digio Collect Settings", "max_requests_per_second", 1)
+		frappe.db.set_single_value("Digio Settings", "max_requests_per_second", 1)
 
 		with (
 			patch.object(client.time, "sleep") as sleep,
@@ -171,3 +171,42 @@ class TestDigioCollectClient(IntegrationTestCase):
 			client.wait_for_turn()
 
 		sleep.assert_called_once()
+
+
+class TestCollectSettingsCheck(IntegrationTestCase):
+	def settings(self, **values):
+		doc = frappe.get_doc("Digio Settings")
+		doc.update(values)
+		return doc
+
+	def test_esign_and_ekyc_saves_are_not_checked_while_collect_is_off(self):
+		from ekyc_india.digio_collect.settings import validate_digio_settings
+
+		# a value that would be refused with Collect on
+		validate_digio_settings(self.settings(collect_enabled=0, max_requests_per_second=0))
+
+	def test_collect_tab_is_checked_when_on(self):
+		from ekyc_india.digio_collect.settings import validate_digio_settings
+
+		with self.assertRaises(frappe.ValidationError):
+			validate_digio_settings(self.settings(collect_enabled=1, max_requests_per_second=11))
+
+		with self.assertRaises(frappe.ValidationError):
+			validate_digio_settings(
+				self.settings(collect_enabled=1, max_requests_per_second=5, corporate_account_number="12-34")
+			)
+
+		validate_digio_settings(
+			self.settings(collect_enabled=1, max_requests_per_second=5, corporate_account_number="1111111111")
+		)
+
+	def test_defaults_are_filled_when_collect_is_turned_on(self):
+		from ekyc_india.digio_collect.settings import validate_digio_settings
+
+		doc = self.settings(
+			collect_enabled=1, max_requests_per_second=0, mandate_link_expiry_days=0, management_category=None
+		)
+		validate_digio_settings(doc)
+
+		self.assertEqual((doc.max_requests_per_second, doc.mandate_link_expiry_days), (5, 2))
+		self.assertEqual(doc.management_category, "L001")

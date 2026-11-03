@@ -42,7 +42,7 @@ class TestDigioCollectWebhook(LendingTestSuite):
 			patcher.start()
 			self.addCleanup(patcher.stop)
 
-		frappe.db.set_single_value("Digio Collect Settings", "enabled", 1)
+		frappe.db.set_single_value("Digio Settings", "collect_enabled", 1)
 		frappe.db.set_single_value("Lending Settings", "collection_provider", ADAPTER_KEY)
 
 		self.mandate = make_mandate(self.loan.name, mandate_type="NACH")
@@ -178,7 +178,7 @@ class TestDigioCollectWebhook(LendingTestSuite):
 		collect.assert_not_called()
 
 	def test_events_are_ignored_while_collect_is_off(self):
-		frappe.db.set_single_value("Digio Collect Settings", "enabled", 0)
+		frappe.db.set_single_value("Digio Settings", "collect_enabled", 0)
 		result = receive(
 			samples.webhook("apimndt.destaccept", "api_mandate", samples.api_mandate("ENA-T1"), "WHN-H")
 		)
@@ -197,16 +197,15 @@ class TestDigioCollectAdapter(LendingTestSuite):
 
 	def setUp(self):
 		client.resume_calls()
-		settings = frappe.get_doc("Digio Collect Settings")
-		settings.update(
-			{
-				"enabled": 1,
-				"nach_corporate_config_id": "TSE000000000000001TESTNACHCONFIG",
-				"corporate_account_number": "1111111111",
-				"max_requests_per_second": 5,
-			}
-		)
-		settings.save()
+		for fieldname, value in (
+			("collect_enabled", 1),
+			("nach_corporate_config_id", "TSE000000000000001TESTNACHCONFIG"),
+			("corporate_account_number", "1111111111"),
+			("management_category", "L001"),
+			("max_requests_per_second", 5),
+		):
+			frappe.db.set_single_value("Digio Settings", fieldname, value)
+		frappe.clear_document_cache("Digio Settings", "Digio Settings")
 		frappe.db.set_single_value("Lending Settings", "collection_provider", ADAPTER_KEY)
 
 	def test_send_mandate_through_digio(self):
