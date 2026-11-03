@@ -301,6 +301,26 @@ class TestIndiaMandateRules(LendingTestSuite):
 		upi = make_mandate(self.loan.name, mandate_type="UPI Autopay", vpa="testuser@okhdfcbank")
 		self.assertEqual(upi.vpa, "testuser@okhdfcbank")
 
+	def test_setup_does_nothing_on_a_lending_without_mandates(self):
+		from ekyc_india.digio_collect import india_rules
+
+		real_exists = frappe.db.exists
+
+		def exists(doctype, *args, **kwargs):
+			if doctype == "DocType":
+				return None
+			return real_exists(doctype, *args, **kwargs)
+
+		with (
+			patch.object(frappe.db, "exists", side_effect=exists),
+			patch.object(india_rules, "make_mandate_type_a_choice") as make_choice,
+			patch.object(india_rules, "seed_nach_bounce_reasons") as seed,
+		):
+			india_rules.setup_for_lending_after_migrate()
+
+		make_choice.assert_not_called()
+		seed.assert_not_called()
+
 	def test_mandate_type_is_a_choice_and_npci_codes_are_seeded(self):
 		self.assertEqual(frappe.get_meta("Loan Mandate").get_field("mandate_type").fieldtype, "Select")
 		self.assertTrue(frappe.db.get_value("Bounce Reason", "NACH-04", "can_represent"))

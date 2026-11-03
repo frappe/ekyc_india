@@ -15,13 +15,8 @@ from frappe.utils import now_datetime
 
 from ekyc_india.digio_collect import mapping
 
-COLLECT_PREFIXES = ("mndt.", "apimndt.", "nach.", "upi.")
 MANDATE_PREFIXES = ("mndt.", "apimndt.", "upi.mndt.")
-DEBIT_PREFIXES = ("nach.debit.", "upi.nach.debit.")
-
-
-def is_collect_event(event: str) -> bool:
-	return event.startswith(COLLECT_PREFIXES)
+DEBIT_PREFIXES = ("nach.debit.", "upi.nach.debit.", "upi.debit.")
 
 
 def receive_collect_event(payload: dict):
@@ -137,6 +132,12 @@ def handle_mandate_event(event: str, payload: dict) -> dict:
 
 
 def handle_debit_event(event: str, payload: dict) -> dict:
+	if event.endswith(".reported"):
+		# A customer reported the debit as fraud and the bank holds the amount. A person must
+		# look, so nothing is changed here.
+		frappe.log_error(title="Digio debit reported by the customer", message=json.dumps(payload, indent=1))
+		return {"status": "Ignored", "note": "Reported by the customer. Needs a person."}
+
 	entity = mapping.debit_entity(payload)
 	crn = (entity.get("others") or {}).get("client_ref_id")
 
@@ -151,16 +152,5 @@ def handle_debit_event(event: str, payload: dict) -> dict:
 		return {"status": "Ignored", "note": "No Mandate Presentation was sent with this debit."}
 
 	presentation = frappe.get_doc("Mandate Presentation", name)
-	update = mapping.debit_update_from_event(entity)
-
-	if event.endswith(".reported"):
-		# A customer reported the debit as fraud. A person must look; nothing is changed.
-		frappe.log_error(title=f"Debit reported by customer: {name}", message=json.dumps(payload, indent=1))
-		return {
-			"status": "Ignored",
-			"note": "Reported by the customer. Needs a person.",
-			"reference": presentation,
-		}
-
-	presentation.apply_provider_update(update)
+	presentation.apply_provider_update(mapping.debit_update_from_event(entity))
 	return {"status": "Processed", "reference": presentation}

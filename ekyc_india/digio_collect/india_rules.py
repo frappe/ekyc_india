@@ -47,32 +47,45 @@ def validate_loan_mandate(doc, method=None):
 
 @if_lending_app_installed
 def setup_for_lending():
+	# A Frappe Lending without mandates has nothing to set up. This runs again on every migrate,
+	# so it also catches up when lending is updated after this app.
+	if not all(frappe.db.exists("DocType", doctype) for doctype in ("Loan Mandate", "Bounce Reason")):
+		return
+
 	make_mandate_type_a_choice()
 	seed_nach_bounce_reasons()
+
+
+def setup_for_lending_after_migrate():
+	try:
+		setup_for_lending()
+	except Exception:
+		# Never stop a site migration over this. It is tried again on the next migrate.
+		frappe.log_error(title="Digio Collect setup for lending failed", message=frappe.get_traceback())
 
 
 def make_mandate_type_a_choice():
 	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
-	make_property_setter(
-		"Loan Mandate", "mandate_type", "fieldtype", "Select", "Data", validate_fields_for_doctype=False
-	)
-	make_property_setter(
-		"Loan Mandate",
-		"mandate_type",
-		"options",
-		"\n".join(MANDATE_TYPES),
-		"Text",
-		validate_fields_for_doctype=False,
-	)
-	make_property_setter(
-		"Loan Mandate", "mandate_type", "default", NACH, "Text", validate_fields_for_doctype=False
-	)
+	for prop, value, property_type in (
+		("fieldtype", "Select", "Data"),
+		("options", "\n".join(MANDATE_TYPES), "Text"),
+		("default", NACH, "Text"),
+	):
+		current = frappe.db.get_value(
+			"Property Setter",
+			{"doc_type": "Loan Mandate", "field_name": "mandate_type", "property": prop},
+			"value",
+		)
+		if current != value:
+			make_property_setter(
+				"Loan Mandate", "mandate_type", prop, value, property_type, validate_fields_for_doctype=False
+			)
 
 
 def seed_nach_bounce_reasons():
 	"""NPCI NACH return codes, from Digio's error code page. Rows already there are left alone."""
-	for row in json.loads(NACH_CODES.read_text()):
+	for row in get_nach_codes():
 		name = f"{NACH}-{row['code']}"
 
 		if frappe.db.exists("Bounce Reason", name):
@@ -89,3 +102,23 @@ def seed_nach_bounce_reasons():
 				"monthly_limit": row["limit"],
 			}
 		).insert(ignore_permissions=True)
+
+
+def get_nach_codes() -> list[dict]:
+	"""The table lists a few codes twice, once as a return and once as a reject (98). The bank
+	sends only the code, so such rows are kept as one, with both names and the stricter rule."""
+	codes = {}
+
+	for row in json.loads(NACH_CODES.read_text()):
+		seen = codes.get(row["code"])
+
+		if not seen:
+			codes[row["code"]] = dict(row)
+			continue
+
+		seen["name"] = f"{seen['name']} / {row['name']}"
+		seen["type"] = seen["type"] if seen["type"] == row["type"] else "Other"
+		seen["represent"] = seen["represent"] and row["represent"]
+		seen["limit"] = min(seen["limit"], row["limit"])
+
+	return list(codes.values())

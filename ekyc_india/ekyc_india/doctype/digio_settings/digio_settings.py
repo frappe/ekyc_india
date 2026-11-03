@@ -23,7 +23,6 @@ from ekyc_india.digio_api import (
 	kfs_enforced,
 	kyc_request_body,
 )
-from ekyc_india.digio_collect.webhook import is_collect_event, receive_collect_event
 from ekyc_india.kfs import is_kfs_valid
 
 
@@ -176,7 +175,11 @@ def dispatch_webhook_event(payload):
 
 	if event in status_labels:
 		log_webhook_status(payload, event, status_labels[event])
-	elif is_collect_event(event):
+	elif event.startswith(("mndt.", "apimndt.", "nach.debit.", "upi.mndt.", "upi.nach.debit.", "upi.debit.")):
+		# Digio Collect (NACH, UPI Autopay) for Frappe Lending. Imported here so the eSign and
+		# eKYC events above never load it.
+		from ekyc_india.digio_collect.webhook import receive_collect_event
+
 		receive_collect_event(payload)
 	else:
 		frappe.log_error(title="Digio Unhandled Event", message=json.dumps(payload, indent=2))
