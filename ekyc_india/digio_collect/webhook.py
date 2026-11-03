@@ -13,7 +13,7 @@ import json
 import frappe
 from frappe.utils import now_datetime
 
-from ekyc_india.digio_collect import mapping
+from ekyc_india.digio_collect import mapping, settings
 
 MANDATE_PREFIXES = ("mndt.", "apimndt.", "upi.mndt.")
 DEBIT_PREFIXES = ("nach.debit.", "upi.nach.debit.", "upi.debit.")
@@ -95,7 +95,7 @@ def handle(event: str, payload: dict) -> dict:
 	if "lending" not in frappe.get_installed_apps():
 		return {"status": "Ignored", "note": "Frappe Lending is not installed."}
 
-	if not frappe.db.get_single_value("Digio Collect Settings", "enabled"):
+	if not settings.is_enabled():
 		return {"status": "Ignored", "note": "Digio Collect is not enabled."}
 
 	if event.startswith(MANDATE_PREFIXES):

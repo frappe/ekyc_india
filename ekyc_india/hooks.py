@@ -158,12 +158,16 @@ doc_events = {
 	"Loan Mandate": {
 		"validate": "ekyc_india.digio_collect.india_rules.validate_loan_mandate",
 	},
+	"Digio Settings": {
+		"validate": "ekyc_india.digio_collect.settings.validate_digio_settings",
+	},
 }
 
 # JS for the Generate KFS button on Loan Application, and for filling mutual fund prices from AMFI.
 doctype_js = {
 	"Loan Application": "public/js/loan_application.js",
 	"Loan Security Price Update": "public/js/loan_security_price_update.js",
+	"Digio Settings": "public/js/digio_settings_collect.js",
 }
 
 # AMFI as lending's daily NAV source, chosen in Lending Settings. Registered only when lending has
