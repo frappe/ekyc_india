@@ -230,7 +230,7 @@ def request(method: str, path: str, body: dict | None = None) -> dict:
 		)
 	except Exception as e:
 		count_failure()
-		raise DigioCollectError(_("Could not reach Digio: {0}").format(e)) from e
+		raise DigioCollectError(_("Could not reach Digio: {0}").format(str(e))) from e
 
 	if response.status_code >= 400:
 		count_failure()

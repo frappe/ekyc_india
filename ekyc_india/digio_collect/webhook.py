@@ -62,8 +62,10 @@ def entity_id(payload: dict) -> str | None:
 
 
 def process_collect_event(event_log: str):
-	# Webhooks arrive as Guest, and the work below books repayments and charges.
-	frappe.set_user("Administrator")
+	# The job runs as the user who queued it, Guest for a webhook, and the work below books
+	# repayments and charges. It is only queued after handle_webhook has checked Digio's
+	# checksum (or by a System Manager), and it is not whitelisted.
+	frappe.set_user("Administrator")  # nosemgrep: frappe-setuser
 	log = frappe.get_doc("Digio Collect Event", event_log)
 
 	if log.status != "Received":
