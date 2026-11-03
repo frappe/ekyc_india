@@ -1,0 +1,198 @@
+# Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
+# For license information, please see license.txt
+
+"""Turn Digio answers and webhook events into updates in Frappe Lending's words.
+
+Pure functions, no database, so each rule is easy to test. Field names follow what the sandbox
+really returned (2026-10-27) where it differed from Digio's published spec.
+"""
+
+from datetime import datetime
+
+from ekyc_india.digio_collect import UPI
+
+# Digio mandate state, or the bank registration state, to Loan Mandate status.
+MANDATE_STATES = {
+	"partial": "Pending Authorisation",
+	"auth_success": "Pending Registration",
+	"signed": "Pending Registration",
+	"register_success": "Active",
+	"active": "Active",
+	"auth_failed": "Failed",
+	"auth_fail": "Failed",
+	"expired": "Expired",
+	"register_failed": "Rejected",
+	"register_failure": "Rejected",
+	"rejected": "Rejected",
+	"cancelled": "Cancelled",
+	"revoked": "Revoked",
+}
+
+MANDATE_EVENTS = {
+	"apimndt.authsuccess": "Pending Registration",
+	"apimndt.authfail": "Failed",
+	"apimndt.destaccept": "Active",
+	"apimndt.destreject": "Rejected",
+	"mndt.authsuccess": "Pending Registration",
+	"mndt.authfail": "Failed",
+	"mndt.destbankaccept": "Active",
+	"mndt.destbankreject": "Rejected",
+	"mndt.npcireject": "Rejected",
+	"mndt.spobankreject": "Rejected",
+	"mndt.cancelinit": "Cancelled",
+	"mndt.bankcancel": "Revoked",
+	"upi.mndt.authsuccess": "Pending Registration",
+	"upi.mndt.authfail": "Failed",
+	"upi.mndt.register.failure": "Rejected",
+	"upi.mndt.revoked": "Revoked",
+}
+
+# Debit status (lower case; the GET answer is upper case, webhooks are lower case).
+COLLECTED = ("payment_success", "success")
+FAILED = ("payment_failed", "failed")
+NOT_SENT = ("reject_spo_bank", "digio_technical_error")
+CANCELLED = ("skipped", "cancelled")
+
+MANDATE_ENTITIES = ("api_mandate", "mandate", "upi_mandate")
+
+
+def mandate_update_from_response(response: dict, mandate_type: str) -> dict:
+	"""From create_form or a mandate GET."""
+	update = {"provider_mandate_id": response.get("id") or response.get("mandate_id")}
+
+	if response.get("authentication_url"):
+		update["authentication_url"] = response["authentication_url"]
+
+	if response.get("umrn"):
+		update["umrn"] = response["umrn"]
+
+	if mandate_type == UPI:
+		state = response.get("status") or response.get("state")
+	else:
+		# The bank's registration result sits in bank_details. The top level state stays at
+		# auth_success even after the bank has registered the mandate.
+		bank_state = (response.get("bank_details") or {}).get("state")
+		state = bank_state if bank_state in ("register_success", "register_failed") else response.get("state")
+
+	if status := MANDATE_STATES.get((state or "").lower()):
+		update["status"] = status
+
+	return compact(update)
+
+
+def mandate_entity(payload: dict) -> dict:
+	body = payload.get("payload") or {}
+	for key in MANDATE_ENTITIES:
+		if body.get(key):
+			return body[key]
+	return {}
+
+
+def mandate_update_from_event(event: str, entity: dict) -> dict:
+	update = {"umrn": entity.get("umrn")}
+	status = MANDATE_EVENTS.get(event)
+
+	# A UPI mandate is registered when its status says so, whichever event carried it.
+	if (entity.get("current_status") or "").lower() == "register_success":
+		status = "Active"
+
+	if status:
+		update["status"] = status
+
+	if status in ("Rejected", "Failed"):
+		code = entity.get("txn_reject_code") or entity.get("dest_bank_reject_code")
+		update["reject_code"] = None if code == "000" else code
+		update["reject_reason"] = (
+			entity.get("txn_reject_reason")
+			or entity.get("dest_bank_reject_reason")
+			or entity.get("npci_reject_reason")
+			or entity.get("spo_bank_reject_reason")
+		)
+
+	return compact(update)
+
+
+def debit_status(status: str | None) -> str | None:
+	status = (status or "").lower()
+
+	if status in COLLECTED:
+		return "Collected"
+	if status in FAILED:
+		return "Failed"
+	if status in NOT_SENT:
+		return "Not Sent"
+	if status in CANCELLED:
+		return "Cancelled"
+	return None
+
+
+def debit_update_from_create(response: dict) -> dict:
+	"""From a NACH or UPI scheduled/register answer. The plan status there means nothing yet."""
+	transaction = response.get("upcoming_transaction") or {}
+
+	return compact(
+		{
+			"status": "Sent",
+			"provider_plan_id": response.get("id"),
+			"provider_txn_id": transaction.get("id"),
+		}
+	)
+
+
+def debit_update_from_get(response: dict) -> dict:
+	details = response.get("details") or {}
+	status = debit_status(details.get("status")) or debit_status(response.get("state"))
+	update = {"status": status, "utr": details.get("utr")}
+
+	if status == "Failed":
+		update["failure_code"] = details.get("failure_code")
+		update["failure_reason"] = details.get("failure_reason")
+
+	if status == "Collected":
+		update["collected_on"] = parse_time(
+			response.get("settlement_date") or details.get("ready_to_process_at")
+		)
+
+	return compact(update)
+
+
+def debit_entity(payload: dict) -> dict:
+	return (payload.get("payload") or {}).get("nach_debit") or {}
+
+
+def debit_update_from_event(entity: dict) -> dict:
+	others = entity.get("others") or {}
+	status = debit_status(entity.get("status"))
+	update = {
+		"status": status,
+		"provider_plan_id": entity.get("scheduled_payment_id"),
+		"provider_txn_id": entity.get("transaction_id"),
+		"utr": others.get("utr_number"),
+	}
+
+	if status == "Failed":
+		# In a debit event failure_reason holds the return code ("04", "B3") and
+		# failure_description the words. A long failure_reason is a message, not a code.
+		reason = entity.get("failure_reason")
+		update["failure_code"] = reason if reason and len(reason) <= 6 else None
+		update["failure_reason"] = entity.get("failure_description") or reason
+
+	if status == "Collected":
+		update["collected_on"] = parse_time(entity.get("settlement_date"))
+
+	return compact(update)
+
+
+def parse_time(value):
+	"""Digio sends epoch milliseconds in webhooks and 'yyyy-mm-dd hh:mm:ss' in API answers."""
+	if not value:
+		return None
+
+	if isinstance(value, int | float):
+		return datetime.fromtimestamp(value / 1000)
+
+	return value
+
+
+def compact(update: dict) -> dict:
+	return {k: v for k, v in update.items() if v not in (None, "")}

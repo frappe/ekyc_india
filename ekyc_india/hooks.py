@@ -151,6 +151,9 @@ doc_events = {
 	},
 }
 
+# Read by Frappe Lending only. Without lending installed, nothing loads it.
+lending_integration_adapters = ["ekyc_india.digio_collect.adapter.DigioCollectAdapter"]
+
 # JS for the Generate KFS button on Loan Application.
 doctype_js = {"Loan Application": "public/js/loan_application.js"}
 
