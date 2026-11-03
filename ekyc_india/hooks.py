@@ -145,7 +145,10 @@ after_app_install = "ekyc_india.install.after_app_install"
 doc_events = {
 	"Loan Application": {
 		"before_save": "ekyc_india.kfs.loan_application_before_save",
-	}
+	},
+	"Loan Mandate": {
+		"validate": "ekyc_india.digio_collect.india_rules.validate_loan_mandate",
+	},
 }
 
 # JS for the Generate KFS button on Loan Application.
