@@ -111,6 +111,7 @@ before_uninstall = "ekyc_india.uninstall.before_uninstall"
 
 # before_app_install = "ekyc_india.utils.before_app_install"
 after_app_install = "ekyc_india.install.after_app_install"
+after_migrate = "ekyc_india.digio_collect.india_rules.setup_for_lending_after_migrate"
 
 # Integration Cleanup
 # -------------------

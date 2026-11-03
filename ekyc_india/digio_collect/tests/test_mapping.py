@@ -91,3 +91,17 @@ class TestDigioCollectMapping(UnitTestCase):
 		self.assertEqual(
 			mapping.debit_update_from_event(samples.nach_debit("NPT1", "skipped"))["status"], "Cancelled"
 		)
+
+
+class TestNachCodes(UnitTestCase):
+	def test_codes_listed_twice_become_one_row(self):
+		from ekyc_india.digio_collect.india_rules import get_nach_codes
+
+		rows = get_nach_codes()
+		codes = {row["code"]: row for row in rows}
+
+		self.assertEqual(len(codes), len(rows))
+		self.assertEqual(codes["98"]["name"], "Bank extension case / Bad item corporate user number/name")
+		self.assertEqual(codes["98"]["type"], "Other")
+		self.assertFalse(codes["98"]["represent"])
+		self.assertEqual((codes["04"]["represent"], codes["04"]["limit"]), (True, 2))

@@ -2,7 +2,13 @@
 # For license information, please see license.txt
 
 import frappe
-from lending.loan_integrations.collection import CollectionAdapter
+
+try:
+	from lending.loan_integrations.collection import CollectionAdapter
+except ImportError:
+	# A Frappe Lending without mandate collection still loads every adapter listed in hooks.
+	# Its plain base keeps that loading, and so its other adapters, working.
+	from lending.loan_integrations.base import BaseAdapter as CollectionAdapter
 
 from ekyc_india.digio_collect import ADAPTER_KEY, client, mapping
 from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import get_api_credentials_and_url
