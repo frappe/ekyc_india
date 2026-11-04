@@ -124,7 +124,7 @@ def handle_mandate_event(event: str, payload: dict) -> dict:
 		return {"status": "Ignored", "note": "No Loan Mandate has this Digio mandate id."}
 
 	update = mapping.mandate_update_from_event(event, entity)
-	mandate = frappe.get_doc("Loan Mandate", name)
+	mandate = get_locked_doc("Loan Mandate", name)
 
 	if not update:
 		return {"status": "Ignored", "note": "Nothing to change.", "reference": mandate}
@@ -153,6 +153,15 @@ def handle_debit_event(event: str, payload: dict) -> dict:
 		# For example the Rs 1 debit Digio makes itself when a UPI mandate is registered.
 		return {"status": "Ignored", "note": "No Mandate Presentation was sent with this debit."}
 
-	presentation = frappe.get_doc("Mandate Presentation", name)
+	presentation = get_locked_doc("Mandate Presentation", name)
 	presentation.apply_provider_update(mapping.debit_update_from_event(entity, event))
 	return {"status": "Processed", "reference": presentation}
+
+
+def get_locked_doc(doctype: str, name: str):
+	"""Digio sends events for one mandate or debit moments apart, and each runs in its own worker,
+	so the second one must wait for the first and then see what it saved. The commit ends this
+	transaction's snapshot, which would otherwise keep showing the old row after the lock."""
+	frappe.db.commit()  # nosemgrep
+	frappe.db.get_value(doctype, name, "modified", for_update=True)
+	return frappe.get_doc(doctype, name)
