@@ -94,6 +94,23 @@ class TestDigioCollectMapping(UnitTestCase):
 
 
 class TestUpiDebitTries(UnitTestCase):
+	def test_dates_follow_what_digio_really_set(self):
+		# From the live run on 2026-11-04: a debit asked for that day was moved to the 5th.
+		entity = samples.nach_debit("NPT1", "new")
+		entity["settlement_date"] = 1793817000000
+		self.assertEqual(mapping.debit_update_from_event(entity)["due_date"], "2026-11-05")
+
+		self.assertEqual(
+			mapping.debit_update_from_get(samples.UPI_GET_DEBIT_PROCESSING)["due_date"], "2026-10-29"
+		)
+
+		mandate = {**samples.UPI_GET_MANDATE, "first_collection_date": "2026-11-04 11:38:01"}
+		update = mapping.mandate_update_from_response(mandate, UPI)
+		self.assertEqual(update["first_collection_date"], "2026-11-04")
+
+	def test_a_digio_time_is_indian_time_on_any_server(self):
+		self.assertEqual(mapping.parse_time(1793817000000).isoformat(), "2026-11-05T00:00:00")
+
 	def test_failed_try_does_not_close_a_upi_debit(self):
 		entity = samples.nach_debit(
 			"NPT1", "payment_failed", failure_reason="U30", failure_description="Try failed"
