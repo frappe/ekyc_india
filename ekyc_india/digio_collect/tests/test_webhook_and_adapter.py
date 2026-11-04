@@ -188,6 +188,20 @@ class TestDigioCollectWebhook(LendingTestSuite):
 			frappe.db.get_value("Loan Mandate", self.mandate.name, "status"), "Pending Registration"
 		)
 
+	def test_a_locked_doc_is_read_after_the_lock(self):
+		# Two events for one mandate run in two workers. Under REPEATABLE READ the second one
+		# only sees what the first saved if its old snapshot is ended before it waits for the lock.
+		steps = []
+
+		with (
+			patch.object(frappe.db, "commit", side_effect=lambda: steps.append("commit")),
+			patch.object(frappe.db, "get_value", side_effect=lambda *a, **k: steps.append("lock")),
+			patch.object(frappe, "get_doc", side_effect=lambda *a: steps.append("read")),
+		):
+			webhook.get_locked_doc("Loan Mandate", "LMD-TEST")
+
+		self.assertEqual(steps, ["commit", "lock", "read"])
+
 
 class TestDigioCollectAdapter(LendingTestSuite):
 	@classmethod
