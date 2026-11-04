@@ -8,8 +8,13 @@ really returned (2026-10-27) where it differed from Digio's published spec.
 """
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from frappe.utils import getdate
 
 from ekyc_india.digio_collect import UPI
+
+INDIA = ZoneInfo("Asia/Kolkata")
 
 # Digio mandate state, or the bank registration state, to Loan Mandate status.
 MANDATE_STATES = {
@@ -69,6 +74,12 @@ def mandate_update_from_response(response: dict, mandate_type: str) -> dict:
 
 	if response.get("umrn"):
 		update["umrn"] = response["umrn"]
+
+	# Digio moves a past first collection date up to today, and a debit before it is refused.
+	details = response.get("mandate_details") or {}
+	update["first_collection_date"] = date_only(
+		response.get("first_collection_date") or details.get("first_collection_date")
+	)
 
 	if mandate_type == UPI:
 		state = response.get("status") or response.get("state")
@@ -146,7 +157,11 @@ def debit_update_from_create(response: dict) -> dict:
 def debit_update_from_get(response: dict) -> dict:
 	details = response.get("details") or {}
 	status = debit_status(details.get("status")) or debit_status(response.get("state"))
-	update = {"status": status, "utr": details.get("utr")}
+	update = {
+		"status": status,
+		"utr": details.get("utr"),
+		"due_date": date_only(response.get("settlement_date")),
+	}
 
 	if status == "Failed":
 		update["failure_code"] = details.get("failure_code")
@@ -172,6 +187,8 @@ def debit_update_from_event(entity: dict, event: str | None = None) -> dict:
 		"provider_plan_id": entity.get("scheduled_payment_id"),
 		"provider_txn_id": entity.get("transaction_id"),
 		"utr": others.get("utr_number"),
+		# Digio moves a debit dated today to its next run, so this can differ from what we asked.
+		"due_date": date_only(entity.get("settlement_date")),
 	}
 
 	if status == "Failed":
@@ -193,9 +210,14 @@ def parse_time(value):
 		return None
 
 	if isinstance(value, int | float):
-		return datetime.fromtimestamp(value / 1000)
+		return datetime.fromtimestamp(value / 1000, tz=INDIA).replace(tzinfo=None)
 
 	return value
+
+
+def date_only(value) -> str | None:
+	parsed = parse_time(value)
+	return getdate(parsed).isoformat() if parsed else None
 
 
 def compact(update: dict) -> dict:
