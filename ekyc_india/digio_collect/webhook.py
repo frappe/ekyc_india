@@ -154,5 +154,5 @@ def handle_debit_event(event: str, payload: dict) -> dict:
 		return {"status": "Ignored", "note": "No Mandate Presentation was sent with this debit."}
 
 	presentation = frappe.get_doc("Mandate Presentation", name)
-	presentation.apply_provider_update(mapping.debit_update_from_event(entity))
+	presentation.apply_provider_update(mapping.debit_update_from_event(entity, event))
 	return {"status": "Processed", "reference": presentation}

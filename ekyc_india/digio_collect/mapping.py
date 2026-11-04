@@ -53,6 +53,10 @@ FAILED = ("payment_failed", "failed")
 NOT_SENT = ("reject_spo_bank", "digio_technical_error")
 CANCELLED = ("skipped", "cancelled")
 
+# One try or the pre-debit notice failed, but Digio may still go on and take the money, so these
+# must not close the debit. The final result comes in its own event.
+NOT_FINAL_DEBIT_EVENTS = ("upi.nach.debit.payment.attempt.failed", "upi.nach.debit.pdn.failed")
+
 MANDATE_ENTITIES = ("api_mandate", "mandate", "upi_mandate")
 
 
@@ -160,9 +164,9 @@ def debit_entity(payload: dict) -> dict:
 	return (payload.get("payload") or {}).get("nach_debit") or {}
 
 
-def debit_update_from_event(entity: dict) -> dict:
+def debit_update_from_event(entity: dict, event: str | None = None) -> dict:
 	others = entity.get("others") or {}
-	status = debit_status(entity.get("status"))
+	status = None if event in NOT_FINAL_DEBIT_EVENTS else debit_status(entity.get("status"))
 	update = {
 		"status": status,
 		"provider_plan_id": entity.get("scheduled_payment_id"),
