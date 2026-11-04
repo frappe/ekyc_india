@@ -313,7 +313,7 @@ class TestIndiaMandateRules(LendingTestSuite):
 		with (
 			patch.object(frappe.db, "exists", side_effect=exists),
 			patch.object(india_rules, "make_mandate_type_a_choice") as make_choice,
-			patch.object(india_rules, "seed_nach_bounce_reasons") as seed,
+			patch.object(india_rules, "seed_bounce_reasons") as seed,
 		):
 			india_rules.setup_for_lending_after_migrate()
 
@@ -324,3 +324,6 @@ class TestIndiaMandateRules(LendingTestSuite):
 		self.assertEqual(frappe.get_meta("Loan Mandate").get_field("mandate_type").fieldtype, "Select")
 		self.assertTrue(frappe.db.get_value("Bounce Reason", "NACH-04", "can_represent"))
 		self.assertFalse(frappe.db.get_value("Bounce Reason", "NACH-01", "can_represent"))
+
+		self.assertTrue(frappe.db.get_value("Bounce Reason", "UPI Autopay-Z9", "can_represent"))
+		self.assertFalse(frappe.db.get_value("Bounce Reason", "UPI Autopay-B3", "can_represent"))

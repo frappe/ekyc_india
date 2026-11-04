@@ -93,6 +93,20 @@ class TestDigioCollectMapping(UnitTestCase):
 		)
 
 
+class TestUpiDebitTries(UnitTestCase):
+	def test_failed_try_does_not_close_a_upi_debit(self):
+		entity = samples.nach_debit(
+			"NPT1", "payment_failed", failure_reason="U30", failure_description="Try failed"
+		)
+
+		for event in mapping.NOT_FINAL_DEBIT_EVENTS:
+			update = mapping.debit_update_from_event(entity, event)
+			self.assertNotIn("status", update)
+			self.assertNotIn("failure_code", update)
+
+		self.assertEqual(mapping.debit_update_from_event(entity, "upi.nach.debit.failed")["status"], "Failed")
+
+
 class TestNachCodes(UnitTestCase):
 	def test_codes_listed_twice_become_one_row(self):
 		from ekyc_india.digio_collect.india_rules import get_nach_codes

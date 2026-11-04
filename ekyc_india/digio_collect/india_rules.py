@@ -16,6 +16,8 @@ ACCOUNT_NUMBER = re.compile(r"^\d{9,18}$")
 UPI_ID = re.compile(r"^[A-Za-z0-9.\-_]{2,256}@[A-Za-z][A-Za-z0-9]{1,63}$")
 
 NACH_CODES = Path(__file__).parent / "nach_return_codes.json"
+UPI_CODES = Path(__file__).parent / "upi_return_codes.json"
+UPI_INSUFFICIENT_FUNDS = "Z9"
 
 
 def validate_loan_mandate(doc, method=None):
@@ -53,7 +55,7 @@ def setup_for_lending():
 		return
 
 	make_mandate_type_a_choice()
-	seed_nach_bounce_reasons()
+	seed_bounce_reasons()
 
 
 def setup_for_lending_after_migrate():
@@ -83,25 +85,28 @@ def make_mandate_type_a_choice():
 			)
 
 
-def seed_nach_bounce_reasons():
-	"""NPCI NACH return codes, from Digio's error code page. Rows already there are left alone."""
-	for row in get_nach_codes():
-		name = f"{NACH}-{row['code']}"
+def seed_bounce_reasons():
+	"""Return codes from Digio's error code pages. Rows already there are left alone."""
+	existing = set(frappe.get_all("Bounce Reason", pluck="name"))
 
-		if frappe.db.exists("Bounce Reason", name):
-			continue
+	for rail, rows in ((NACH, get_nach_codes()), (UPI, get_upi_codes())):
+		for row in rows:
+			if f"{rail}-{row['code']}" in existing:
+				continue
 
-		frappe.get_doc(
-			{
-				"doctype": "Bounce Reason",
-				"rail": NACH,
-				"reason_code": row["code"],
-				"reason_name": row["name"],
-				"reason_type": row["type"] if row["type"] in ("Return", "Reject") else "Other",
-				"can_represent": 1 if row["represent"] else 0,
-				"monthly_limit": row["limit"],
-			}
-		).insert(ignore_permissions=True)
+			frappe.get_doc(
+				{
+					"doctype": "Bounce Reason",
+					"rail": rail,
+					"reason_code": row["code"],
+					"reason_name": row["name"][:140],
+					"reason_type": row["type"] if row["type"] in ("Return", "Reject") else "Other",
+					"can_represent": 1 if row["represent"] else 0,
+					"monthly_limit": row["limit"],
+					"levy_charge": row.get("levy", 1),
+					"description": row.get("description"),
+				}
+			).insert(ignore_permissions=True)
 
 
 def get_nach_codes() -> list[dict]:
@@ -122,3 +127,28 @@ def get_nach_codes() -> list[dict]:
 		seen["limit"] = min(seen["limit"], row["limit"])
 
 	return list(codes.values())
+
+
+def get_upi_codes() -> list[dict]:
+	"""Digio lists no re-presentation rule for UPI, so these are starting values to review.
+
+	A technical failure was not the customer's doing, so it can go again without a charge.
+	Insufficient funds goes again like NACH code 04. Other business failures wait for a person.
+	"""
+	rows = []
+
+	for row in json.loads(UPI_CODES.read_text()):
+		technical = row["type"] == "Technical"
+		rows.append(
+			{
+				"code": row["code"],
+				"name": row["name"],
+				"type": "Other",
+				"represent": technical or row["code"] == UPI_INSUFFICIENT_FUNDS,
+				"limit": 0,
+				"levy": 0 if technical else 1,
+				"description": f"{row['type']}: {row['name']}",
+			}
+		)
+
+	return rows
