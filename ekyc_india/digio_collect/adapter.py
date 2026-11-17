@@ -46,7 +46,7 @@ class DigioCollectAdapter(CollectionAdapter):
 			"Loan Mandate", {"provider_mandate_id": provider_mandate_id}, "mandate_type"
 		)
 		response = client.get_mandate(mandate_type, provider_mandate_id)
-		return {"update": mapping.mandate_update_from_response(response, mandate_type)}
+		return {"update": mapping.mandate_update_from_response(response, mandate_type), "response": response}
 
 	def create_debit(self, context: dict) -> dict:
 		response = client.create_debit(context)
@@ -65,4 +65,4 @@ class DigioCollectAdapter(CollectionAdapter):
 			"Mandate Presentation", {"provider_txn_id": provider_txn_id}, "mandate_type"
 		)
 		response = client.get_debit(mandate_type, provider_txn_id)
-		return {"update": mapping.debit_update_from_get(response)}
+		return {"update": mapping.debit_update_from_get(response), "response": response}
