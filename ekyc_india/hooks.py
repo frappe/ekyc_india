@@ -111,6 +111,7 @@ before_uninstall = "ekyc_india.uninstall.before_uninstall"
 
 # before_app_install = "ekyc_india.utils.before_app_install"
 after_app_install = "ekyc_india.install.after_app_install"
+after_migrate = "ekyc_india.digio_collect.india_rules.setup_for_lending_after_migrate"
 
 # Integration Cleanup
 # -------------------
@@ -145,11 +146,23 @@ after_app_install = "ekyc_india.install.after_app_install"
 doc_events = {
 	"Loan Application": {
 		"before_save": "ekyc_india.kfs.loan_application_before_save",
-	}
+	},
+	"Loan Mandate": {
+		"validate": "ekyc_india.digio_collect.india_rules.validate_loan_mandate",
+	},
+	"Digio Settings": {
+		"validate": "ekyc_india.digio_collect.settings.validate_digio_settings",
+	},
 }
 
+# Read by Frappe Lending only. Without lending installed, nothing loads it.
+lending_integration_adapters = ["ekyc_india.digio_collect.adapter.DigioCollectAdapter"]
+
 # JS for the Generate KFS button on Loan Application.
-doctype_js = {"Loan Application": "public/js/loan_application.js"}
+doctype_js = {
+	"Loan Application": "public/js/loan_application.js",
+	"Digio Settings": "public/js/digio_settings_collect.js",
+}
 
 # Scheduled Tasks
 # ---------------
