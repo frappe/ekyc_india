@@ -4,10 +4,12 @@
 import frappe
 
 from ekyc_india.kfs_custom_fields import remove_kfs_custom_fields
+from ekyc_india.mutual_fund.custom_fields import remove_mutual_fund_custom_fields
 
 
 def before_uninstall():
 	remove_kfs_custom_fields()
+	remove_mutual_fund_custom_fields()
 	remove_kfs_print_format()
 	remove_kfs_child_doctypes()
 
