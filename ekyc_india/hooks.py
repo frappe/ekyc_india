@@ -99,6 +99,7 @@ add_to_apps_screen = [
 
 # before_install = "ekyc_india.install.before_install"
 after_install = "ekyc_india.install.after_install"
+after_migrate = "ekyc_india.mutual_fund.custom_fields.create_mutual_fund_custom_fields"
 
 # Uninstallation
 # ------------
@@ -150,8 +151,20 @@ doc_events = {
 	}
 }
 
-# JS for the Generate KFS button on Loan Application.
-doctype_js = {"Loan Application": "public/js/loan_application.js"}
+# JS for the Generate KFS button on Loan Application, and for filling mutual fund prices from AMFI.
+doctype_js = {
+	"Loan Application": "public/js/loan_application.js",
+	"Loan Security Price Update": "public/js/loan_security_price_update.js",
+}
+
+# AMFI as lending's daily NAV source, chosen in Lending Settings. Registered only when lending has
+# the NAV adapter to subclass: one bad path breaks every adapter lending loads.
+try:
+	_has_nav_adapter = bool(_find_spec("lending.collateral.mutual_fund.registry"))
+except ModuleNotFoundError:
+	_has_nav_adapter = False
+
+lending_integration_adapters = ["ekyc_india.mutual_fund.amfi.AmfiNavAdapter"] if _has_nav_adapter else []
 
 # Scheduled Tasks
 # ---------------
@@ -276,14 +289,12 @@ try:
 except ModuleNotFoundError:
 	_has_portal_adapters = False
 
-lending_integration_adapters = (
-	[
+if _has_portal_adapters:
+	# Added to the NAV adapter above, not in its place
+	lending_integration_adapters += [
 		"ekyc_india.integrations.digio.DigioKycAdapter",
 		"ekyc_india.integrations.digio.DigioESignAdapter",
 	]
-	if _has_portal_adapters
-	else []
-)
 
 # Fixtures
 # --------
