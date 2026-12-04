@@ -89,15 +89,20 @@ def attach_file(file, doc):
 
 
 def parse_nav_file(content, price_date):
-	"""Map each scheme code to its NAV on price_date.
+	"""Map each scheme code to its NAV on price_date."""
+	return {row["scheme_code"]: row["nav"] for row in read_navs(content) if row["nav_date"] == price_date}
+
+
+def read_navs(content):
+	"""Each scheme's NAV and its date, as lending's NAV job takes them.
 
 	A scheme line is `Scheme Code;ISIN;ISIN;Scheme Name;...;NAV;Date`. Fund house and category
-	headings have no semicolons and are skipped.
+	headings have no semicolons and are skipped, and so is a scheme with no NAV.
 	"""
 	if isinstance(content, bytes):
 		content = content.decode("utf-8", errors="replace")
 
-	navs = {}
+	navs = []
 	for line in content.splitlines():
 		fields = [field.strip() for field in line.split(";")]
 		if len(fields) < 6 or not fields[0].isdigit():
@@ -107,6 +112,6 @@ def parse_nav_file(content, price_date):
 		except ValueError:
 			continue
 		nav = flt(fields[-2])
-		if nav_date == price_date and nav > 0:
-			navs[fields[0]] = nav
+		if nav > 0:
+			navs.append({"scheme_code": fields[0], "nav": nav, "nav_date": nav_date})
 	return navs

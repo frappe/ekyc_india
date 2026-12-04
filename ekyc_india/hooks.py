@@ -1,3 +1,5 @@
+from importlib.util import find_spec as _find_spec
+
 app_name = "ekyc_india"
 app_title = "eKYC India"
 app_publisher = "hello@frappe.io"
@@ -154,6 +156,15 @@ doctype_js = {
 	"Loan Application": "public/js/loan_application.js",
 	"Loan Security Price Update": "public/js/loan_security_price_update.js",
 }
+
+# AMFI as lending's daily NAV source, chosen in Lending Settings. Registered only when lending has
+# the NAV adapter to subclass: one bad path breaks every adapter lending loads.
+try:
+	_has_nav_adapter = bool(_find_spec("lending.collateral.mutual_fund.registry"))
+except ModuleNotFoundError:
+	_has_nav_adapter = False
+
+lending_integration_adapters = ["ekyc_india.mutual_fund.amfi.AmfiNavAdapter"] if _has_nav_adapter else []
 
 # Scheduled Tasks
 # ---------------
