@@ -10,6 +10,7 @@ and reads the outcome when they come back.
 import base64
 import re
 from datetime import datetime
+from typing import ClassVar
 from urllib.parse import quote
 
 import frappe
@@ -69,6 +70,16 @@ class DigioAdapter(BaseAdapter):
 
 class DigioKycAdapter(DigioAdapter, KycAdapter):
 	key = "Digio KYC"
+	# A lender on DigiLocker lends in India, so the portal names India's IDs as well as the KYC
+	labels: ClassVar[dict] = {
+		"kyc_provider": "DigiLocker",
+		"kyc_documents": "your Aadhaar and PAN",
+		"tax_id": "PAN",
+		"tax_id_placeholder": "ABCDE1234F",
+		"tax_id_source": "the Income Tax records",
+		"branch_code": "IFSC",
+		"branch_code_placeholder": "HDFC0001234",
+	}
 
 	def start(self, context):
 		identifier = signer_identifier(context)
@@ -109,7 +120,7 @@ class DigioKycAdapter(DigioAdapter, KycAdapter):
 			"name": aadhaar.get("name") or pan.get("name"),
 			"date_of_birth": digio_date(aadhaar.get("dob") or pan.get("dob")),
 			"address": address_text(aadhaar.get("current_address") or aadhaar.get("permanent_address")),
-			"pan": (pan.get("id_number") or "").strip().upper(),
+			"tax_id": (pan.get("id_number") or "").strip().upper(),
 		}
 
 

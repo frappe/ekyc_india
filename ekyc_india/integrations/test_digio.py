@@ -163,7 +163,20 @@ class TestDigio(IntegrationTestCase):
 		self.assertEqual(fetched["name"], "Ananya Rao")
 		self.assertEqual(fetched["date_of_birth"], "1991-03-14")
 		self.assertIn("Bengaluru", fetched["address"])
-		self.assertEqual(fetched["pan"], "BXRPR4821K")
+		# Under the tax ID, which the portal compares with the PAN the borrower verified
+		self.assertEqual(fetched["tax_id"], "BXRPR4821K")
+
+	def test_the_portal_names_india_ids_with_digio_kyc(self):
+		from lending.loan_integrations import verification
+		from lending.loan_integrations.adapters import register
+
+		register(DigioKycAdapter)
+		frappe.db.set_single_value("Loan Origination Settings", "kyc_adapter", DigioKycAdapter.key)
+
+		labels = verification.portal_labels()
+		self.assertEqual(
+			(labels["tax_id"], labels["kyc_provider"], labels["branch_code"]), ("PAN", "DigiLocker", "IFSC")
+		)
 
 	def test_an_approved_kyc_without_details_is_not_verified(self):
 		with patch.object(DigioAdapter, "request", return_value={"id": "KID1", "status": "approved"}):
