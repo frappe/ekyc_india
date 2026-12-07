@@ -121,7 +121,7 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 
 		self.assertRaises(frappe.ValidationError, check_kfs_before_esign, doc)
 
-		doc.reload()
+		doc.save()
 		check_kfs_before_esign(doc)
 
 		frappe.db.set_single_value("Loan Origination Settings", "enforce_kfs_before_esign", 0)
