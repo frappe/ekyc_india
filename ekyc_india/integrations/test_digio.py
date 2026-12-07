@@ -4,6 +4,7 @@
 import base64
 import importlib.util
 import unittest
+from io import BytesIO
 from unittest.mock import MagicMock, patch
 from urllib.parse import unquote
 
@@ -61,13 +62,13 @@ DOCUMENT_CREATED = {
 }
 
 
-def a_pdf() -> bytes:
+def a_pdf(width: int = 72) -> bytes:
 	from io import BytesIO
 
 	from pypdf import PdfWriter
 
 	writer = PdfWriter()
-	writer.add_blank_page(width=72, height=72)
+	writer.add_blank_page(width=width, height=72)
 	buffer = BytesIO()
 	writer.write(buffer)
 
@@ -268,6 +269,78 @@ class TestDigio(IntegrationTestCase):
 		self.assertEqual(started["request_id"], DOCUMENT_CREATED["id"])
 		self.assertIn("/gateway/login/DID", started["redirect_url"])
 		self.assertEqual(self.save_request_log.call_args.kwargs["linked_docname"], "LA-0001")
+
+	def test_esign_signs_the_kfs_with_the_letter_when_the_lender_requires_it(self):
+		frappe.db.set_single_value("Loan Origination Settings", "enforce_kfs_before_esign", 1)
+		file = frappe.get_doc(
+			{"doctype": "File", "file_name": "letter.pdf", "content": a_pdf(), "is_private": 1}
+		).insert(ignore_permissions=True)
+
+		with (
+			patch("ekyc_india.integrations.digio.kfs_blocks_esign", return_value=False),
+			patch("ekyc_india.integrations.digio.with_kfs", return_value=(b"%PDF letter+kfs", "a1b2c3")),
+			patch.object(DigioAdapter, "request", return_value=DOCUMENT_CREATED) as request,
+		):
+			DigioESignAdapter().start(
+				{
+					"file_url": file.file_url,
+					"reference": "LA-0001",
+					"signer": {"name": "Ananya Rao", "mobile": "+919845012345"},
+					"return_url": "/borrower-portal/secured-loan?step=esign",
+				}
+			)
+
+		self.assertEqual(base64.b64decode(request.call_args.kwargs["json"]["file_data"]), b"%PDF letter+kfs")
+		# The doc.signed webhook acknowledges the KFS only when the log carries its version
+		self.assertEqual(self.save_request_log.call_args.kwargs["kfs_version"], "a1b2c3")
+
+	def test_the_kfs_pages_come_before_the_letter(self):
+		from pypdf import PdfReader
+
+		from ekyc_india.integrations.digio import with_kfs
+
+		kfs_width, letter_width = 100, 72
+		with (
+			patch(
+				"ekyc_india.integrations.digio.frappe.get_doc",
+				return_value=frappe._dict(kfs_version="a1b2c3"),
+			),
+			patch("ekyc_india.integrations.digio.frappe.render_template", return_value="<p>KFS</p>"),
+			patch("ekyc_india.integrations.digio.get_pdf", return_value=a_pdf(kfs_width)),
+		):
+			merged, version = with_kfs(a_pdf(letter_width), "LA-0001")
+
+		widths = [int(page.mediabox.width) for page in PdfReader(BytesIO(merged)).pages]
+		self.assertEqual(widths, [kfs_width, letter_width])
+		self.assertEqual(version, "a1b2c3")
+
+	def test_a_signed_document_acknowledges_the_kfs_without_the_webhook(self):
+		log = frappe.get_doc(
+			{
+				"doctype": "Digio Request Log",
+				"digio_id": "DID-KFS",
+				"linked_doctype": "Loan Application",
+				"linked_docname": "LA-0001",
+				"request_type": "eSign",
+				"kfs_version": "a1b2c3",
+			}
+		)
+		log.flags.ignore_links = True
+		log.insert(ignore_permissions=True)
+		signed = {"id": "DID-KFS", "agreement_status": "completed"}
+		waiting = {**signed, "agreement_status": "requested"}
+
+		with (
+			patch("ekyc_india.integrations.digio.acknowledge_kfs_on_signed") as acknowledge,
+			patch.object(DigioAdapter, "request", side_effect=[waiting, signed]),
+		):
+			DigioESignAdapter().fetch({"request_id": "DID-KFS"})
+			acknowledge.assert_not_called()
+
+			DigioESignAdapter().fetch({"request_id": "DID-KFS"})
+
+		log = acknowledge.call_args.args[0]
+		self.assertEqual((log.linked_docname, log.kfs_version), ("LA-0001", "a1b2c3"))
 
 	def test_a_document_is_signed_once_every_party_has(self):
 		signed = {"id": "DID1", "agreement_status": "requested", "signing_parties": [{"status": "signed"}]}

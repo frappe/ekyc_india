@@ -10,20 +10,33 @@ and reads the outcome when they come back.
 import base64
 import re
 from datetime import datetime
+from io import BytesIO
 from typing import ClassVar
 from urllib.parse import quote
 
 import frappe
 import requests
 from frappe.utils import get_url
+from frappe.utils.pdf import get_pdf
 from lending.loan_integrations.base import BaseAdapter, IntegrationError
 from lending.loan_integrations.verification import ESignAdapter, KycAdapter
+from pypdf import PdfWriter
 
-from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import save_request_log
-from ekyc_india.kfs import is_kfs_valid
+from ekyc_india.digio_api import (
+	ESIGN_UPLOAD_PATH,
+	KFS_PRINT_FORMAT,
+	KYC_REQUEST_PATH,
+	esign_request_body,
+	kfs_blocks_esign,
+	kfs_enforced,
+	kyc_request_body,
+)
+from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import (
+	acknowledge_kfs_on_signed,
+	save_request_log,
+)
 
 SETTINGS = "Digio Settings"
-KYC_TEMPLATE = "DIGILOCKER_AADHAAR_PAN"
 
 # Digio's hosted page, where the borrower signs in to DigiLocker or enters the Aadhaar OTP.
 GATEWAY = {"production": "https://app.digio.in", "sandbox": "https://ext.digio.in"}
@@ -87,16 +100,15 @@ class DigioKycAdapter(DigioAdapter, KycAdapter):
 		identifier = signer_identifier(context)
 
 		return self.begin(
-			"/client/kyc/v2/request/with_template",
-			{
-				"customer_identifier": identifier,
-				"customer_name": context.get("name"),
-				"template_name": KYC_TEMPLATE,
-				"notify_customer": False,
-				"generate_access_token": True,
-				"expire_in_days": self.expiry_days(),
-				"reference_id": context.get("reference"),
-			},
+			KYC_REQUEST_PATH,
+			kyc_request_body(
+				identifier=identifier,
+				name=context.get("name"),
+				reference=context.get("reference"),
+				expire_in_days=self.expiry_days(),
+				notify=False,
+				generate_access_token=True,
+			),
 			identifier,
 			context.get("return_url"),
 			{
@@ -132,33 +144,35 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 	def start(self, context):
 		signer = context.get("signer") or {}
 		identifier = signer_identifier(signer)
-		assert_kfs_ready(context.get("reference"))
-		file = frappe.get_doc("File", {"file_url": context.get("file_url")})
+		application = context.get("reference")
+		if kfs_blocks_esign(application):
+			raise IntegrationError("Your Key Facts Statement is not ready yet. Please contact us")
+
+		content = frappe.get_doc("File", {"file_url": context.get("file_url")}).get_content()
+		kfs_version = None
+		if kfs_enforced():
+			# The doc.signed webhook marks the KFS acknowledged only for the version the borrower signed
+			content, kfs_version = with_kfs(content, application)
 
 		return self.begin(
-			"/v2/client/document/uploadpdf",
-			{
-				"signers": [
-					{
-						"identifier": identifier,
-						"name": signer.get("name"),
-						"sign_type": "aadhaar",
-						"reason": "Loan sanction letter",
-					}
-				],
-				"expire_in_days": self.expiry_days(),
-				"notify_signers": False,
-				"send_sign_link": False,
-				"generate_access_token": True,
-				"file_name": f"{context.get('reference')}.pdf",
-				"file_data": base64.b64encode(file.get_content()).decode(),
-			},
+			ESIGN_UPLOAD_PATH,
+			esign_request_body(
+				signers=[{"identifier": identifier, "name": signer.get("name")}],
+				reason="Loan sanction letter",
+				file_name=f"{application}.pdf",
+				file_data=base64.b64encode(content).decode(),
+				expire_in_days=self.expiry_days(),
+				notify=False,
+				send_sign_link=False,
+				generate_access_token=True,
+			),
 			identifier,
 			context.get("return_url"),
 			{
 				"linked_doctype": "Loan Application",
-				"linked_docname": context.get("reference"),
+				"linked_docname": application,
 				"request_type": "eSign",
+				"kfs_version": kfs_version,
 			},
 		)
 
@@ -168,6 +182,8 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 		parties = [(party.get("status") or "").lower() for party in response.get("signing_parties") or []]
 
 		if agreement == "completed" or (parties and all(status == "signed" for status in parties)):
+			# The portal finishes without Digio's doc.signed webhook, which may never be set up
+			acknowledge_signed_kfs(context.get("request_id"))
 			return {"status": "Signed", "reference": response.get("id")}
 		if agreement in ESIGN_FAILED or any(status in ESIGN_FAILED for status in parties):
 			return {"status": "Rejected"}
@@ -195,15 +211,35 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 		return response.content
 
 
-def assert_kfs_ready(application: str | None):
-	if not frappe.db.get_single_value("Loan Origination Settings", "enforce_kfs_before_esign"):
+def acknowledge_signed_kfs(request_id: str | None):
+	if not request_id:
 		return
 
-	valid_till = (
-		frappe.db.get_value("Loan Application", application, "kfs_valid_till") if application else None
+	log = frappe.db.get_value(
+		"Digio Request Log",
+		{"digio_id": request_id},
+		["linked_doctype", "linked_docname", "kfs_version"],
+		as_dict=True,
 	)
-	if not is_kfs_valid({"kfs_valid_till": valid_till}):
-		raise IntegrationError("Your Key Facts Statement is not ready yet. Please contact us")
+	if log:
+		acknowledge_kfs_on_signed(log)
+
+
+def with_kfs(letter: bytes, application: str) -> tuple[bytes, str | None]:
+	doc = frappe.get_doc("Loan Application", application)
+	template = frappe.db.get_value("Print Format", KFS_PRINT_FORMAT, "html")
+	# Rendered directly because the borrower has no print permission on their application.
+	# The template is this app's own standard KFS format, not user input.
+	kfs = get_pdf(frappe.render_template(template, {"doc": doc}))  # nosemgrep
+
+	# KFS first: RBI wants it read before the borrower executes the loan terms
+	writer = PdfWriter()
+	writer.append(BytesIO(kfs))
+	writer.append(BytesIO(letter))
+	merged = BytesIO()
+	writer.write(merged)
+
+	return merged.getvalue(), doc.kfs_version
 
 
 def signer_identifier(context: dict) -> str:
