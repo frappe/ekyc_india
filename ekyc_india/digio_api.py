@@ -1,4 +1,4 @@
-	# Copyright (c) 2026, hello@frappe.io and contributors
+# Copyright (c) 2026, hello@frappe.io and contributors
 # For license information, please see license.txt
 
 # Digio's request shapes and the KFS rule, shared by the Digio Settings workflow methods and
