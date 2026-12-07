@@ -124,6 +124,19 @@ class TestDigio(IntegrationTestCase):
 			self.save_request_log.call_args.kwargs,
 			{"linked_doctype": "Customer", "linked_docname": "C-1", "request_type": "eKYC"},
 		)
+		# The token opens the borrower's Digio page, so the log keeps everything but it
+		self.assertNotIn("access_token", self.save_request_log.call_args.args[0])
+		self.assertEqual(self.save_request_log.call_args.args[0]["id"], KYC_CREATED["id"])
+
+	def test_an_email_with_a_plus_keeps_the_link_whole(self):
+		with patch.object(DigioAdapter, "request", return_value=KYC_CREATED):
+			started = DigioKycAdapter().start(
+				{"name": "Ananya Rao", "email": "ananya+loans@example.com", "return_url": RETURN_URL}
+			)
+
+		path, query = started["redirect_url"].split("?", 1)
+		self.assertTrue(path.endswith("/ananya%2Bloans@example.com"))
+		self.assertTrue(query.startswith("token_id=GWT"))
 
 	def test_a_foreign_mobile_falls_back_to_email(self):
 		for mobile in ("+65 91234567", "12345"):

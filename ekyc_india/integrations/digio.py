@@ -47,7 +47,8 @@ class DigioAdapter(BaseAdapter):
 		transaction_id = frappe.generate_hash(length=12)
 		response = self.call("POST", path, json={**body, "transaction_id": transaction_id})
 		# Digio's webhooks find the request by this log; without one they file an unlinked log.
-		save_request_log(response, **log)
+		# Not the access token: it opens the borrower's Digio page until the request expires.
+		save_request_log({key: value for key, value in response.items() if key != "access_token"}, **log)
 
 		return {
 			"request_id": response.get("id"),
@@ -62,8 +63,9 @@ class DigioAdapter(BaseAdapter):
 		if not token:
 			raise IntegrationError("Digio did not issue an access token for this request")
 
+		# An email can carry a + or #, which would end or bend the link; the @ every email has stays
 		return (
-			f"{GATEWAY[self.environment()]}/#/gateway/login/{response['id']}/{transaction_id}/{identifier}"
+			f"{GATEWAY[self.environment()]}/#/gateway/login/{response['id']}/{transaction_id}/{quote(identifier, safe='@')}"
 			f"?token_id={token}&redirect_url={quote(get_url(return_url), safe='')}"
 		)
 
