@@ -131,6 +131,22 @@ class IntegrationTestNavFile(IntegrationTestCase):
 		with self.assertRaisesRegex(frappe.ValidationError, "Set the Price Date"):
 			read_nav_file(update.as_dict(), make_nav_file())
 
+	def test_read_needs_permission_before_it_reads_the_type(self):
+		update = make_draft_update(MF_TYPE)
+		file_name = make_nav_file(update.name)
+		new_update = frappe.new_doc("Loan Security Price Update")
+		new_update.loan_security_type = "Stock"
+		new_update.price_date = NAV_DATE
+
+		frappe.set_user(no_access_user())
+		try:
+			for doc in (update, new_update):
+				# A PermissionError, not the type-specific "not a mutual fund"
+				with self.assertRaises(frappe.PermissionError):
+					read_nav_file(doc.as_dict(), file_name)
+		finally:
+			frappe.set_user("Administrator")
+
 	def test_read_is_refused_for_a_type_that_is_not_a_mutual_fund(self):
 		update = make_draft_update("Stock")
 		with self.assertRaisesRegex(frappe.ValidationError, "not a mutual fund"):
@@ -147,6 +163,15 @@ def make_draft_update(loan_security_type):
 	)
 	update.save()
 	return update
+
+
+def no_access_user():
+	email = "nav-no-access@example.com"
+	if not frappe.db.exists("User", email):
+		frappe.get_doc({"doctype": "User", "email": email, "first_name": "No Access"}).insert(
+			ignore_permissions=True
+		)
+	return email
 
 
 def make_nav_file(price_update=None):

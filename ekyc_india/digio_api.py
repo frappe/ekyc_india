@@ -5,6 +5,7 @@
 # the portal adapters. Keep it free of lending imports: the workflow path runs without lending.
 
 import frappe
+from frappe.utils import cint, date_diff, today
 
 from ekyc_india.kfs import is_kfs_valid
 
@@ -67,6 +68,19 @@ def kfs_enforced() -> bool:
 	return "lending" in frappe.get_installed_apps() and bool(
 		frappe.db.get_single_value("Loan Origination Settings", "enforce_kfs_before_esign")
 	)
+
+
+def esign_expiry_days(application: str | None, expire_in_days: int | None) -> int | None:
+	if not (application and kfs_enforced()):
+		return expire_in_days
+
+	valid_till = frappe.db.get_value("Loan Application", application, "kfs_valid_till")
+	if not valid_till:
+		return expire_in_days
+
+	# Digio takes at least one day; a signature after kfs_valid_till does not acknowledge the KFS
+	days_left = max(date_diff(valid_till, today()), 1)
+	return min(cint(expire_in_days), days_left) if expire_in_days else days_left
 
 
 def kfs_blocks_esign(application: str | None) -> bool:

@@ -17,11 +17,13 @@ from ekyc_india.digio_api import (
 	ESIGN_UPLOAD_PATH,
 	KFS_PRINT_FORMAT,
 	KYC_REQUEST_PATH,
+	esign_expiry_days,
 	esign_request_body,
 	kfs_blocks_esign,
 	kfs_enforced,
 	kyc_request_body,
 )
+from ekyc_india.kfs import is_kfs_valid
 
 
 class DigioSettings(Document):
@@ -40,7 +42,9 @@ def make_esignature_request(doc):
 		reason="Please sign the document",
 		file_name=doc.name,
 		file_data=get_file_data_in_base64(doc.doctype, doc.name, print_format=get_esign_print_format(doc)),
-		expire_in_days=general_settings.get("expire_in_days"),
+		expire_in_days=esign_expiry_days(
+			doc.name if doc.doctype == "Loan Application" else None, general_settings.get("expire_in_days")
+		),
 		notify=general_settings.get("notify_customer"),
 		send_sign_link=general_settings.get("send_sign_link"),
 		generate_access_token=general_settings.get("generate_access_token"),
@@ -204,8 +208,11 @@ def acknowledge_kfs_on_signed(log):
 	if not log.get("kfs_version"):
 		return
 
-	current_kfs_version = frappe.db.get_value("Loan Application", log.linked_docname, "kfs_version")
-	if current_kfs_version and current_kfs_version == log.kfs_version:
+	current = frappe.db.get_value(
+		"Loan Application", log.linked_docname, ["kfs_version", "kfs_valid_till"], as_dict=True
+	)
+	# A signature after kfs_valid_till is not an acknowledgement, as acknowledge_kfs refuses it too
+	if current and current.kfs_version == log.kfs_version and is_kfs_valid(current):
 		frappe.db.set_value("Loan Application", log.linked_docname, "borrower_acknowledged", 1)
 
 

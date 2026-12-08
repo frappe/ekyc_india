@@ -26,6 +26,7 @@ from ekyc_india.digio_api import (
 	ESIGN_UPLOAD_PATH,
 	KFS_PRINT_FORMAT,
 	KYC_REQUEST_PATH,
+	esign_expiry_days,
 	esign_request_body,
 	kfs_blocks_esign,
 	kfs_enforced,
@@ -42,6 +43,14 @@ SETTINGS = "Digio Settings"
 GATEWAY = {"production": "https://app.digio.in", "sandbox": "https://ext.digio.in"}
 
 KYC_STATUS = {"approved": "Verified", "rejected": "Rejected", "expired": "Rejected", "failed": "Rejected"}
+# The Digio Request Log statuses the webhook would set, for a portal that finishes without it
+KYC_LOG_STATUS = {
+	"approved": "KYC Approved",
+	"rejected": "KYC Rejected",
+	"failed": "KYC Rejected",
+	"expired": "KYC Expired",
+}
+LOG_IN_PROGRESS = ("Pending", "KYC Requested", "KYC Completed", "KYC Review Ready", "eSign Pending")
 ESIGN_FAILED = ("expired", "failed", "rejected", "sign_rejected", "sign_failed")
 
 
@@ -120,7 +129,10 @@ class DigioKycAdapter(DigioAdapter, KycAdapter):
 
 	def fetch(self, context):
 		response = self.call("POST", f"/client/kyc/v2/{context.get('request_id')}/response")
-		status = KYC_STATUS.get((response.get("status") or "").lower(), "Pending")
+		digio_status = (response.get("status") or "").lower()
+		status = KYC_STATUS.get(digio_status, "Pending")
+		if digio_status in KYC_LOG_STATUS:
+			record_outcome(context.get("request_id"), KYC_LOG_STATUS[digio_status])
 		if status != "Verified":
 			return {"status": status}
 
@@ -158,10 +170,10 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 			ESIGN_UPLOAD_PATH,
 			esign_request_body(
 				signers=[{"identifier": identifier, "name": signer.get("name")}],
-				reason="Loan sanction letter",
+				reason="Key Facts Statement and sanction letter" if kfs_version else "Loan sanction letter",
 				file_name=f"{application}.pdf",
 				file_data=base64.b64encode(content).decode(),
-				expire_in_days=self.expiry_days(),
+				expire_in_days=esign_expiry_days(application, self.expiry_days()),
 				notify=False,
 				send_sign_link=False,
 				generate_access_token=True,
@@ -183,9 +195,13 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 
 		if agreement == "completed" or (parties and all(status == "signed" for status in parties)):
 			# The portal finishes without Digio's doc.signed webhook, which may never be set up
-			acknowledge_signed_kfs(context.get("request_id"))
+			log = record_outcome(context.get("request_id"), "Signed")
+			if log:
+				acknowledge_kfs_on_signed(log)
 			return {"status": "Signed", "reference": response.get("id")}
 		if agreement in ESIGN_FAILED or any(status in ESIGN_FAILED for status in parties):
+			rejected = any("rejected" in status for status in (agreement, *parties))
+			record_outcome(context.get("request_id"), "Sign Rejected" if rejected else "Sign Failed")
 			return {"status": "Rejected"}
 
 		return {"status": "Pending"}
@@ -211,18 +227,21 @@ class DigioESignAdapter(DigioAdapter, ESignAdapter):
 		return response.content
 
 
-def acknowledge_signed_kfs(request_id: str | None):
+def record_outcome(request_id: str | None, status: str):
 	if not request_id:
-		return
+		return None
 
 	log = frappe.db.get_value(
 		"Digio Request Log",
 		{"digio_id": request_id},
-		["linked_doctype", "linked_docname", "kfs_version"],
+		["name", "status", "linked_doctype", "linked_docname", "kfs_version"],
 		as_dict=True,
 	)
-	if log:
-		acknowledge_kfs_on_signed(log)
+	# A status the webhook already set is the more detailed one, so it stays
+	if log and log.status in LOG_IN_PROGRESS:
+		frappe.db.set_value("Digio Request Log", log.name, "status", status)
+
+	return log
 
 
 def with_kfs(letter: bytes, application: str) -> tuple[bytes, str | None]:

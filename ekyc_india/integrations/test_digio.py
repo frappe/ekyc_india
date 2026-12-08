@@ -75,6 +75,26 @@ def a_pdf(width: int = 72) -> bytes:
 	return buffer.getvalue()
 
 
+def make_request_log(digio_id, request_type, linked_doctype="Loan Application", status="Pending", **values):
+	log = frappe.get_doc(
+		{
+			"doctype": "Digio Request Log",
+			"digio_id": digio_id,
+			"linked_doctype": linked_doctype,
+			"linked_docname": "LA-0001" if linked_doctype == "Loan Application" else "C-1",
+			"request_type": request_type,
+			"status": status,
+			**values,
+		}
+	)
+	log.flags.ignore_links = True
+	return log.insert(ignore_permissions=True)
+
+
+def log_status(digio_id):
+	return frappe.db.get_value("Digio Request Log", {"digio_id": digio_id}, "status")
+
+
 def http_error(status, body):
 	response = requests.Response()
 	response.status_code = status
@@ -264,6 +284,7 @@ class TestDigio(IntegrationTestCase):
 		body = request.call_args.kwargs["json"]
 		self.assertEqual(body["signers"][0]["sign_type"], "aadhaar")
 		self.assertEqual(body["signers"][0]["identifier"], "9845012345")
+		self.assertEqual(body["signers"][0]["reason"], "Loan sanction letter")
 		self.assertFalse(body["send_sign_link"])
 		self.assertEqual(base64.b64decode(body["file_data"]), letter)
 		self.assertEqual(started["request_id"], DOCUMENT_CREATED["id"])
@@ -279,6 +300,7 @@ class TestDigio(IntegrationTestCase):
 		with (
 			patch("ekyc_india.integrations.digio.kfs_blocks_esign", return_value=False),
 			patch("ekyc_india.integrations.digio.with_kfs", return_value=(b"%PDF letter+kfs", "a1b2c3")),
+			patch("ekyc_india.integrations.digio.esign_expiry_days", return_value=2) as expiry,
 			patch.object(DigioAdapter, "request", return_value=DOCUMENT_CREATED) as request,
 		):
 			DigioESignAdapter().start(
@@ -290,7 +312,12 @@ class TestDigio(IntegrationTestCase):
 				}
 			)
 
-		self.assertEqual(base64.b64decode(request.call_args.kwargs["json"]["file_data"]), b"%PDF letter+kfs")
+		body = request.call_args.kwargs["json"]
+		self.assertEqual(base64.b64decode(body["file_data"]), b"%PDF letter+kfs")
+		self.assertEqual(body["signers"][0]["reason"], "Key Facts Statement and sanction letter")
+		# The signing window ends with the KFS's validity
+		self.assertEqual(expiry.call_args.args[0], "LA-0001")
+		self.assertEqual(body["expire_in_days"], 2)
 		# The doc.signed webhook acknowledges the KFS only when the log carries its version
 		self.assertEqual(self.save_request_log.call_args.kwargs["kfs_version"], "a1b2c3")
 
@@ -314,19 +341,8 @@ class TestDigio(IntegrationTestCase):
 		self.assertEqual(widths, [kfs_width, letter_width])
 		self.assertEqual(version, "a1b2c3")
 
-	def test_a_signed_document_acknowledges_the_kfs_without_the_webhook(self):
-		log = frappe.get_doc(
-			{
-				"doctype": "Digio Request Log",
-				"digio_id": "DID-KFS",
-				"linked_doctype": "Loan Application",
-				"linked_docname": "LA-0001",
-				"request_type": "eSign",
-				"kfs_version": "a1b2c3",
-			}
-		)
-		log.flags.ignore_links = True
-		log.insert(ignore_permissions=True)
+	def test_a_signed_document_is_recorded_without_the_webhook(self):
+		make_request_log("DID-KFS", "eSign", kfs_version="a1b2c3")
 		signed = {"id": "DID-KFS", "agreement_status": "completed"}
 		waiting = {**signed, "agreement_status": "requested"}
 
@@ -336,11 +352,48 @@ class TestDigio(IntegrationTestCase):
 		):
 			DigioESignAdapter().fetch({"request_id": "DID-KFS"})
 			acknowledge.assert_not_called()
+			self.assertEqual(log_status("DID-KFS"), "Pending")
 
 			DigioESignAdapter().fetch({"request_id": "DID-KFS"})
 
 		log = acknowledge.call_args.args[0]
 		self.assertEqual((log.linked_docname, log.kfs_version), ("LA-0001", "a1b2c3"))
+		# Staff read the log, so a signed request must not stay Pending
+		self.assertEqual(log_status("DID-KFS"), "Signed")
+
+	def test_a_rejected_document_is_recorded_without_the_webhook(self):
+		make_request_log("DID-NO", "eSign")
+		rejected = {
+			"id": "DID-NO",
+			"agreement_status": "requested",
+			"signing_parties": [{"status": "rejected"}],
+		}
+
+		with patch.object(DigioAdapter, "request", return_value=rejected):
+			self.assertEqual(DigioESignAdapter().fetch({"request_id": "DID-NO"})["status"], "Rejected")
+
+		self.assertEqual(log_status("DID-NO"), "Sign Rejected")
+
+	def test_a_status_from_the_webhook_is_kept(self):
+		make_request_log("DID-HOOK", "eSign", status="Sign Failed")
+
+		with patch.object(
+			DigioAdapter, "request", return_value={"id": "DID-HOOK", "agreement_status": "expired"}
+		):
+			DigioESignAdapter().fetch({"request_id": "DID-HOOK"})
+
+		self.assertEqual(log_status("DID-HOOK"), "Sign Failed")
+
+	def test_an_approved_kyc_is_recorded_without_the_webhook(self):
+		# The webhook can stop at a status that is not final, before the approval arrives
+		for status in ("Pending", "KYC Completed", "KYC Review Ready"):
+			log = make_request_log(KYC_APPROVED["id"], "eKYC", linked_doctype="Customer", status=status)
+
+			with patch.object(DigioAdapter, "request", return_value=KYC_APPROVED):
+				DigioKycAdapter().fetch({"request_id": KYC_APPROVED["id"]})
+
+			self.assertEqual(log_status(KYC_APPROVED["id"]), "KYC Approved", status)
+			log.delete(ignore_permissions=True)
 
 	def test_a_document_is_signed_once_every_party_has(self):
 		signed = {"id": "DID1", "agreement_status": "requested", "signing_parties": [{"status": "signed"}]}

@@ -15,6 +15,8 @@ def read_nav_file(doc: str | dict, file_name: str):
 	Takes the form as it is, because rows from Get Securities have no price yet and cannot be saved first.
 	"""
 	doc = frappe.get_doc(frappe.parse_json(doc))
+	# Before fill_prices, whose errors name the security type
+	doc.check_permission("create" if doc.is_new() else "write")
 	validate_price_update(doc)
 
 	file = frappe.get_doc("File", file_name)

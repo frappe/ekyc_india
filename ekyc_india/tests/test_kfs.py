@@ -189,6 +189,22 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 
 		self.assertEqual(frappe.db.get_value("Loan Application", doc.name, "borrower_acknowledged"), 0)
 
+	def test_signed_webhook_ignores_expired_kfs(self):
+		from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import (
+			acknowledge_kfs_on_signed,
+		)
+
+		doc = self.make_application()
+		# Digio's request outlived the KFS: same version, but past kfs_valid_till
+		doc.db_set("kfs_valid_till", add_days(getdate(), -1))
+
+		log = frappe._dict(
+			linked_doctype="Loan Application", linked_docname=doc.name, kfs_version=doc.kfs_version
+		)
+		acknowledge_kfs_on_signed(log)
+
+		self.assertEqual(frappe.db.get_value("Loan Application", doc.name, "borrower_acknowledged"), 0)
+
 	def test_borrower_acknowledged_is_read_only(self):
 		field = frappe.get_meta("Loan Application").get_field("borrower_acknowledged")
 		self.assertEqual(field.read_only, 1)
