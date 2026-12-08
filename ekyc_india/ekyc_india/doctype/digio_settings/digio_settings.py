@@ -10,7 +10,7 @@ import frappe
 from frappe import _
 from frappe.integrations.utils import make_request
 from frappe.model.document import Document
-from frappe.utils import now_datetime
+from frappe.utils import get_email_address, now_datetime
 from frappe.utils.password import get_decrypted_password
 
 from ekyc_india.digio_api import (
@@ -325,11 +325,24 @@ def get_signers(doc):
 		if child_field:
 			for d in doc.get(child_field):
 				signers.append(d.get(data_field))
+		elif data_field == "owner":
+			signers.append(get_owner_email(doc))
 		else:
 			email_ids = doc.get(data_field).replace(",", "\n")
 			signers += email_ids.split("\n")
 
 	return signers
+
+
+def get_owner_email(doc):
+	if email := get_email_address(doc.owner):
+		return email
+
+	frappe.throw(
+		_("The owner of {0} {1} no longer exists or has no email to send the signing request to.").format(
+			_(doc.doctype), doc.name
+		)
+	)
 
 
 def get_customer_name(email_id):
