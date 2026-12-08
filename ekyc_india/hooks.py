@@ -89,10 +89,8 @@ add_to_apps_screen = [
 # ----------
 
 # add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "ekyc_india.utils.jinja_methods",
-# 	"filters": "ekyc_india.utils.jinja_filters"
-# }
+# The Key Facts Statement print format asks the same question the KFS code does
+jinja = {"methods": ["ekyc_india.kfs.is_credit_line"]}
 
 # Installation
 # ------------
@@ -148,7 +146,10 @@ after_app_install = "ekyc_india.install.after_app_install"
 doc_events = {
 	"Loan Application": {
 		"before_save": "ekyc_india.kfs.loan_application_before_save",
-	}
+	},
+	"Loan": {
+		"before_submit": "ekyc_india.kfs.loan_before_submit",
+	},
 }
 
 # JS for the Generate KFS button on Loan Application, and for filling mutual fund prices from AMFI.

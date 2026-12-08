@@ -7,7 +7,7 @@
 import frappe
 from frappe.utils import cint, date_diff, today
 
-from ekyc_india.kfs import is_kfs_valid
+from ekyc_india.kfs import is_kfs_valid, kfs_enforced
 
 KYC_REQUEST_PATH = "/client/kyc/v2/request/with_template"
 ESIGN_UPLOAD_PATH = "/v2/client/document/uploadpdf"
@@ -62,12 +62,6 @@ def esign_request_body(
 		"file_name": file_name,
 		"file_data": file_data,
 	}
-
-
-def kfs_enforced() -> bool:
-	return "lending" in frappe.get_installed_apps() and bool(
-		frappe.db.get_single_value("Loan Origination Settings", "enforce_kfs_before_esign")
-	)
 
 
 def esign_expiry_days(application: str | None, expire_in_days: int | None) -> int | None:

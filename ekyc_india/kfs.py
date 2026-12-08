@@ -12,25 +12,40 @@ from ekyc_india.lending_utils import if_lending_app_installed
 
 @if_lending_app_installed
 def loan_application_before_save(doc, method=None):
-	if (
-		doc.get("is_term_loan")
-		and doc.get("loan_amount")
-		and doc.get("rate_of_interest")
-		and doc.get("repayment_periods")
-	):
+	if not (doc.get("loan_amount") and doc.get("rate_of_interest")):
+		return
+
+	if is_credit_line(doc):
+		if kfs_enforced():
+			build_kfs(doc)
+	elif doc.get("repayment_periods"):
 		build_kfs(doc)
 
 
-def build_kfs(doc):
+def kfs_enforced() -> bool:
+	return "lending" in frappe.get_installed_apps() and bool(
+		frappe.db.get_single_value("Loan Origination Settings", "enforce_kfs_before_esign")
+	)
+
+
+def is_credit_line(doc) -> bool:
+	# Lending has two: a demand loan (not a term loan), and a term product drawn down as a Line of Credit
 	if not doc.get("is_term_loan"):
-		frappe.throw(_("Key Facts Statement can be generated only for term loans."))
+		return True
 
-	if not (doc.get("loan_amount") and doc.get("rate_of_interest") and doc.get("repayment_periods")):
-		frappe.throw(
-			_("Loan Amount, Rate of Interest and Repayment Periods are required to generate the KFS.")
-		)
+	return (
+		frappe.db.get_value("Loan Product", doc.get("loan_product"), "repayment_schedule_type")
+		== "Line of Credit"
+	)
 
-	doc.get_repayment_details()
+
+def build_kfs(doc):
+	if not (doc.get("loan_amount") and doc.get("rate_of_interest")):
+		frappe.throw(_("Loan Amount and Rate of Interest are required to generate the KFS."))
+
+	credit_line = is_credit_line(doc)
+	if not credit_line and not doc.get("repayment_periods"):
+		frappe.throw(_("Repayment Periods are required to generate the KFS of a term loan."))
 
 	if not doc.get("unique_proposal_number"):
 		doc.unique_proposal_number = doc.name or frappe.generate_hash(length=10).upper()
@@ -38,7 +53,12 @@ def build_kfs(doc):
 	if not doc.get("loan_type"):
 		doc.loan_type = frappe.db.get_value("Loan Product", doc.loan_product, "product_name")
 
-	schedule = get_proposed_repayment_schedule(doc)
+	# A line of credit has no fixed instalments, so its KFS has no repayment schedule
+	schedule = []
+	if not credit_line:
+		doc.get_repayment_details()
+		schedule = get_proposed_repayment_schedule(doc)
+
 	set_kfs_validity(doc, schedule)
 	build_kfs_schedule(doc, schedule)
 
@@ -66,8 +86,9 @@ def compute_kfs_version(doc):
 
 def set_kfs_validity(doc, schedule):
 	# RBI: validity is 3 working days, except loans with tenor under 7 days get 1 working day.
-	tenor_days = (getdate(schedule[-1].payment_date) - getdate()).days if schedule else 0
-	working_days = 1 if tenor_days < 7 else 3
+	# A line of credit has no schedule and no fixed tenor, so it gets the 3 days.
+	tenor_days = (getdate(schedule[-1].payment_date) - getdate()).days if schedule else None
+	working_days = 1 if tenor_days is not None and tenor_days < 7 else 3
 	doc.kfs_valid_till = add_working_days(getdate(), working_days)
 
 
@@ -143,3 +164,65 @@ def acknowledge_kfs(loan_application: str):
 
 	doc.db_set("borrower_acknowledged", 1)
 	return doc.name
+
+
+@if_lending_app_installed
+def loan_before_submit(doc, method=None):
+	# RBI wants the KFS acknowledged before the loan contract is executed, which is the loan's submit.
+	# The KFS lives on the application, so a loan booked without one (an import, say) is not held.
+	if not (doc.get("loan_application") and not doc.get("is_imported") and kfs_enforced()):
+		return
+
+	application = frappe.db.get_value(
+		"Loan Application",
+		doc.loan_application,
+		["borrower_acknowledged", "loan_amount", "rate_of_interest", "repayment_periods"],
+		as_dict=True,
+	)
+	if not application.borrower_acknowledged:
+		frappe.throw(
+			_(
+				"The borrower has not acknowledged the Key Facts Statement of Loan Application {0}. "
+				"Record the acknowledgement, or have the borrower e-sign the KFS, before you submit the loan. "
+				"If the KFS has expired, cancel and amend the Loan Application to generate a new one."
+			).format(frappe.bold(doc.loan_application)),
+			title=_("KFS Not Acknowledged"),
+		)
+
+	changes = terms_changed_since_kfs(doc, application)
+	if changes:
+		frappe.throw(
+			_(
+				"The loan does not match the Key Facts Statement the borrower acknowledged on Loan "
+				"Application {0}: {1}. Amend the Loan Application so the borrower acknowledges a new KFS, "
+				"or correct the loan."
+			).format(frappe.bold(doc.loan_application), "; ".join(changes)),
+			title=_("Loan Differs From KFS"),
+		)
+
+
+def terms_changed_since_kfs(loan, application) -> list[str]:
+	changes = []
+	if flt(loan.loan_amount) > flt(application.loan_amount):
+		changes.append(
+			_("Loan Amount {0} → {1}").format(
+				frappe.format(application.loan_amount, "Currency"),
+				frappe.format(loan.loan_amount, "Currency"),
+			)
+		)
+	if flt(loan.rate_of_interest) != flt(application.rate_of_interest):
+		changes.append(
+			_("Rate of Interest {0}% → {1}%").format(
+				flt(application.rate_of_interest), flt(loan.rate_of_interest)
+			)
+		)
+	if (
+		loan.get("repayment_periods")
+		and application.repayment_periods
+		and loan.repayment_periods != application.repayment_periods
+	):
+		changes.append(
+			_("Repayment Periods {0} → {1}").format(application.repayment_periods, loan.repayment_periods)
+		)
+
+	return changes
