@@ -13,6 +13,16 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 from frappe.utils.password import get_decrypted_password
 
+from ekyc_india.digio_api import (
+	ESIGN_UPLOAD_PATH,
+	KFS_PRINT_FORMAT,
+	KYC_REQUEST_PATH,
+	esign_expiry_days,
+	esign_request_body,
+	kfs_blocks_esign,
+	kfs_enforced,
+	kyc_request_body,
+)
 from ekyc_india.kfs import is_kfs_valid
 
 
@@ -27,30 +37,23 @@ def make_esignature_request(doc):
 	check_kfs_before_esign(doc)
 
 	general_settings = get_general_settings()
-	signers = [
-		{
-			"identifier": signer,
-			"name": get_customer_name(signer),
-			"sign_type": "aadhaar",
-			"reason": "Please sign the document",
-		}
-		for signer in get_signers(doc)
-	]
-
-	body = frappe._dict(
-		signers=signers,
-		expire_in_days=general_settings.get("expire_in_days"),
-		notify_signers=bool(general_settings.get("notify_customer")),
-		send_sign_link=bool(general_settings.get("send_sign_link")),
-		generate_access_token=bool(general_settings.get("generate_access_token")),
+	body = esign_request_body(
+		signers=[{"identifier": signer, "name": get_customer_name(signer)} for signer in get_signers(doc)],
+		reason="Please sign the document",
 		file_name=doc.name,
 		file_data=get_file_data_in_base64(doc.doctype, doc.name, print_format=get_esign_print_format(doc)),
+		expire_in_days=esign_expiry_days(
+			doc.name if doc.doctype == "Loan Application" else None, general_settings.get("expire_in_days")
+		),
+		notify=general_settings.get("notify_customer"),
+		send_sign_link=general_settings.get("send_sign_link"),
+		generate_access_token=general_settings.get("generate_access_token"),
 	)
 
 	api_client_id, api_client_secret, base_url = get_api_credentials_and_url()
 	response = make_request(
 		method="POST",
-		url=f"{base_url}/v2/client/document/uploadpdf",
+		url=f"{base_url}{ESIGN_UPLOAD_PATH}",
 		headers=get_auth_headers(api_client_id, api_client_secret),
 		json=body,
 	)
@@ -65,24 +68,14 @@ def make_esignature_request(doc):
 
 
 def get_esign_print_format(doc):
-	if (
-		doc.doctype == "Loan Application"
-		and "lending" in frappe.get_installed_apps()
-		and is_kfs_valid(doc)
-		and frappe.db.get_single_value("Loan Origination Settings", "enforce_kfs_before_esign")
-	):
-		return "Key Facts Statement"
+	# Same source as check_kfs_before_esign, so a passed check always signs the KFS
+	if doc.doctype == "Loan Application" and kfs_enforced() and not kfs_blocks_esign(doc.name):
+		return KFS_PRINT_FORMAT
 	return None
 
 
 def check_kfs_before_esign(doc):
-	if doc.doctype != "Loan Application" or "lending" not in frappe.get_installed_apps():
-		return
-
-	if not frappe.db.get_single_value("Loan Origination Settings", "enforce_kfs_before_esign"):
-		return
-
-	if not is_kfs_valid(doc):
+	if doc.doctype == "Loan Application" and kfs_blocks_esign(doc.name):
 		frappe.throw(_("Please generate the Key Facts Statement (KFS) before requesting eSignature."))
 
 
@@ -94,21 +87,19 @@ def make_ekyc_request(doc):
 	api_client_id, api_client_secret, base_url = get_api_credentials_and_url()
 
 	for signer in get_signers(doc):
-		body = frappe._dict(
-			customer_identifier=signer,
-			notify_customer=True,
-			customer_name=get_customer_name(signer),
-			template_name="DIGILOCKER_AADHAAR_PAN",
+		body = kyc_request_body(
+			identifier=signer,
+			name=get_customer_name(signer),
+			reference=doc.name,
 			expire_in_days=general_settings.get("expire_in_days"),
+			notify=True,
 			generate_access_token=general_settings.get("generate_access_token"),
-			reference_id=doc.name,
-			transaction_id=frappe.generate_hash(length=12),
-			generate_deeplink_info=False,
 		)
+		body["transaction_id"] = frappe.generate_hash(length=12)
 
 		response = make_request(
 			method="POST",
-			url=f"{base_url}/client/kyc/v2/request/with_template",
+			url=f"{base_url}{KYC_REQUEST_PATH}",
 			headers=get_auth_headers(api_client_id, api_client_secret),
 			json=body,
 		)
@@ -217,8 +208,11 @@ def acknowledge_kfs_on_signed(log):
 	if not log.get("kfs_version"):
 		return
 
-	current_kfs_version = frappe.db.get_value("Loan Application", log.linked_docname, "kfs_version")
-	if current_kfs_version and current_kfs_version == log.kfs_version:
+	current = frappe.db.get_value(
+		"Loan Application", log.linked_docname, ["kfs_version", "kfs_valid_till"], as_dict=True
+	)
+	# A signature after kfs_valid_till is not an acknowledgement, as acknowledge_kfs refuses it too
+	if current and current.kfs_version == log.kfs_version and is_kfs_valid(current):
 		frappe.db.set_value("Loan Application", log.linked_docname, "borrower_acknowledged", 1)
 
 

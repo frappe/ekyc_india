@@ -19,7 +19,7 @@ KFS_CUSTOM_FIELDS = {
 			"fieldtype": "Check",
 			"label": "Enforce KFS before eSignature",
 			"default": "1",
-			"description": "As per RBI norms, block the eSignature request until the Key Facts Statement is generated and acknowledged by the borrower.",
+			"description": "As per RBI norms, every loan application gets a Key Facts Statement, a line of credit included. eSignature waits for a valid KFS, and a loan made from an application cannot be submitted until the borrower acknowledges its KFS.",
 			"insert_after": "kfs_settings_section",
 		},
 	],

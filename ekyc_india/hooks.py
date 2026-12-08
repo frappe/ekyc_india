@@ -1,3 +1,5 @@
+from importlib.util import find_spec as _find_spec
+
 app_name = "ekyc_india"
 app_title = "eKYC India"
 app_publisher = "hello@frappe.io"
@@ -87,16 +89,19 @@ add_to_apps_screen = [
 # ----------
 
 # add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "ekyc_india.utils.jinja_methods",
-# 	"filters": "ekyc_india.utils.jinja_filters"
-# }
+# The Key Facts Statement print format asks the same question the KFS code does
+jinja = {"methods": ["ekyc_india.kfs.is_credit_line"]}
 
 # Installation
 # ------------
 
 # before_install = "ekyc_india.install.before_install"
 after_install = "ekyc_india.install.after_install"
+# Synced on every migrate, so a change to a field's label or description needs no patch
+after_migrate = [
+	"ekyc_india.kfs_custom_fields.create_kfs_custom_fields",
+	"ekyc_india.mutual_fund.custom_fields.create_mutual_fund_custom_fields",
+]
 
 # Uninstallation
 # ------------
@@ -145,11 +150,26 @@ after_app_install = "ekyc_india.install.after_app_install"
 doc_events = {
 	"Loan Application": {
 		"before_save": "ekyc_india.kfs.loan_application_before_save",
-	}
+	},
+	"Loan": {
+		"before_submit": "ekyc_india.kfs.loan_before_submit",
+	},
 }
 
-# JS for the Generate KFS button on Loan Application.
-doctype_js = {"Loan Application": "public/js/loan_application.js"}
+# JS for the Generate KFS button on Loan Application, and for filling mutual fund prices from AMFI.
+doctype_js = {
+	"Loan Application": "public/js/loan_application.js",
+	"Loan Security Price Update": "public/js/loan_security_price_update.js",
+}
+
+# AMFI as lending's daily NAV source, chosen in Lending Settings. Registered only when lending has
+# the NAV adapter to subclass: one bad path breaks every adapter lending loads.
+try:
+	_has_nav_adapter = bool(_find_spec("lending.collateral.mutual_fund.registry"))
+except ModuleNotFoundError:
+	_has_nav_adapter = False
+
+lending_integration_adapters = ["ekyc_india.mutual_fund.amfi.AmfiNavAdapter"] if _has_nav_adapter else []
 
 # Scheduled Tasks
 # ---------------
@@ -266,6 +286,20 @@ workflow_methods = [
 		"method": "ekyc_india.ekyc_india.doctype.digio_settings.digio_settings.make_ekyc_request",
 	},
 ]
+
+# The borrower portal's KYC and eSign, chosen in Loan Origination Settings. Registered only
+# when lending ships the portal's adapters: one bad path breaks every adapter lending loads.
+try:
+	_has_portal_adapters = bool(_find_spec("lending.loan_integrations.verification"))
+except ModuleNotFoundError:
+	_has_portal_adapters = False
+
+if _has_portal_adapters:
+	# Added to the NAV adapter above, not in its place
+	lending_integration_adapters += [
+		"ekyc_india.integrations.digio.DigioKycAdapter",
+		"ekyc_india.integrations.digio.DigioESignAdapter",
+	]
 
 # Fixtures
 # --------

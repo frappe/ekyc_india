@@ -11,6 +11,13 @@ from frappe.utils import add_days, getdate
 from ekyc_india.kfs import acknowledge_kfs, add_working_days, build_kfs, set_kfs_validity
 
 LENDING_INSTALLED = "lending" in frappe.get_installed_apps()
+HOME_LOAN = "KFS Home Loan"
+LINE_OF_CREDIT = "KFS Credit Line"
+REVOLVING_LINE = "KFS Revolving Line"
+
+
+def enforce_kfs(value):
+	frappe.db.set_single_value("Loan Origination Settings", "enforce_kfs_before_esign", value)
 
 
 class UnitTestKFSCalculations(UnitTestCase):
@@ -46,26 +53,53 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 			0,
 			repayment_schedule_type="Monthly as per repayment start date",
 		)
+		create_loan_product(LINE_OF_CREDIT, LINE_OF_CREDIT, 500000, 10.5, 0, 0, 0)
+		create_loan_product(
+			REVOLVING_LINE, REVOLVING_LINE, 500000, 10.5, 0, 1, 0, repayment_schedule_type="Line of Credit"
+		)
+		cls.kfs_was_enforced = frappe.db.get_single_value(
+			"Loan Origination Settings", "enforce_kfs_before_esign"
+		)
+		enforce_kfs(1)
 		cls.applicant = make_employee("kfs_kate@loan.com", "_Test Company")
 
-	def make_application(self):
+	@classmethod
+	def tearDownClass(cls):
+		# The lending helpers above commit, so the setting would outlive the class. Put the site's
+		# own value back: with it on, lending's tests cannot submit a loan without a KFS.
+		enforce_kfs(cls.kfs_was_enforced)
+		frappe.db.commit()  # nosemgrep
+		super().tearDownClass()
+
+	def make_application(self, loan_product=HOME_LOAN):
+		values = {
+			"applicant_type": "Employee",
+			"applicant": self.applicant,
+			"loan_product": loan_product,
+			"rate_of_interest": 9.2,
+			"loan_amount": 250000,
+			"company": "_Test Company",
+			"applicant_email_address": "lending@example.com",
+			"applicant_phone_number": "+91-9102837465",
+		}
+		# Lending asks every term product for periods, a Line of Credit included
+		if loan_product != LINE_OF_CREDIT:
+			values.update({"repayment_method": "Repay Over Number of Periods", "repayment_periods": 18})
+
 		loan_application = frappe.new_doc("Loan Application")
-		loan_application.update(
-			{
-				"applicant_type": "Employee",
-				"applicant": self.applicant,
-				"loan_product": "KFS Home Loan",
-				"rate_of_interest": 9.2,
-				"loan_amount": 250000,
-				"repayment_method": "Repay Over Number of Periods",
-				"repayment_periods": 18,
-				"company": "_Test Company",
-				"applicant_email_address": "lending@example.com",
-				"applicant_phone_number": "+91-9102837465",
-			}
-		)
+		loan_application.update(values)
 		loan_application.insert()
 		return loan_application
+
+	def make_loan(self, application):
+		from lending.loan_management.doctype.loan_application.loan_application import create_loan
+
+		application.reload()
+		application.status = "Approved"
+		application.submit()
+		loan = create_loan(application.name)
+		loan.posting_date = getdate()
+		return loan
 
 	def test_kfs_generation(self):
 		doc = self.make_application()
@@ -100,10 +134,75 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 		build_kfs(doc)
 		self.assertEqual(doc.kfs_valid_till, add_working_days(getdate(), 3))
 
-	def test_kfs_requires_term_loan(self):
+	def test_line_of_credit_gets_a_kfs_without_a_schedule_when_enforced(self):
+		doc = self.make_application(LINE_OF_CREDIT)
+
+		self.assertFalse(doc.is_term_loan)
+		self.assertEqual(doc.kfs_valid_till, add_working_days(getdate(), 3))
+		self.assertTrue(doc.kfs_version)
+		self.assertEqual(doc.kfs_schedule, [])
+
+	def test_a_line_of_credit_term_product_gets_a_kfs_without_a_schedule(self):
+		doc = self.make_application(REVOLVING_LINE)
+
+		self.assertTrue(doc.is_term_loan)
+		self.assertTrue(doc.kfs_version)
+		self.assertEqual(doc.kfs_schedule, [])
+
+	def test_line_of_credit_gets_no_kfs_when_not_enforced(self):
+		enforce_kfs(0)
+		try:
+			doc = self.make_application(LINE_OF_CREDIT)
+		finally:
+			enforce_kfs(1)
+
+		self.assertFalse(doc.kfs_valid_till)
+
+	def test_loan_submit_waits_for_the_kfs_acknowledgement(self):
 		doc = self.make_application()
-		doc.is_term_loan = 0
-		self.assertRaises(frappe.ValidationError, build_kfs, doc)
+		loan = self.make_loan(doc)
+
+		with self.assertRaisesRegex(frappe.ValidationError, "has not acknowledged the Key Facts Statement"):
+			loan.submit()
+
+		acknowledge_kfs(doc.name)
+		loan.submit()
+		self.assertEqual(loan.docstatus, 1)
+
+	def test_loan_submit_refuses_terms_the_borrower_did_not_acknowledge(self):
+		for field, value, change in (
+			("loan_amount", 400000, "Loan Amount"),
+			("rate_of_interest", 12, "Rate of Interest 9.2% → 12.0%"),
+		):
+			doc = self.make_application()
+			acknowledge_kfs(doc.name)
+			loan = self.make_loan(doc)
+			loan.set(field, value)
+
+			with self.assertRaisesRegex(frappe.ValidationError, change):
+				loan.submit()
+
+	def test_an_imported_loan_is_not_held_for_the_kfs(self):
+		doc = self.make_application()
+		loan = self.make_loan(doc)
+		loan.is_imported = 1
+		loan.repayment_start_date = getdate()
+		loan.migration_date = getdate()
+
+		loan.submit()
+		self.assertEqual(loan.docstatus, 1)
+
+	def test_loan_submit_needs_no_kfs_when_not_enforced(self):
+		doc = self.make_application()
+		loan = self.make_loan(doc)
+
+		enforce_kfs(0)
+		try:
+			loan.submit()
+		finally:
+			enforce_kfs(1)
+
+		self.assertEqual(loan.docstatus, 1)
 
 	def test_kfs_auto_generated_on_save(self):
 		doc = self.make_application()
@@ -121,7 +220,7 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 
 		self.assertRaises(frappe.ValidationError, check_kfs_before_esign, doc)
 
-		doc.reload()
+		doc.save()
 		check_kfs_before_esign(doc)
 
 		frappe.db.set_single_value("Loan Origination Settings", "enforce_kfs_before_esign", 0)
@@ -188,6 +287,39 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 		acknowledge_kfs_on_signed(log)
 
 		self.assertEqual(frappe.db.get_value("Loan Application", doc.name, "borrower_acknowledged"), 0)
+
+	def test_signed_webhook_ignores_expired_kfs(self):
+		from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import (
+			acknowledge_kfs_on_signed,
+		)
+
+		doc = self.make_application()
+		# Digio's request outlived the KFS: same version, but past kfs_valid_till
+		doc.db_set("kfs_valid_till", add_days(getdate(), -1))
+
+		log = frappe._dict(
+			linked_doctype="Loan Application", linked_docname=doc.name, kfs_version=doc.kfs_version
+		)
+		acknowledge_kfs_on_signed(log)
+
+		self.assertEqual(frappe.db.get_value("Loan Application", doc.name, "borrower_acknowledged"), 0)
+
+	def test_migrate_resyncs_a_stale_kfs_field(self):
+		from ekyc_india.kfs_custom_fields import create_kfs_custom_fields
+
+		self.assertIn(
+			"ekyc_india.kfs_custom_fields.create_kfs_custom_fields", frappe.get_hooks("after_migrate")
+		)
+
+		name = frappe.db.get_value(
+			"Custom Field", {"dt": "Loan Origination Settings", "fieldname": "enforce_kfs_before_esign"}
+		)
+		# What a site installed before lines of credit got a KFS still shows
+		frappe.db.set_value("Custom Field", name, "description", "Block the eSignature request only.")
+
+		create_kfs_custom_fields()
+
+		self.assertIn("cannot be submitted", frappe.db.get_value("Custom Field", name, "description"))
 
 	def test_borrower_acknowledged_is_read_only(self):
 		field = frappe.get_meta("Loan Application").get_field("borrower_acknowledged")
