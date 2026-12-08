@@ -182,6 +182,26 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 			with self.assertRaisesRegex(frappe.ValidationError, change):
 				loan.submit()
 
+	def test_a_quarterly_loan_matches_the_months_on_its_application(self):
+		# 18 months on the application are 6 quarterly instalments on the loan
+		loan = self.make_loan(self.quarterly_application())
+		self.assertEqual(loan.repayment_periods, 6)
+
+		loan.submit()
+		self.assertEqual(loan.docstatus, 1)
+
+		loan = self.make_loan(self.quarterly_application())
+		loan.repayment_periods = 8
+		with self.assertRaisesRegex(frappe.ValidationError, "Repayment Periods 6 → 8"):
+			loan.submit()
+
+	def quarterly_application(self):
+		doc = self.make_application()
+		doc.repayment_frequency = "Quarterly"
+		doc.save()
+		acknowledge_kfs(doc.name)
+		return doc
+
 	def test_an_imported_loan_is_not_held_for_the_kfs(self):
 		doc = self.make_application()
 		loan = self.make_loan(doc)

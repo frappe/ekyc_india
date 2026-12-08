@@ -5,7 +5,7 @@ import hashlib
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt, getdate
+from frappe.utils import add_days, cint, flt, getdate
 
 from ekyc_india.lending_utils import if_lending_app_installed
 
@@ -176,7 +176,15 @@ def loan_before_submit(doc, method=None):
 	application = frappe.db.get_value(
 		"Loan Application",
 		doc.loan_application,
-		["borrower_acknowledged", "loan_amount", "rate_of_interest", "repayment_periods"],
+		[
+			"borrower_acknowledged",
+			"loan_amount",
+			"rate_of_interest",
+			"is_term_loan",
+			"repayment_method",
+			"repayment_periods",
+			"repayment_frequency",
+		],
 		as_dict=True,
 	)
 	if not application.borrower_acknowledged:
@@ -216,13 +224,18 @@ def terms_changed_since_kfs(loan, application) -> list[str]:
 				flt(application.rate_of_interest), flt(loan.rate_of_interest)
 			)
 		)
-	if (
-		loan.get("repayment_periods")
-		and application.repayment_periods
-		and loan.repayment_periods != application.repayment_periods
-	):
-		changes.append(
-			_("Repayment Periods {0} → {1}").format(application.repayment_periods, loan.repayment_periods)
-		)
+	instalments = loan_instalments(application)
+	if loan.get("repayment_periods") and instalments and cint(loan.repayment_periods) != instalments:
+		changes.append(_("Repayment Periods {0} → {1}").format(instalments, loan.repayment_periods))
 
 	return changes
+
+
+def loan_instalments(application) -> int:
+	from lending.loan_management.doctype.loan_application.loan_application import get_instalment_count
+
+	# The application counts months and the loan counts instalments: create_loan converts them
+	if application.is_term_loan and application.repayment_method == "Repay Over Number of Periods":
+		return get_instalment_count(application.repayment_periods, application.repayment_frequency)
+
+	return cint(application.repayment_periods)
