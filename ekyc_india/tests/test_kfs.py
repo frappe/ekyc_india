@@ -304,6 +304,23 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 
 		self.assertEqual(frappe.db.get_value("Loan Application", doc.name, "borrower_acknowledged"), 0)
 
+	def test_migrate_resyncs_a_stale_kfs_field(self):
+		from ekyc_india.kfs_custom_fields import create_kfs_custom_fields
+
+		self.assertIn(
+			"ekyc_india.kfs_custom_fields.create_kfs_custom_fields", frappe.get_hooks("after_migrate")
+		)
+
+		name = frappe.db.get_value(
+			"Custom Field", {"dt": "Loan Origination Settings", "fieldname": "enforce_kfs_before_esign"}
+		)
+		# What a site installed before lines of credit got a KFS still shows
+		frappe.db.set_value("Custom Field", name, "description", "Block the eSignature request only.")
+
+		create_kfs_custom_fields()
+
+		self.assertIn("cannot be submitted", frappe.db.get_value("Custom Field", name, "description"))
+
 	def test_borrower_acknowledged_is_read_only(self):
 		field = frappe.get_meta("Loan Application").get_field("borrower_acknowledged")
 		self.assertEqual(field.read_only, 1)

@@ -97,7 +97,11 @@ jinja = {"methods": ["ekyc_india.kfs.is_credit_line"]}
 
 # before_install = "ekyc_india.install.before_install"
 after_install = "ekyc_india.install.after_install"
-after_migrate = "ekyc_india.mutual_fund.custom_fields.create_mutual_fund_custom_fields"
+# Synced on every migrate, so a change to a field's label or description needs no patch
+after_migrate = [
+	"ekyc_india.kfs_custom_fields.create_kfs_custom_fields",
+	"ekyc_india.mutual_fund.custom_fields.create_mutual_fund_custom_fields",
+]
 
 # Uninstallation
 # ------------
