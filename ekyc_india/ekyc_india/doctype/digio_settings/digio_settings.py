@@ -233,14 +233,22 @@ def get_document_data(payload):
 
 
 def save_request_log(response, linked_doctype=None, linked_docname=None, request_type=None, kfs_version=None):
-	doc = frappe.new_doc("Digio Request Log")
-	doc.digio_id = response.get("id")
+	digio_id = response.get("id")
+	# A webhook can land before this request commits and file the log first, with no link
+	existing = digio_id and frappe.db.get_value("Digio Request Log", {"digio_id": digio_id}, "name")
+
+	if existing:
+		doc = frappe.get_doc("Digio Request Log", existing)
+	else:
+		doc = frappe.new_doc("Digio Request Log")
+		doc.digio_id = digio_id
+		doc.status = "Pending"
+
 	doc.response_json = json.dumps(response, indent=1)
 	doc.linked_doctype = linked_doctype
 	doc.linked_docname = linked_docname
 	doc.request_type = request_type
 	doc.kfs_version = kfs_version
-	doc.status = "Pending"
 	doc.save(ignore_permissions=True)
 
 

@@ -28,7 +28,7 @@ if "lending" in frappe.get_installed_apps():
 		from lending.loan_integrations.adapters import register
 		from lending.tests.utils import LendingTestSuite as IntegrationTestCase
 
-		from ekyc_india.mutual_fund.amfi import AmfiNavAdapter
+		from ekyc_india.mutual_fund.amfi import AmfiNavAdapter, keep_site_schemes
 
 		HAS_NAV_JOB = True
 	except ImportError:
@@ -92,3 +92,10 @@ class IntegrationTestAmfiNavAdapter(IntegrationTestCase):
 			order_by="creation desc",
 		)
 		self.assertNotIn("151835", output)
+
+	def test_schemes_are_matched_as_the_nav_job_matches_them(self):
+		frappe.db.set_value("Loan Security", FLEXI_CAP, "scheme_code", " 122639 ")
+		self.assertIn("122639", {row["scheme_code"] for row in keep_site_schemes(read_navs(NAV_FILE))})
+
+		frappe.db.set_value("Loan Security", FLEXI_CAP, "disabled", 1)
+		self.assertNotIn("122639", {row["scheme_code"] for row in keep_site_schemes(read_navs(NAV_FILE))})

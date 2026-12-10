@@ -149,3 +149,22 @@ class IntegrationTestDigioSettings(IntegrationTestCase):
 
 		with patch(f"{MODULE}.kfs_enforced", return_value=False):
 			self.assertIsNone(digio_settings.get_esign_print_format(application))
+
+
+class IntegrationTestDigioRequestLog(IntegrationTestCase):
+	def test_a_webhook_before_the_request_commits_leaves_one_linked_log(self):
+		digio_id = frappe.generate_hash(length=12)
+		digio_settings.update_request_log(digio_id, "KYC Requested", {"event": "kyc.request.created"})
+
+		digio_settings.save_request_log(
+			{"id": digio_id}, linked_doctype="User", linked_docname="Administrator", request_type="eKYC"
+		)
+
+		logs = frappe.get_all(
+			"Digio Request Log",
+			filters={"digio_id": digio_id},
+			fields=["linked_doctype", "linked_docname", "status"],
+		)
+		self.assertEqual(
+			logs, [{"linked_doctype": "User", "linked_docname": "Administrator", "status": "KYC Requested"}]
+		)

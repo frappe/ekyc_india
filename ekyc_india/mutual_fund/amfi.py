@@ -28,11 +28,13 @@ class AmfiNavAdapter(NavAdapter):
 
 def keep_site_schemes(navs):
 	# The full file has some 18,000 schemes and every answer is logged, so only the site's own are kept
-	codes = set(
-		frappe.get_all(
+	# Matched as lending's NAV job matches them: enabled securities, codes stripped
+	codes = {
+		code.strip()
+		for code in frappe.get_all(
 			"Loan Security",
-			filters={"is_mutual_fund": 1, "scheme_code": ("is", "set")},
+			filters={"is_mutual_fund": 1, "disabled": 0, "scheme_code": ("is", "set")},
 			pluck="scheme_code",
 		)
-	)
+	}
 	return [{**row, "nav_date": str(row["nav_date"])} for row in navs if row["scheme_code"] in codes]
