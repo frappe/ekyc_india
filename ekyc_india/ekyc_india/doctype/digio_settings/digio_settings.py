@@ -13,6 +13,18 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 from frappe.utils.password import get_decrypted_password
 
+from ekyc_india.digio_api import (
+	ESIGN_UPLOAD_PATH,
+	KFS_PRINT_FORMAT,
+	KYC_REQUEST_PATH,
+	esign_expiry_days,
+	esign_request_body,
+	kfs_blocks_esign,
+	kfs_enforced,
+	kyc_request_body,
+)
+from ekyc_india.kfs import is_kfs_valid
+
 
 class DigioSettings(Document):
 	pass
@@ -22,36 +34,49 @@ class DigioSettings(Document):
 
 
 def make_esignature_request(doc):
-	general_settings = get_general_settings()
-	signers = [
-		{
-			"identifier": signer,
-			"name": get_customer_name(signer),
-			"sign_type": "aadhaar",
-			"reason": "Please sign the document",
-		}
-		for signer in get_signers(doc)
-	]
+	check_kfs_before_esign(doc)
 
-	body = frappe._dict(
-		signers=signers,
-		expire_in_days=general_settings.get("expire_in_days"),
-		notify_signers=bool(general_settings.get("notify_customer")),
-		send_sign_link=bool(general_settings.get("send_sign_link")),
-		generate_access_token=bool(general_settings.get("generate_access_token")),
+	general_settings = get_general_settings()
+	body = esign_request_body(
+		signers=[{"identifier": signer, "name": get_customer_name(signer)} for signer in get_signers(doc)],
+		reason="Please sign the document",
 		file_name=doc.name,
-		file_data=get_file_data_in_base64(doc.doctype, doc.name),
+		file_data=get_file_data_in_base64(doc.doctype, doc.name, print_format=get_esign_print_format(doc)),
+		expire_in_days=esign_expiry_days(
+			doc.name if doc.doctype == "Loan Application" else None, general_settings.get("expire_in_days")
+		),
+		notify=general_settings.get("notify_customer"),
+		send_sign_link=general_settings.get("send_sign_link"),
+		generate_access_token=general_settings.get("generate_access_token"),
 	)
 
 	api_client_id, api_client_secret, base_url = get_api_credentials_and_url()
 	response = make_request(
 		method="POST",
-		url=f"{base_url}/v2/client/document/uploadpdf",
+		url=f"{base_url}{ESIGN_UPLOAD_PATH}",
 		headers=get_auth_headers(api_client_id, api_client_secret),
 		json=body,
 	)
 
-	save_request_log(response, linked_doctype=doc.doctype, linked_docname=doc.name, request_type="eSign")
+	save_request_log(
+		response,
+		linked_doctype=doc.doctype,
+		linked_docname=doc.name,
+		request_type="eSign",
+		kfs_version=doc.get("kfs_version"),
+	)
+
+
+def get_esign_print_format(doc):
+	# Same source as check_kfs_before_esign, so a passed check always signs the KFS
+	if doc.doctype == "Loan Application" and kfs_enforced() and not kfs_blocks_esign(doc.name):
+		return KFS_PRINT_FORMAT
+	return None
+
+
+def check_kfs_before_esign(doc):
+	if doc.doctype == "Loan Application" and kfs_blocks_esign(doc.name):
+		frappe.throw(_("Please generate the Key Facts Statement (KFS) before requesting eSignature."))
 
 
 # Outbound — eKYC
@@ -62,21 +87,19 @@ def make_ekyc_request(doc):
 	api_client_id, api_client_secret, base_url = get_api_credentials_and_url()
 
 	for signer in get_signers(doc):
-		body = frappe._dict(
-			customer_identifier=signer,
-			notify_customer=True,
-			customer_name=get_customer_name(signer),
-			template_name="DIGILOCKER_AADHAAR_PAN",
+		body = kyc_request_body(
+			identifier=signer,
+			name=get_customer_name(signer),
+			reference=doc.name,
 			expire_in_days=general_settings.get("expire_in_days"),
+			notify=True,
 			generate_access_token=general_settings.get("generate_access_token"),
-			reference_id=doc.name,
-			transaction_id=frappe.generate_hash(length=12),
-			generate_deeplink_info=False,
 		)
+		body["transaction_id"] = frappe.generate_hash(length=12)
 
 		response = make_request(
 			method="POST",
-			url=f"{base_url}/client/kyc/v2/request/with_template",
+			url=f"{base_url}{KYC_REQUEST_PATH}",
 			headers=get_auth_headers(api_client_id, api_client_secret),
 			json=body,
 		)
@@ -156,7 +179,8 @@ def dispatch_webhook_event(payload):
 		frappe.log_error(title="Digio Unhandled Event", message=json.dumps(payload, indent=2))
 
 
-# Webhook handler — all events update Digio Request Log only
+# Webhook handler — updates Digio Request Log, and for a signed eSign
+# request, records KFS acknowledgement on the linked Loan Application.
 
 
 def log_webhook_status(payload, event, status):
@@ -167,7 +191,29 @@ def log_webhook_status(payload, event, status):
 		document = get_document_data(payload)
 		digio_id = document.get("id") or payload.get("id")
 
-	update_request_log(digio_id=digio_id, status=status, raw_payload=payload)
+	log = update_request_log(digio_id=digio_id, status=status, raw_payload=payload)
+
+	if event == "doc.signed":
+		acknowledge_kfs_on_signed(log)
+
+
+def acknowledge_kfs_on_signed(log):
+	if not (
+		log.linked_doctype == "Loan Application"
+		and log.linked_docname
+		and "lending" in frappe.get_installed_apps()
+	):
+		return
+
+	if not log.get("kfs_version"):
+		return
+
+	current = frappe.db.get_value(
+		"Loan Application", log.linked_docname, ["kfs_version", "kfs_valid_till"], as_dict=True
+	)
+	# A signature after kfs_valid_till is not an acknowledgement, as acknowledge_kfs refuses it too
+	if current and current.kfs_version == log.kfs_version and is_kfs_valid(current):
+		frappe.db.set_value("Loan Application", log.linked_docname, "borrower_acknowledged", 1)
 
 
 # Payload extractors
@@ -186,14 +232,23 @@ def get_document_data(payload):
 # Request log helpers
 
 
-def save_request_log(response, linked_doctype=None, linked_docname=None, request_type=None):
-	doc = frappe.new_doc("Digio Request Log")
-	doc.digio_id = response.get("id")
+def save_request_log(response, linked_doctype=None, linked_docname=None, request_type=None, kfs_version=None):
+	digio_id = response.get("id")
+	# A webhook can land before this request commits and file the log first, with no link
+	existing = digio_id and frappe.db.get_value("Digio Request Log", {"digio_id": digio_id}, "name")
+
+	if existing:
+		doc = frappe.get_doc("Digio Request Log", existing)
+	else:
+		doc = frappe.new_doc("Digio Request Log")
+		doc.digio_id = digio_id
+		doc.status = "Pending"
+
 	doc.response_json = json.dumps(response, indent=1)
 	doc.linked_doctype = linked_doctype
 	doc.linked_docname = linked_docname
 	doc.request_type = request_type
-	doc.status = "Pending"
+	doc.kfs_version = kfs_version
 	doc.save(ignore_permissions=True)
 
 
@@ -210,6 +265,8 @@ def update_request_log(digio_id, status, raw_payload):
 	log.webhook_received_at = now_datetime()
 	log.webhook_payload = json.dumps(raw_payload, indent=2)
 	log.save(ignore_permissions=True)
+
+	return log
 
 
 # Shared utilities
@@ -250,9 +307,11 @@ def get_api_credentials_and_url():
 	return api_client_id, api_client_secret, url
 
 
-def get_file_data_in_base64(doctype, docname):
+def get_file_data_in_base64(doctype, docname, print_format=None):
 	return base64.b64encode(
-		frappe.get_print(doctype, docname, as_pdf=True, pdf_generator="wkhtmltopdf")
+		frappe.get_print(
+			doctype, docname, print_format=print_format, as_pdf=True, pdf_generator="wkhtmltopdf"
+		)
 	).decode()
 
 
