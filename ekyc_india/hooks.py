@@ -287,6 +287,20 @@ workflow_methods = [
 	},
 ]
 
+# Lending owns the idea of a bureau and knows nothing about who sells one in India.
+try:
+	_has_bureau_adapter = bool(_find_spec("lending.loan_integrations.bureau"))
+except ModuleNotFoundError:
+	_has_bureau_adapter = False
+
+if _has_bureau_adapter:
+	lending_integration_adapters += [
+		"ekyc_india.integrations.surepass.SurepassCibilAdapter",
+		"ekyc_india.integrations.surepass.SurepassCrifAdapter",
+		"ekyc_india.integrations.surepass.SurepassExperianAdapter",
+		"ekyc_india.integrations.surepass.SurepassEquifaxAdapter",
+	]
+
 # The borrower portal's KYC and eSign, chosen in Loan Origination Settings. Registered only
 # when lending ships the portal's adapters: one bad path breaks every adapter lending loads.
 try:
