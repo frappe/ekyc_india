@@ -141,7 +141,10 @@ class TestDigioCollectWebhook(IntegrationTestCase):
 		presentation = self.active_presentation()
 		receive(
 			samples.webhook(
-				"upi.nach.debit.txn.notified", "nach_debit", samples.nach_debit("NPT-T1", "notified"), "WHN-N1"
+				"upi.nach.debit.txn.notified",
+				"nach_debit",
+				samples.nach_debit("NPT-T1", "notified"),
+				"WHN-N1",
 			)
 		)
 		receive(

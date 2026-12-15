@@ -123,7 +123,6 @@ class TestUpiDebitTries(UnitTestCase):
 
 		self.assertEqual(mapping.debit_update_from_event(entity, "upi.nach.debit.failed")["status"], "Failed")
 
-
 	def test_pre_debit_notice(self):
 		# Shape of the real upi.nach.debit.txn.notified event of 2026-11-26.
 		notified = samples.nach_debit("NPT1", "notified")
@@ -131,7 +130,9 @@ class TestUpiDebitTries(UnitTestCase):
 		self.assertEqual(update["customer_notified_on"].isoformat(), "2026-11-26T11:57:00")
 		self.assertNotIn("status", update)
 
-		failed = samples.nach_debit("NPT1", "payment_failed", failure_reason="U69", failure_description="Notice failed")
+		failed = samples.nach_debit(
+			"NPT1", "payment_failed", failure_reason="U69", failure_description="Notice failed"
+		)
 		update = mapping.debit_update_from_event(failed, mapping.NOTICE_FAILED_EVENT)
 		self.assertEqual(update["notice_error"], "Notice failed")
 		self.assertNotIn("status", update)
