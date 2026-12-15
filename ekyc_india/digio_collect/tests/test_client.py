@@ -1,6 +1,7 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
+import unittest
 from datetime import datetime
 from unittest.mock import MagicMock, patch
 
@@ -8,6 +9,8 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from ekyc_india.digio_collect import NACH, UPI, client
+
+HAS_LENDING = "lending" in frappe.get_installed_apps()
 
 
 def settings(**overrides):
@@ -185,6 +188,14 @@ class TestCollectSettingsCheck(IntegrationTestCase):
 		# a value that would be refused with Collect on
 		validate_digio_settings(self.settings(collect_enabled=0, max_requests_per_second=0))
 
+	@unittest.skipIf(HAS_LENDING, "lending is installed")
+	def test_collect_is_refused_without_lending(self):
+		from ekyc_india.digio_collect.settings import validate_digio_settings
+
+		with self.assertRaises(frappe.ValidationError):
+			validate_digio_settings(self.settings(collect_enabled=1))
+
+	@unittest.skipUnless(HAS_LENDING, "Digio Collect is refused without lending")
 	def test_collect_tab_is_checked_when_on(self):
 		from ekyc_india.digio_collect.settings import validate_digio_settings
 
@@ -200,6 +211,7 @@ class TestCollectSettingsCheck(IntegrationTestCase):
 			self.settings(collect_enabled=1, max_requests_per_second=5, corporate_account_number="1111111111")
 		)
 
+	@unittest.skipUnless(HAS_LENDING, "Digio Collect is refused without lending")
 	def test_defaults_are_filled_when_collect_is_turned_on(self):
 		from ekyc_india.digio_collect.settings import validate_digio_settings
 

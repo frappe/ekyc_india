@@ -2,17 +2,30 @@
 # For license information, please see license.txt
 
 import json
+import unittest
 from unittest.mock import patch
 
 import frappe
+from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, nowdate
-from lending.tests.collection_utils import create_disbursed_loan, make_mandate
-from lending.tests.utils import LendingTestSuite
 
 from ekyc_india.digio_collect import ADAPTER_KEY, client, webhook
 from ekyc_india.digio_collect.india_rules import setup_for_lending
 from ekyc_india.digio_collect.tests import samples
 from ekyc_india.ekyc_india.doctype.digio_settings import digio_settings
+
+HAS_COLLECTION = False
+if "lending" in frappe.get_installed_apps():
+	# This app installs without lending, and an older lending has no mandates to test against.
+	try:
+		from lending.tests.collection_utils import create_disbursed_loan, make_mandate
+		from lending.tests.utils import LendingTestSuite as IntegrationTestCase
+
+		HAS_COLLECTION = True
+	except ImportError:
+		pass
+
+NEEDS_LENDING = "Digio Collect needs a lending with mandate collection"
 
 
 def receive(payload):
@@ -31,7 +44,8 @@ def receive(payload):
 	)
 
 
-class TestDigioCollectWebhook(LendingTestSuite):
+@unittest.skipUnless(HAS_COLLECTION, NEEDS_LENDING)
+class TestDigioCollectWebhook(IntegrationTestCase):
 	@classmethod
 	def make_class_data(cls):
 		setup_for_lending()
@@ -203,7 +217,8 @@ class TestDigioCollectWebhook(LendingTestSuite):
 		self.assertEqual(steps, ["commit", "lock", "read"])
 
 
-class TestDigioCollectAdapter(LendingTestSuite):
+@unittest.skipUnless(HAS_COLLECTION, NEEDS_LENDING)
+class TestDigioCollectAdapter(IntegrationTestCase):
 	@classmethod
 	def make_class_data(cls):
 		setup_for_lending()
@@ -295,7 +310,8 @@ class TestDigioCollectAdapter(LendingTestSuite):
 		self.assertEqual(mandate.status, "Cancelled")
 
 
-class TestIndiaMandateRules(LendingTestSuite):
+@unittest.skipUnless(HAS_COLLECTION, NEEDS_LENDING)
+class TestIndiaMandateRules(IntegrationTestCase):
 	@classmethod
 	def make_class_data(cls):
 		setup_for_lending()
