@@ -62,6 +62,10 @@ CANCELLED = ("skipped", "cancelled")
 # must not close the debit. The final result comes in its own event.
 NOT_FINAL_DEBIT_EVENTS = ("upi.nach.debit.payment.attempt.failed", "upi.nach.debit.pdn.failed")
 
+# The bank's pre-debit notice to the customer, needed at least 24 hours before a UPI debit.
+NOTICE_SENT_EVENT = "upi.nach.debit.txn.notified"
+NOTICE_FAILED_EVENT = "upi.nach.debit.pdn.failed"
+
 MANDATE_ENTITIES = ("api_mandate", "mandate", "upi_mandate")
 
 
@@ -179,7 +183,8 @@ def debit_entity(payload: dict) -> dict:
 	return (payload.get("payload") or {}).get("nach_debit") or {}
 
 
-def debit_update_from_event(entity: dict, event: str | None = None) -> dict:
+def debit_update_from_event(entity: dict, event: str | None = None, sent_at=None) -> dict:
+	"""sent_at is the event's own created_at: the notice event carries no time of its own."""
 	others = entity.get("others") or {}
 	status = None if event in NOT_FINAL_DEBIT_EVENTS else debit_status(entity.get("status"))
 	update = {
@@ -200,6 +205,14 @@ def debit_update_from_event(entity: dict, event: str | None = None) -> dict:
 
 	if status == "Collected":
 		update["collected_on"] = parse_time(entity.get("settlement_date"))
+
+	if event == NOTICE_SENT_EVENT:
+		update["customer_notified_on"] = parse_time(sent_at)
+
+	if event == NOTICE_FAILED_EVENT:
+		update["notice_error"] = (
+			entity.get("failure_description") or entity.get("failure_reason") or "Pre-debit notice failed"
+		)
 
 	return compact(update)
 

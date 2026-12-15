@@ -124,6 +124,24 @@ class TestUpiDebitTries(UnitTestCase):
 		self.assertEqual(mapping.debit_update_from_event(entity, "upi.nach.debit.failed")["status"], "Failed")
 
 
+	def test_pre_debit_notice(self):
+		# Shape of the real upi.nach.debit.txn.notified event of 2026-11-26.
+		notified = samples.nach_debit("NPT1", "notified")
+		update = mapping.debit_update_from_event(notified, mapping.NOTICE_SENT_EVENT, 1795674420000)
+		self.assertEqual(update["customer_notified_on"].isoformat(), "2026-11-26T11:57:00")
+		self.assertNotIn("status", update)
+
+		failed = samples.nach_debit("NPT1", "payment_failed", failure_reason="U69", failure_description="Notice failed")
+		update = mapping.debit_update_from_event(failed, mapping.NOTICE_FAILED_EVENT)
+		self.assertEqual(update["notice_error"], "Notice failed")
+		self.assertNotIn("status", update)
+
+		# no other event sets either field
+		update = mapping.debit_update_from_event(failed, "upi.nach.debit.failed", 1795674420000)
+		self.assertNotIn("customer_notified_on", update)
+		self.assertNotIn("notice_error", update)
+
+
 class TestNachCodes(UnitTestCase):
 	def test_codes_listed_twice_become_one_row(self):
 		from ekyc_india.digio_collect.india_rules import get_nach_codes

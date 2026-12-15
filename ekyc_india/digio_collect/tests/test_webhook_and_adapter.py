@@ -137,6 +137,27 @@ class TestDigioCollectWebhook(IntegrationTestCase):
 		self.assertEqual(presentation.status, "Failed")
 		self.assertEqual(presentation.bounce_reason, "NACH-04")
 
+	def test_pre_debit_notice_is_kept_on_the_open_debit(self):
+		presentation = self.active_presentation()
+		receive(
+			samples.webhook(
+				"upi.nach.debit.txn.notified", "nach_debit", samples.nach_debit("NPT-T1", "notified"), "WHN-N1"
+			)
+		)
+		receive(
+			samples.webhook(
+				"upi.nach.debit.pdn.failed",
+				"nach_debit",
+				samples.nach_debit("NPT-T1", "payment_failed", failure_description="Notice failed"),
+				"WHN-N2",
+			)
+		)
+
+		presentation.reload()
+		self.assertEqual(presentation.status, "Sent")
+		self.assertEqual(str(presentation.customer_notified_on), "2021-02-03 11:34:10")
+		self.assertEqual(presentation.notice_error, "Notice failed")
+
 	def test_debit_we_did_not_ask_for_is_ignored(self):
 		# for example the Rs 1 debit Digio makes when a UPI mandate is registered
 		result = receive(

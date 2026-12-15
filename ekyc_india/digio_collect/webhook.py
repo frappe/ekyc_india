@@ -154,7 +154,9 @@ def handle_debit_event(event: str, payload: dict) -> dict:
 		return {"status": "Ignored", "note": "No Mandate Presentation was sent with this debit."}
 
 	presentation = get_locked_doc("Mandate Presentation", name)
-	presentation.apply_provider_update(mapping.debit_update_from_event(entity, event))
+	presentation.apply_provider_update(
+		mapping.debit_update_from_event(entity, event, payload.get("created_at"))
+	)
 	return {"status": "Processed", "reference": presentation}
 
 
