@@ -13,10 +13,11 @@ import json
 import frappe
 from frappe.utils import now_datetime
 
-from ekyc_india.digio_collect import mapping, settings
+from ekyc_india.digio_collect import ADAPTER_KEY, mapping, settings
 
 MANDATE_PREFIXES = ("mndt.", "apimndt.", "upi.mndt.")
 DEBIT_PREFIXES = ("nach.debit.", "upi.nach.debit.", "upi.debit.")
+SETTLEMENT_PREFIX = "consolidated.settlement."
 
 
 def receive_collect_event(payload: dict):
@@ -57,7 +58,9 @@ def receive_collect_event(payload: dict):
 
 
 def entity_id(payload: dict) -> str | None:
-	entity = mapping.mandate_entity(payload) or mapping.debit_entity(payload)
+	entity = (
+		mapping.mandate_entity(payload) or mapping.debit_entity(payload) or mapping.settlement_entity(payload)
+	)
 	return entity.get("transaction_id") or entity.get("id")
 
 
@@ -103,6 +106,9 @@ def handle(event: str, payload: dict) -> dict:
 
 	if event.startswith(DEBIT_PREFIXES):
 		return handle_debit_event(event, payload)
+
+	if event.startswith(SETTLEMENT_PREFIX):
+		return handle_settlement_event(event, payload)
 
 	return {"status": "Ignored", "note": "Not an event we act on."}
 
@@ -158,6 +164,25 @@ def handle_debit_event(event: str, payload: dict) -> dict:
 		mapping.debit_update_from_event(entity, event, payload.get("created_at"))
 	)
 	return {"status": "Processed", "reference": presentation}
+
+
+def handle_settlement_event(event: str, payload: dict) -> dict:
+	try:
+		from lending.loan_management.doctype.collection_settlement.collection_settlement import (
+			record_settlement,
+		)
+	except ImportError:
+		return {"status": "Ignored", "note": "This Frappe Lending does not keep settlements."}
+
+	update = mapping.settlement_update_from_event(
+		event, mapping.settlement_entity(payload), payload.get("created_at")
+	)
+	if not update.get("provider_settlement_id"):
+		return {"status": "Ignored", "note": "The event has no settlement id."}
+
+	# Once paid out, this also reads from Digio which debits the settlement holds.
+	settlement = record_settlement(ADAPTER_KEY, update)
+	return {"status": "Processed", "reference": settlement}
 
 
 def get_locked_doc(doctype: str, name: str):

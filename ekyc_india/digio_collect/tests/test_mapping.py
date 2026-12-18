@@ -155,3 +155,48 @@ class TestNachCodes(UnitTestCase):
 		self.assertEqual(codes["98"]["type"], "Other")
 		self.assertFalse(codes["98"]["represent"])
 		self.assertEqual((codes["04"]["represent"], codes["04"]["limit"]), (True, 2))
+
+
+class TestSettlementMapping(UnitTestCase):
+	def test_settlement_events(self):
+		created = mapping.settlement_update_from_event(
+			"consolidated.settlement.created", samples.settlement("C1", "READY", 1000000), 1795674420000
+		)
+		self.assertEqual(
+			created,
+			{
+				"provider_settlement_id": "C1",
+				"status": "Created",
+				# Digio gives paise
+				"gross_amount": 10000.0,
+				"net_amount": 10000.0,
+				"paid_to_account": "XXXXXXXX1111",
+				"paid_to_ifsc": "YESB0000001",
+			},
+		)
+
+		paid = mapping.settlement_update_from_event(
+			"consolidated.settlement.completed",
+			samples.settlement("C1", "TXN_SUCCESS", 1000000, utr="UTR1"),
+			1795674420000,
+		)
+		self.assertEqual((paid["status"], paid["bank_utr"]), ("Settled", "UTR1"))
+		self.assertEqual(str(paid["settled_on"]), "2026-11-26 11:57:00")
+
+	def test_settlement_read_lists_the_debits(self):
+		read = mapping.settlement_from_response(samples.SETTLEMENT_READ)
+
+		self.assertEqual(read["debits"], [{"provider_txn_id": "NPT-T1", "amount": 10000.0}])
+		self.assertEqual(
+			{key: read["update"][key] for key in ("status", "gross_amount", "fees", "taxes", "net_amount")},
+			{"status": "Settled", "gross_amount": 10000.0, "fees": 10.0, "taxes": 1.8, "net_amount": 9988.2},
+		)
+		self.assertEqual(read["update"]["settled_on"], "2026-12-21 10:00:09")
+
+		# the spec also allows a list, and only ids
+		only_ids = mapping.settlement_from_response(
+			[{**samples.SETTLEMENT_READ, "status": "scheduled", "debit_txn_details": None}]
+		)
+		self.assertEqual(only_ids["debits"], [{"provider_txn_id": "NPT-T1"}])
+		self.assertNotIn("status", only_ids["update"])
+		self.assertNotIn("settled_on", only_ids["update"])

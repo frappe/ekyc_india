@@ -101,3 +101,38 @@ def nach_debit(txn_id, status, crn=None, failure_reason=None, failure_descriptio
 		"others": {"client_ref_id": crn, "utr_number": utr},
 		"transaction_type": "nach_debit",
 	}
+
+
+def settlement(settlement_id, status, total_paise, utr=None):
+	"""Shaped like Digio's published consolidated.settlement.* samples. Amounts are in paise."""
+	return {
+		"id": settlement_id,
+		"beneficiary_account_no": "XXXXXXXX1111",
+		"beneficiary_name": "Test Lender",
+		"beneficiary_ifsc": "YESB0000001",
+		"total_amount": total_paise,
+		"final_amount": total_paise,
+		"status": status,
+		"bank_txn_ref": utr,
+		"others": None,
+	}
+
+
+# A requester_settlement read, shaped like Digio's published sample.
+SETTLEMENT_READ = {
+	"id": "C000000000000001TEST",
+	"settlement_bank_ifsc": "YESB0000001",
+	"tax1": 180,
+	"tax2": 0,
+	"tax3": 0,
+	"fee1": 1000,
+	"fee2": 0,
+	"total_amount": 1000000,
+	"final_amount": 998820,
+	"status": "settle_success",
+	"account_number": "xxxxxxxx1111",
+	"bank_txn_ref": "UTR000000000000001",
+	"txn_time": "2026-12-21 10:00:09",
+	"debit_txn_ids": ["NPT-T1"],
+	"debit_txn_details": [{"txn_id": "NPT-T1", "amount_in_paise": 1000000}],
+}

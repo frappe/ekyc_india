@@ -180,6 +180,15 @@ def get_debit(mandate_type: str, provider_txn_id: str) -> dict:
 	return request("GET", path.format(provider_txn_id))
 
 
+def get_settlement(mandate_type: str, settlement_id: str) -> dict | list:
+	path = (
+		"/v3/client/upi_payment/requester_settlement/{0}"
+		if mandate_type == UPI
+		else "/v3/client/nach_debit/requester_settlement/{0}"
+	)
+	return request("GET", path.format(settlement_id))
+
+
 def cancel_debit(mandate_type: str, provider_txn_id: str) -> dict:
 	if mandate_type == UPI:
 		return request(

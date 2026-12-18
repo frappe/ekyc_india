@@ -10,7 +10,7 @@ except ImportError:
 	# Its plain base keeps that loading, and so its other adapters, working.
 	from lending.loan_integrations.base import BaseAdapter as CollectionAdapter
 
-from ekyc_india.digio_collect import ADAPTER_KEY, client, mapping
+from ekyc_india.digio_collect import ADAPTER_KEY, NACH, UPI, client, mapping
 from ekyc_india.ekyc_india.doctype.digio_settings.digio_settings import get_api_credentials_and_url
 
 
@@ -66,3 +66,16 @@ class DigioCollectAdapter(CollectionAdapter):
 		)
 		response = client.get_debit(mandate_type, provider_txn_id)
 		return {"update": mapping.debit_update_from_get(response), "response": response}
+
+	def get_settlement(self, provider_settlement_id: str) -> dict:
+		# The settlement events do not say whether the money came from NACH or UPI debits, and each
+		# has its own endpoint, so UPI is asked only when NACH does not know the settlement.
+		try:
+			response = client.get_settlement(NACH, provider_settlement_id)
+		except client.DigioCollectError as e:
+			if "ENTITY_NOT_FOUND" not in (e.body or ""):
+				raise
+
+			response = client.get_settlement(UPI, provider_settlement_id)
+
+		return {**mapping.settlement_from_response(response), "response": response}

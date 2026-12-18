@@ -240,6 +240,50 @@ class TestDigioCollectWebhook(IntegrationTestCase):
 
 		self.assertEqual(steps, ["commit", "lock", "read"])
 
+	def test_paid_out_settlement_links_its_debit_by_itself(self):
+		presentation = self.active_presentation()
+		presentation.db_set("status", "Collected")
+		utr = samples.SETTLEMENT_READ["bank_txn_ref"]
+
+		created = receive(
+			samples.webhook(
+				"consolidated.settlement.created",
+				"consolidated_settlement",
+				samples.settlement("C-T1", "READY", 1000000),
+				"WHN-S1",
+			)
+		)
+		self.assertEqual(
+			frappe.db.get_value("Collection Settlement", created.reference_name, "status"), "Created"
+		)
+
+		with patch.object(
+			client, "request", return_value={**samples.SETTLEMENT_READ, "id": "C-T1"}
+		) as request:
+			paid = receive(
+				samples.webhook(
+					"consolidated.settlement.completed",
+					"consolidated_settlement",
+					samples.settlement("C-T1", "TXN_SUCCESS", 1000000, utr=utr),
+					"WHN-S2",
+				)
+			)
+
+		settlement = frappe.get_doc("Collection Settlement", paid.reference_name)
+		self.assertEqual(paid.status, "Processed")
+		self.assertEqual(settlement.name, created.reference_name)
+		self.assertEqual(
+			request.call_args.args[:2], ("GET", "/v3/client/nach_debit/requester_settlement/C-T1")
+		)
+		self.assertEqual(
+			(settlement.status, settlement.match_status, settlement.bank_utr, settlement.fees),
+			("Settled", "Matched", utr, 10),
+		)
+		self.assertEqual(
+			frappe.db.get_value("Mandate Presentation", presentation.name, "collection_settlement"),
+			settlement.name,
+		)
+
 
 @unittest.skipUnless(HAS_COLLECTION, NEEDS_LENDING)
 class TestDigioCollectAdapter(IntegrationTestCase):
@@ -332,6 +376,35 @@ class TestDigioCollectAdapter(IntegrationTestCase):
 
 		request.assert_not_called()
 		self.assertEqual(mandate.status, "Cancelled")
+
+	def test_settlement_read_asks_upi_only_when_nach_does_not_know_it(self):
+		from ekyc_india.digio_collect.adapter import DigioCollectAdapter
+
+		not_found = client.DigioCollectError(
+			"Digio answered 400", status_code=400, body='{"code": "ENTITY_NOT_FOUND"}'
+		)
+		with patch.object(client, "request", side_effect=[not_found, samples.SETTLEMENT_READ]) as request:
+			read = DigioCollectAdapter().get_settlement("C1")
+
+		self.assertEqual(
+			[call.args[1] for call in request.call_args_list],
+			[
+				"/v3/client/nach_debit/requester_settlement/C1",
+				"/v3/client/upi_payment/requester_settlement/C1",
+			],
+		)
+		self.assertEqual(read["debits"], [{"provider_txn_id": "NPT-T1", "amount": 10000.0}])
+
+		# any other failure is not hidden behind a second call
+		with (
+			patch.object(
+				client, "request", side_effect=client.DigioCollectError("Digio answered 500")
+			) as request,
+			self.assertRaises(client.DigioCollectError),
+		):
+			DigioCollectAdapter().get_settlement("C1")
+
+		self.assertEqual(request.call_count, 1)
 
 
 @unittest.skipUnless(HAS_COLLECTION, NEEDS_LENDING)

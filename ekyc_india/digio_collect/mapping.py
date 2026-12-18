@@ -10,7 +10,7 @@ really returned (2026-10-27) where it differed from Digio's published spec.
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from frappe.utils import getdate
+from frappe.utils import flt, getdate
 
 from ekyc_india.digio_collect import UPI
 
@@ -67,6 +67,14 @@ NOTICE_SENT_EVENT = "upi.nach.debit.txn.notified"
 NOTICE_FAILED_EVENT = "upi.nach.debit.pdn.failed"
 
 MANDATE_ENTITIES = ("api_mandate", "mandate", "upi_mandate")
+
+# Digio pays the collected money out to the lender in one bank transfer per settlement. The
+# events give no list of the debits in it: that comes from a settlement read.
+SETTLEMENT_EVENTS = {
+	"consolidated.settlement.created": "Created",
+	"consolidated.settlement.initiated": "Initiated",
+	"consolidated.settlement.completed": "Settled",
+}
 
 
 def mandate_update_from_response(response: dict, mandate_type: str) -> dict:
@@ -215,6 +223,63 @@ def debit_update_from_event(entity: dict, event: str | None = None, sent_at=None
 		)
 
 	return compact(update)
+
+
+def settlement_entity(payload: dict) -> dict:
+	return (payload.get("payload") or {}).get("consolidated_settlement") or {}
+
+
+def settlement_update_from_event(event: str, entity: dict, sent_at=None) -> dict:
+	"""sent_at is the event's own created_at: the paid out event carries no time of its own."""
+	status = SETTLEMENT_EVENTS.get(event)
+	update = {
+		"provider_settlement_id": entity.get("id"),
+		"status": status,
+		"gross_amount": rupees(entity.get("total_amount")),
+		"net_amount": rupees(entity.get("final_amount")),
+		"bank_utr": entity.get("bank_txn_ref"),
+		"paid_to_account": entity.get("beneficiary_account_no"),
+		"paid_to_ifsc": entity.get("beneficiary_ifsc"),
+	}
+
+	if status == "Settled":
+		update["settled_on"] = parse_time(sent_at)
+
+	return compact(update)
+
+
+def settlement_from_response(response) -> dict:
+	"""From a requester_settlement read. Digio's spec calls the answer a list but shows one object."""
+	if isinstance(response, list):
+		response = response[0] if response else {}
+
+	paid_out = (response.get("status") or "").lower() == "settle_success"
+	update = {
+		"status": "Settled" if paid_out else None,
+		"gross_amount": rupees(response.get("total_amount")),
+		"fees": rupees(flt(response.get("fee1")) + flt(response.get("fee2"))),
+		"taxes": rupees(flt(response.get("tax1")) + flt(response.get("tax2")) + flt(response.get("tax3"))),
+		"net_amount": rupees(response.get("final_amount")),
+		"bank_utr": response.get("bank_txn_ref"),
+		"paid_to_account": response.get("account_number"),
+		"paid_to_ifsc": response.get("settlement_bank_ifsc"),
+		"settled_on": response.get("txn_time") if paid_out else None,
+	}
+
+	debits = [
+		{"provider_txn_id": row["txn_id"], "amount": rupees(row.get("amount_in_paise"))}
+		for row in response.get("debit_txn_details") or []
+		if row.get("txn_id")
+	]
+	if not debits:
+		debits = [{"provider_txn_id": txn_id} for txn_id in response.get("debit_txn_ids") or []]
+
+	return {"update": compact(update), "debits": debits}
+
+
+def rupees(paise):
+	"""Digio gives settlement amounts in paise."""
+	return None if paise in (None, "") else flt(paise) / 100
 
 
 def parse_time(value):
