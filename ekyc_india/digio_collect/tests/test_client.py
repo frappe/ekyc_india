@@ -59,6 +59,10 @@ def answer(status_code=200, body=None, text=""):
 
 class TestDigioCollectClient(IntegrationTestCase):
 	def setUp(self):
+		# an Error Log is written outside the test transaction, so it would stay after the test
+		patcher = patch.object(frappe, "log_error")
+		patcher.start()
+		self.addCleanup(patcher.stop)
 		client.resume_calls()
 		self.addCleanup(client.resume_calls)
 

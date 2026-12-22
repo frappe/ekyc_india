@@ -52,7 +52,11 @@ class TestDigioCollectWebhook(IntegrationTestCase):
 		cls.loan, _disbursement = create_disbursed_loan()
 
 	def setUp(self):
-		for patcher in (patch.object(frappe.db, "commit"), patch.object(frappe, "set_user")):
+		for patcher in (
+			patch.object(frappe.db, "commit"),
+			patch.object(frappe, "set_user"),
+			patch.object(frappe, "log_error"),
+		):
 			patcher.start()
 			self.addCleanup(patcher.stop)
 
@@ -293,6 +297,10 @@ class TestDigioCollectAdapter(IntegrationTestCase):
 		cls.loan, _disbursement = create_disbursed_loan()
 
 	def setUp(self):
+		# an Error Log is written outside the test transaction, so it would stay after the test
+		patcher = patch.object(frappe, "log_error")
+		patcher.start()
+		self.addCleanup(patcher.stop)
 		client.resume_calls()
 		for fieldname, value in (
 			("collect_enabled", 1),
