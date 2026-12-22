@@ -116,6 +116,7 @@ before_uninstall = "ekyc_india.uninstall.before_uninstall"
 
 # before_app_install = "ekyc_india.utils.before_app_install"
 after_app_install = "ekyc_india.install.after_app_install"
+after_migrate = "ekyc_india.digio_collect.india_rules.setup_for_lending_after_migrate"
 
 # Integration Cleanup
 # -------------------
@@ -154,12 +155,19 @@ doc_events = {
 	"Loan": {
 		"before_submit": "ekyc_india.kfs.loan_before_submit",
 	},
+	"Loan Mandate": {
+		"validate": "ekyc_india.digio_collect.india_rules.validate_loan_mandate",
+	},
+	"Digio Settings": {
+		"validate": "ekyc_india.digio_collect.settings.validate_digio_settings",
+	},
 }
 
 # JS for the Generate KFS button on Loan Application, and for filling mutual fund prices from AMFI.
 doctype_js = {
 	"Loan Application": "public/js/loan_application.js",
 	"Loan Security Price Update": "public/js/loan_security_price_update.js",
+	"Digio Settings": "public/js/digio_settings_collect.js",
 }
 
 # AMFI as lending's daily NAV source, chosen in Lending Settings. Registered only when lending has
@@ -170,6 +178,15 @@ except ModuleNotFoundError:
 	_has_nav_adapter = False
 
 lending_integration_adapters = ["ekyc_india.mutual_fund.amfi.AmfiNavAdapter"] if _has_nav_adapter else []
+
+# Mandate debits through Digio Collect. Registered only when lending ships the collection adapter.
+try:
+	_has_collection_adapter = bool(_find_spec("lending.loan_integrations.collection"))
+except ModuleNotFoundError:
+	_has_collection_adapter = False
+
+if _has_collection_adapter:
+	lending_integration_adapters += ["ekyc_india.digio_collect.adapter.DigioCollectAdapter"]
 
 # Scheduled Tasks
 # ---------------

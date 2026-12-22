@@ -1,0 +1,4667 @@
+[
+ {
+  "code": "15",
+  "name": "ISSUER NOT LIVE ON UPI",
+  "type": "Business"
+ },
+ {
+  "code": "59",
+  "name": "SUSPECTED FRAUD, DECLINE/TRANSACTIONS DECLINED BASED ON RISKSCORE BY REMITTER",
+  "type": "Business"
+ },
+ {
+  "code": "B1",
+  "name": "REGISTERED MOBILE NUMBER LINKED TO THE ACCOUNT HAS BEEN CHANGED/REMOVED",
+  "type": "Business"
+ },
+ {
+  "code": "B6",
+  "name": "MISMATCH IN PAYMENT DETAILS",
+  "type": "Business"
+ },
+ {
+  "code": "CA",
+  "name": "COMPLIANCE ERROR CODE FOR ACQUIRER",
+  "type": "Business"
+ },
+ {
+  "code": "CI",
+  "name": "COMPLIANCE ERROR CODE FOR ISSUER",
+  "type": "Business"
+ },
+ {
+  "code": "DF",
+  "name": "DUPLICATE RRN FOUND IN THE TRANSACTION. (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "DT",
+  "name": "DUPLICATE RRN FOUND IN THE TRANSACTION. (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "IC",
+  "name": "DEBIT AMOUNT IS NOT BLOCKED FOR THE CUSTOMER",
+  "type": "Business"
+ },
+ {
+  "code": "ID",
+  "name": "DEBIT AMOUNT GREATER THAN BLOCKED AMOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "IE",
+  "name": "ADEQUATE FUNDS NOT AVAILABLE IN THE ACCOUNT BECAUSE FUNDS HAVE BEEN BLOCKED FOR MANDATE",
+  "type": "Business"
+ },
+ {
+  "code": "K1",
+  "name": "SUSPECTED FRAUD, DECLINE / TRANSACTIONS DECLINED BASED ON RISK SCORE BY REMITTER",
+  "type": "Business"
+ },
+ {
+  "code": "PS",
+  "name": "MAXIMUM BALANCE EXCEEDED AS SET BY BENEFICIARY BANK",
+  "type": "Business"
+ },
+ {
+  "code": "UA",
+  "name": "PSP NOT SUPPORTED BY UPI",
+  "type": "Business"
+ },
+ {
+  "code": "UB",
+  "name": "UNABLE TO PROCESS DUE TO INTERNAL EXCEPTION AT SERVER/CBS/ETC ON BENEFICIARY SIDE",
+  "type": "Technical"
+ },
+ {
+  "code": "UP",
+  "name": "PSP TIME-OUT",
+  "type": "Technical"
+ },
+ {
+  "code": "VA",
+  "name": "MANDATE HAS BEEN REVOKED",
+  "type": "Business"
+ },
+ {
+  "code": "VB",
+  "name": "INCORRECT RECURRENCE PATTERN",
+  "type": "Business"
+ },
+ {
+  "code": "VC",
+  "name": "INCORRECT RECURRENCE PATTERN RULE",
+  "type": "Business"
+ },
+ {
+  "code": "VD",
+  "name": "INCORRECT AMOUNT RULE",
+  "type": "Business"
+ },
+ {
+  "code": "VE",
+  "name": "MANDATE IS ALREADY HONOURED",
+  "type": "Business"
+ },
+ {
+  "code": "VH",
+  "name": "MANDATE SIGNATURE IS TAMPERED OR CORRUPT (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "VI",
+  "name": "EXECUTION DAY AND EXECUTION RULE MISMATCH (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "VJ",
+  "name": "PAYER ACCOUNT HAS CHANGED (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "VK",
+  "name": "NUMBER OF MANDATES ALLOWED ON THIS ACCOUNT HAS EXCEEDED ISSUER'S LIMIT (OPTIONAL: AS PER BANK'S POLICY)",
+  "type": "Business"
+ },
+ {
+  "code": "VO",
+  "name": "PAYMENT STOPPED BY COURT ORDER",
+  "type": "Business"
+ },
+ {
+  "code": "VP",
+  "name": "WITHDRAWAL STOPPED OWING TO DEATH OF ACCOUNT HOLDER",
+  "type": "Business"
+ },
+ {
+  "code": "VQ",
+  "name": "WITHDRAWAL STOPPED OWING TO INSOLVENCY OF ACCOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "VR",
+  "name": "WITHDRAWAL STOPPED OWING TO LUNACY OF ACCOUNT HOLD",
+  "type": "Business"
+ },
+ {
+  "code": "VS",
+  "name": "DUPLICATE MANDATE REQUEST FOR SAME ITEM",
+  "type": "Business"
+ },
+ {
+  "code": "VT",
+  "name": "MANDATE IS PAUSED",
+  "type": "Business"
+ },
+ {
+  "code": "VY",
+  "name": "PAYEE VPA IS INCORRECT (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "VZ",
+  "name": "PAYMENT STOPPED BY ATTACHMENT ORDER",
+  "type": "Business"
+ },
+ {
+  "code": "X6",
+  "name": "INVALID MERCHANT (ACQURIER)",
+  "type": "Business"
+ },
+ {
+  "code": "X7",
+  "name": "MERCHANT NOT REACHABLE (ACQURIER)",
+  "type": "Technical"
+ },
+ {
+  "code": "XB",
+  "name": "INVALID TRANSACTION OR IF MEMBER IS NOT ABLE TO FIND ANY APPROPRIATE RESPONSE CODE (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "XC",
+  "name": "INVALID TRANSACTION OR IF MEMBER IS NOT ABLE TO FIND ANY APPROPRIATE RESPONSE CODE (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XD",
+  "name": "INVALID AMOUNT (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "XE",
+  "name": "INVALID AMOUNT (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XF",
+  "name": "FORMAT ERROR (INVALID FORMAT) (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "XG",
+  "name": "FORMAT ERROR (INVALID FORMAT) (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XI",
+  "name": "ACCOUNT DOES NOT EXIST (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XJ",
+  "name": "REQUESTED FUNCTION NOT SUPPORTED (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "XK",
+  "name": "REQUESTED FUNCTION NOT SUPPORTED (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XM",
+  "name": "EXPIRED CARD, DECLINE (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XO",
+  "name": "NO CARD RECORD (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XP",
+  "name": "TRANSACTION NOT PERMITTED TO CARDHOLDER (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "XQ",
+  "name": "TRANSACTION NOT PERMITTED TO CARDHOLDER (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XS",
+  "name": "RESTRICTED CARD, DECLINE (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XT",
+  "name": "CUT-OFF IS IN PROCESS(REMITTER)",
+  "type": "Technical"
+ },
+ {
+  "code": "XU",
+  "name": "CUT-OFF IS IN PROCESS(BENEFICIARY)",
+  "type": "Technical"
+ },
+ {
+  "code": "XV",
+  "name": "TRANSACTION CANNOT BE COMPLETED. COMPLIANCE VIOLATION (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "XW",
+  "name": "TRANSACTION CANNOT BE COMPLETED. COMPLIANCE VIOLATION (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "XX",
+  "name": "NO FINANCIAL ADDRESS RECORD FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "XY",
+  "name": "REMITTER CBS OFFLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "Y1",
+  "name": "BENEFICIARY CBS OFFLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "YA",
+  "name": "LOST OR STOLEN CARD(REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "YB",
+  "name": "LOST OR STOLEN CARD(BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "YC",
+  "name": "DO NOT HONOUR(REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "YD",
+  "name": "DO NOT HONOUR(BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "YE",
+  "name": "REMITTING ACCOUNT BLOCKED/FROZEN",
+  "type": "Business"
+ },
+ {
+  "code": "YF",
+  "name": "BENEFICIARY ACCOUNT BLOCKED/FROZEN",
+  "type": "Business"
+ },
+ {
+  "code": "YH",
+  "name": "MERCHANT ERROR(ACQUIRING BANK)",
+  "type": "Business"
+ },
+ {
+  "code": "YI",
+  "name": "INVALID RESPONSE CODE",
+  "type": "Business"
+ },
+ {
+  "code": "Z5",
+  "name": "INVALID BENEFICIARY CREDENTIALS",
+  "type": "Business"
+ },
+ {
+  "code": "Z7",
+  "name": "TRANSACTION FREQUENCY LIMIT EXCEEDED AS SET BY REMITTING MEMBER",
+  "type": "Business"
+ },
+ {
+  "code": "Z8",
+  "name": "PER TRANSACTION LIMIT EXCEEDED AS SET BY REMITTING MEMBER",
+  "type": "Business"
+ },
+ {
+  "code": "Z9",
+  "name": "INSUFFICIENT FUNDS IN CUSTOMER(REMITTER) ACCOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "ZC",
+  "name": "ACQUIRER/BENEFICIARY UNAVAILABLE(Reserved for future purpose)",
+  "type": "Technical"
+ },
+ {
+  "code": "ZD",
+  "name": "VALIDATION ERROR",
+  "type": "Business"
+ },
+ {
+  "code": "ZF",
+  "name": "TRANSACTION NOT PERMITTED TO DEVICE",
+  "type": "Business"
+ },
+ {
+  "code": "ZI",
+  "name": "SUSPECTED FRAUD, DECLINE / TRANSACTIONS DECLINED BASED ON RISK SCORE BY BENEFICIARY",
+  "type": "Business"
+ },
+ {
+  "code": "ZJ",
+  "name": "BENEFICIARY OR ACQUIRING SWITCH IS INOPERATIVE/NODE OFFLINE (Reservedfor future purpose)",
+  "type": "Technical"
+ },
+ {
+  "code": "ZK",
+  "name": "REMITTER SWITCH IS INOPERATIVE/NODE OFFLINE (Reserved for futurepurpose)",
+  "type": "Technical"
+ },
+ {
+  "code": "ZL",
+  "name": "RECEIVED LATE RESPONSE (Reserved for futurepurpose)",
+  "type": "Technical"
+ },
+ {
+  "code": "ZN",
+  "name": "FUNCTIONALITY NOT YET AVAILABLE FOR MERCHANT THROUGH THE ACQUIRING BANK",
+  "type": "Business"
+ },
+ {
+  "code": "ZO",
+  "name": "FUNCTIONALITY NOT YET AVAILABLE FOR CUSTOMER THROUGH THE PAYEE PSP",
+  "type": "Business"
+ },
+ {
+  "code": "ZP",
+  "name": "BANKS AS BENEFICIARY NOT LIVE ON PARTICULAR TXN TYPE",
+  "type": "Business"
+ },
+ {
+  "code": "ZQ",
+  "name": "UNABLE TO PROCESS REVERSAL (Reserved for future purpose)",
+  "type": "Business"
+ },
+ {
+  "code": "ZU",
+  "name": "LIMIT EXCEEDED FOR REMITTING BANK/ISSUING BANK",
+  "type": "Business"
+ },
+ {
+  "code": "ZV",
+  "name": "INCORRECT OTP (Reserved for future purpose)",
+  "type": "Business"
+ },
+ {
+  "code": "ZX",
+  "name": "INACTIVE OR DORMANT ACCOUNT (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "ZY",
+  "name": "INACTIVE OR DORMANT ACCOUNT (BENEFICIARY)",
+  "type": "Business"
+ },
+ {
+  "code": "FL",
+  "name": "FIRST TRANSACTION LIMIT EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "FP",
+  "name": "FREEZE PERIOD FOR FIRST TIME USER",
+  "type": "Business"
+ },
+ {
+  "code": "MR",
+  "name": "Incorrect Account details dueto Amalgamated/Merged Activity on Remitter Side (Remitter)",
+  "type": "Business"
+ },
+ {
+  "code": "MB",
+  "name": "Incorrect Account details dueto Amalgamated/Merged Activity on Beneficiary Side (Beneficiary)",
+  "type": "Business"
+ },
+ {
+  "code": "QA",
+  "name": "MANDATE IS PAUSED BY USER",
+  "type": "Business"
+ },
+ {
+  "code": "QB",
+  "name": "MANDATE IS ALREADY HONOURED",
+  "type": "Business"
+ },
+ {
+  "code": "QH",
+  "name": "TXN AMOUNT DIFFERS FROM MANDATE AMOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "QI",
+  "name": "PAYEE VPA IS INCORRECT (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QK",
+  "name": "MANDATE REQUEST LIMIT HAS BREACHED",
+  "type": "Business"
+ },
+ {
+  "code": "QL",
+  "name": "MANDATE DEBIT IS BEYOND PSP SPECIFIED AMOUNT CAP",
+  "type": "Business"
+ },
+ {
+  "code": "QR",
+  "name": "EXECUTION DAY AND EXECUTION RULE MISMATCH (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QS",
+  "name": "PAYER PROFILE DOES NOT EXIST (DE REGISTRATION/VPA REMOVED/UPDATED)",
+  "type": "Business"
+ },
+ {
+  "code": "QU",
+  "name": "PAYER ACCOUNT HAS CHANGED (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "RA",
+  "name": "PAYER AND PAYEE ACCOUNT SHOULD NOT BE EQUAL",
+  "type": "Business"
+ },
+ {
+  "code": "S0",
+  "name": "SPAM COLLECT DECLINED BY PSP",
+  "type": "Business"
+ },
+ {
+  "code": "S1",
+  "name": "PAYEE IS REPORTED AS SPAM UNDER RULE 1",
+  "type": "Business"
+ },
+ {
+  "code": "S2",
+  "name": "PAYEE IS REPORTED AS SPAM UNDER RULE 2",
+  "type": "Business"
+ },
+ {
+  "code": "S3",
+  "name": "PAYEE IS REPORTED AS SPAM UNDER RULE 3",
+  "type": "Business"
+ },
+ {
+  "code": "SA",
+  "name": "TRANSACTION NOT PERMITTED FOR THIS A/C TYPE(OD/CC/PPI)",
+  "type": "Business"
+ },
+ {
+  "code": "TM",
+  "name": "COLLECT REQUEST IS DECLINED AS REQUESTOR IS BLOCKED BY CUSTOMER",
+  "type": "Business"
+ },
+ {
+  "code": "UX",
+  "name": "EXPIRED VIRTUAL ADDRESS",
+  "type": "Business"
+ },
+ {
+  "code": "VX",
+  "name": "MANDATE DECLINED AS PAYEE IS NON MERCHANT (PAYEE)",
+  "type": "Business"
+ },
+ {
+  "code": "X1",
+  "name": "RESPONSE NOT RECEIVED WITHIN TAT AS SET BY PAYEE",
+  "type": "Business"
+ },
+ {
+  "code": "YG",
+  "name": "MERCHANT ERROR (PAYEE PSP)",
+  "type": "Business"
+ },
+ {
+  "code": "ZA",
+  "name": "TRANSACTION DECLINED BY CUSTOMER",
+  "type": "Business"
+ },
+ {
+  "code": "ZB",
+  "name": "INVALID MERCHANT (PAYEE PSP)",
+  "type": "Business"
+ },
+ {
+  "code": "ZE",
+  "name": "TRANSACTION NOT PERMITTED TO VPA by the PSP",
+  "type": "Business"
+ },
+ {
+  "code": "ZG",
+  "name": "VPA RESTRICTED BY CUSTOMER",
+  "type": "Business"
+ },
+ {
+  "code": "ZH",
+  "name": "INVALID VIRTUAL ADDRESS",
+  "type": "Business"
+ },
+ {
+  "code": "AJ",
+  "name": "CARD IS NOT ACTIVE",
+  "type": "Business"
+ },
+ {
+  "code": "AM",
+  "name": "MPIN NOT SET BY CUSTOMER",
+  "type": "Business"
+ },
+ {
+  "code": "B2",
+  "name": "ACCOUNT LINKED WITH MULTIPLE NAMES",
+  "type": "Business"
+ },
+ {
+  "code": "B3",
+  "name": "TRANSACTION NOT PERMITTED TO THE ACCOUNT (EXAMPLE: MINOR ACCOUNT, PROPRIETOR ACCOUNT,LEGAL CASE AGAINST THIS ACCOUNT ETC., NRE (AS PER BANK\u2019S POLICY)))",
+  "type": "Business"
+ },
+ {
+  "code": "B7",
+  "name": "BANK CARD MANAGEMENT SYSTEM IS DOWN",
+  "type": "Technical"
+ },
+ {
+  "code": "BR",
+  "name": "MOBILE NUMBER REGISTERED WITH MULTIPLE CUSTOMER IDS",
+  "type": "Business"
+ },
+ {
+  "code": "HS",
+  "name": "BANKS HSM IS DOWN(REMITTER)",
+  "type": "Technical"
+ },
+ {
+  "code": "IR",
+  "name": "UNABLE TO PROCESS DUE TO INTERNAL EXCEPTION AT SERVER/CBS/ETC ON REMITTER SIDE",
+  "type": "Technical"
+ },
+ {
+  "code": "LC",
+  "name": "UNABLE TO PROCESS CREDIT FROM BANK\u2019S POOL/BGL ACCOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "LD",
+  "name": "UNABLE TO PROCESS DEBIT IN BANK\u2019S POOL/BGL ACCOUNT",
+  "type": "Technical"
+ },
+ {
+  "code": "RM",
+  "name": "INVALID MPIN ( VIOLATION OF POLICIES WHILE SETTING/CHANGING MPIN )",
+  "type": "Business"
+ },
+ {
+  "code": "RN",
+  "name": "REGISTRATION IS TEMPORARY BLOCKED DUE TO MAXIMUM NO OF ATTEMPTS EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "RZ",
+  "name": "ACCOUNT IS ALREADY REGISTERED WITH MBEBA FLAG AS 'Y'",
+  "type": "Business"
+ },
+ {
+  "code": "SP",
+  "name": "INVALID/INCORRECT ATM PIN",
+  "type": "Business"
+ },
+ {
+  "code": "VN",
+  "name": "VAE DOES NOT EXIST",
+  "type": "Business"
+ },
+ {
+  "code": "XH",
+  "name": "ACCOUNT DOES NOT EXIST",
+  "type": "Business"
+ },
+ {
+  "code": "XL",
+  "name": "EXPIRED CARD DETAILS",
+  "type": "Business"
+ },
+ {
+  "code": "XN",
+  "name": "NO CARD RECORD FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "XR",
+  "name": "RESTRICTED CARD",
+  "type": "Business"
+ },
+ {
+  "code": "Z6",
+  "name": "NO OF PIN TRIES EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "ZM",
+  "name": "INVALID / INCORRECT MPIN",
+  "type": "Business"
+ },
+ {
+  "code": "ZR",
+  "name": "INVALID / INCORRECT OTP",
+  "type": "Business"
+ },
+ {
+  "code": "ZS",
+  "name": "OTP TIME EXPIRED",
+  "type": "Business"
+ },
+ {
+  "code": "ZT",
+  "name": "NUMBER OF OTP\u2019S TRIES HAS BEEN EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "IA",
+  "name": "DUPLICATE BLOCKFUND FOR MANDATE REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MM",
+  "name": "MANDATE REQUEST IS DECLINED BY MERCHANT (PAYEE)",
+  "type": "Business"
+ },
+ {
+  "code": "QC",
+  "name": "MANDATE HAS BEEN REVOKED",
+  "type": "Business"
+ },
+ {
+  "code": "QD",
+  "name": "MANDATE HAS EXPIRED",
+  "type": "Business"
+ },
+ {
+  "code": "QM",
+  "name": "PAYER VPA IS INCORRECT (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QO",
+  "name": "THIS MANDATE IS NON REVOKEABLE",
+  "type": "Business"
+ },
+ {
+  "code": "QP",
+  "name": "PAYER INITIATED MANDATE CANNOT BE MODIFIED BY PAYEE",
+  "type": "Business"
+ },
+ {
+  "code": "QQ",
+  "name": "MANDATE CANNOT BE CREATED ON THIS VPA (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QT",
+  "name": "MANDATE MODIFY REQUEST IS DECLINED (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QV",
+  "name": "MANDATE DECLINED AS PAYEE IS NON-MERCHANT (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QW",
+  "name": "UMN DOES NOT EXIST (PAYEE)",
+  "type": "Business"
+ },
+ {
+  "code": "QX",
+  "name": "PAYER VPA IS INCORRECT (PAYEE)",
+  "type": "Business"
+ },
+ {
+  "code": "QY",
+  "name": "PAYEE INITIATED MANDATE CANNOT BE MODIFIED BY PAYER",
+  "type": "Business"
+ },
+ {
+  "code": "QZ",
+  "name": "MANDATE MODIFICATION DECLINED BY MERCHANT",
+  "type": "Business"
+ },
+ {
+  "code": "VV",
+  "name": "MANDATE CAN NOT BE CREATED ON THIS VPA (PAYEE)",
+  "type": "Business"
+ },
+ {
+  "code": "VW",
+  "name": "MANDATE MODIFY REQUEST IS DECLINED (PAYEE)",
+  "type": "Business"
+ },
+ {
+  "code": "Q1",
+  "name": "SEQNUM MISMATCH (PAYER PSP)",
+  "type": "Business"
+ },
+ {
+  "code": "Q2",
+  "name": "RECURRENCE PATTERN AND VALUE MISMATCH (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "Q3",
+  "name": "Purpose code=14, Block Fund =Y ( Block fund must be N always for SI/ recurringmandate) ( PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "Q4",
+  "name": "Purpose Code=14, Revocable= N ( Revokable tag must always be Y for for SI/ recurring mandate) ( PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "IB",
+  "name": "REVOKE MANDATE AFTER THE REMITTER UNBLOCKED THE AMOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "QJ",
+  "name": "UMN DOES NOT EXIST (PAYER)",
+  "type": "Business"
+ },
+ {
+  "code": "QN",
+  "name": "DUPLICATE MANDATE REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "VF",
+  "name": "UMN DOES NOT EXIST (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "VG",
+  "name": "PAYER VPA IS INCORRECT (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "VL",
+  "name": "MANDATE REGISTRATIONNOT ALLOWED FOR CC PF PPF ACT (BANK'S POLICY)",
+  "type": "Business"
+ },
+ {
+  "code": "VM",
+  "name": "NATURE OF DEBIT NOT ALLOWED IN ACCOUNT TYPE",
+  "type": "Business"
+ },
+ {
+  "code": "VU",
+  "name": "MANDATE HAS EXPIRED",
+  "type": "Business"
+ },
+ {
+  "code": "NU",
+  "name": "Unable to Notify the Customer",
+  "type": "Technical"
+ },
+ {
+  "code": "V1",
+  "name": "SEQNUM MISMATCH (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "V2",
+  "name": "RECURRENCE PATTERN AND VALUE MISMATCH (REMITTER)",
+  "type": "Business"
+ },
+ {
+  "code": "V3",
+  "name": "PIN Cred Block is missing (txns > Rs 15000)",
+  "type": "Business"
+ },
+ {
+  "code": "V4",
+  "name": "PIN Cred Block is missing (txns < Rs 15000 and Seq No = 1)",
+  "type": "Business"
+ },
+ {
+  "code": "V5",
+  "name": "Purpose code=14, Block Fund =Y ( Block fund must be N always for SI/ recurringmandate) (Remitter)",
+  "type": "Business"
+ },
+ {
+  "code": "V6",
+  "name": "Purpose Code=14, Revocable= N ( Revokable tag must always be Y for for SI/ recurring mandate except for MCC 7322, where revocabletag can be both Y or N) ( Remitter)",
+  "type": "Business"
+ },
+ {
+  "code": "KN",
+  "name": "KYC not Available",
+  "type": "Business"
+ },
+ {
+  "code": "SD",
+  "name": "Service disable on UPI/ Customer is not active",
+  "type": "Business"
+ },
+ {
+  "code": "CN",
+  "name": "Country/ Currency not supported",
+  "type": "Business"
+ },
+ {
+  "code": "IV",
+  "name": "Invalid verificationtoken",
+  "type": "Business"
+ },
+ {
+  "code": "PE",
+  "name": "Payment validity expired",
+  "type": "Technical"
+ },
+ {
+  "code": "RD",
+  "name": "Request Decline by the bank",
+  "type": "Business"
+ },
+ {
+  "code": "IN",
+  "name": "International Service not activated/disabled",
+  "type": "Business"
+ },
+ {
+  "code": "104",
+  "name": "Debit Reversal Confirmation \u2013 Original transactionnot debited",
+  "type": "Technical"
+ },
+ {
+  "code": "102",
+  "name": "Debit Reversal Confirmation",
+  "type": "Business"
+ },
+ {
+  "code": "103",
+  "name": "Debit Reversal Confirmation",
+  "type": "Business"
+ },
+ {
+  "code": "114",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "115",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "116",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "117",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "118",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "119",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "120",
+  "name": "Beneficiary Initiates Return",
+  "type": "Business"
+ },
+ {
+  "code": "NO",
+  "name": "Remitter Original transaction not found",
+  "type": "Technical"
+ },
+ {
+  "code": "TB",
+  "name": "Beneficiary Timeout",
+  "type": "Technical"
+ },
+ {
+  "code": "105",
+  "name": "Debit Reversal Confirmation Timeout",
+  "type": "Technical"
+ },
+ {
+  "code": "106",
+  "name": "Response to Complaint as Refund will be initiated",
+  "type": "Business"
+ },
+ {
+  "code": "TP",
+  "name": "Payee Timeout",
+  "type": "Technical"
+ },
+ {
+  "code": "UTO",
+  "name": "URCS Timeout",
+  "type": "Technical"
+ },
+ {
+  "code": "UT1",
+  "name": "Account Closed",
+  "type": "Technical"
+ },
+ {
+  "code": "UT2",
+  "name": "Party Instructions",
+  "type": "Technical"
+ },
+ {
+  "code": "UT3",
+  "name": "Credit Freeze",
+  "type": "Technical"
+ },
+ {
+  "code": "UT4",
+  "name": "Duplicate Processing",
+  "type": "Technical"
+ },
+ {
+  "code": "UT5",
+  "name": "Technical Error",
+  "type": "Technical"
+ },
+ {
+  "code": "UT6",
+  "name": "Account Closed",
+  "type": "Technical"
+ },
+ {
+  "code": "UT7",
+  "name": "Others",
+  "type": "Business"
+ },
+ {
+  "code": "21",
+  "name": "NO ACTION TAKEN (FULL REVERSAL)",
+  "type": "Technical"
+ },
+ {
+  "code": "32",
+  "name": "PARTIAL REVERSAL",
+  "type": "Business"
+ },
+ {
+  "code": "BT",
+  "name": "ACQUIRER/BENEFICIARY UNAVAILABLE(TIMEOUT)",
+  "type": "Technical"
+ },
+ {
+  "code": "RB",
+  "name": "CREDIT REVERSAL TIMEOUT(REVERSAL)",
+  "type": "Business"
+ },
+ {
+  "code": "RP",
+  "name": "PARTIAL DEBIT REVERSAL TIMEOUT",
+  "type": "Business"
+ },
+ {
+  "code": "RR",
+  "name": "DEBIT REVERSAL TIMEOUT(REVERSAL)",
+  "type": "Business"
+ },
+ {
+  "code": "UT",
+  "name": "REMITTER/ISSUER UNAVAILABLE (TIMEOUT)",
+  "type": "Technical"
+ },
+ {
+  "code": "HM1",
+  "name": "META.TAG.NAME MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "HM2",
+  "name": "META.TAG.VALUE MUST BE ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "T05",
+  "name": "TXN REFURL IS URL; MINLENGTH 1 MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "T08",
+  "name": "TXN.ORGTNXID MUST BE PRESENT ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "T09",
+  "name": "TXN.ORGTNXID IS ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "T10",
+  "name": "TXN.ORGTNXID IS NOT APPLICABLE FOR THIS TYPE OF TRANSACTION",
+  "type": "Business"
+ },
+ {
+  "code": "T11",
+  "name": "TXN.ORGRESPCD MUST BE PRESENT ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 3",
+  "type": "Business"
+ },
+ {
+  "code": "T15",
+  "name": "TXN.PURPOSE SHOULD BE 00 WHEN INITIATIONMODE 12",
+  "type": "Business"
+ },
+ {
+  "code": "IM1",
+  "name": "INITIATIONMODE=12 (FIR) NOT VALID FOR COLLECT",
+  "type": "Business"
+ },
+ {
+  "code": "IM2",
+  "name": "INITIATIONMODE=12 (FIR) NON-PREAPPROVED TRANSACTIONIS NOT ALLOWED",
+  "type": "Business"
+ },
+ {
+  "code": "IM4",
+  "name": "UPI 2.0 IS ALLOWING FIR ONLY",
+  "type": "Business"
+ },
+ {
+  "code": "IM5",
+  "name": "PAYEE PSP DOES NOT SUPPORT VERSION 2.0",
+  "type": "Business"
+ },
+ {
+  "code": "IM6",
+  "name": "BANK/PSP IS NOT SUPPORTING VERSION 2.0",
+  "type": "Business"
+ },
+ {
+  "code": "S01",
+  "name": "TXN RISKSCORE PROVIDER MUST BE PRESENT ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "S02",
+  "name": "TXN RISKSCORE TYPE MUST BE PRESENT ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "S03",
+  "name": "TXN RISKSCORE VALUE MUST BE PRESENT NUMERIC; MINLENGTH 1 MAXLENGTH 5",
+  "type": "Business"
+ },
+ {
+  "code": "L01",
+  "name": "RULE MUST BE PRESENT WITHIN RULES",
+  "type": "Business"
+ },
+ {
+  "code": "L02",
+  "name": "RULE ATTRIBUTE NAME MUST BE PRESENT; ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "L03",
+  "name": "VALUE MUST BE PRESENT; NUMERIC/DECIMAL",
+  "type": "Business"
+ },
+ {
+  "code": "L04",
+  "name": "RULE ATTRIBUTE VALUE MUST BE PRESENT; NUMERIC; MINLENGTH 1 MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "B08",
+  "name": "PAYER</PAYEE> ADDRESS CANNOT BE CHANGED",
+  "type": "Business"
+ },
+ {
+  "code": "V06",
+  "name": "PAYEE AMOUNT CANNOT BE CHANGED",
+  "type": "Business"
+ },
+ {
+  "code": "M05",
+  "name": "PAYER AND PAYEE TOTAL AMOUNT NOT MATCHING",
+  "type": "Business"
+ },
+ {
+  "code": "M06",
+  "name": "MORE THAN ONE PAYEE AMOUNT IS MISSING",
+  "type": "Business"
+ },
+ {
+  "code": "M07",
+  "name": "PAYER AMOUNT SHOULD BE GREATER THAN TOTAL PAYEE AMOUNT",
+  "type": "Business"
+ },
+ {
+  "code": "UP1",
+  "name": "NOT A VALID AMOUNT FOR THIS CATEGORY",
+  "type": "Business"
+ },
+ {
+  "code": "PM16",
+  "name": "ALREADY PROCESSED TRANSACTION",
+  "type": "Business"
+ },
+ {
+  "code": "PI0",
+  "name": "INSTITUTION TAG SHOULD BE PRESENT IF INITIATIONMODE=12 (FIR)",
+  "type": "Business"
+ },
+ {
+  "code": "PI1",
+  "name": "PAYER.INSTITUTION.TYPE MUST BE PRESENT AMONG MTO|BANK",
+  "type": "Business"
+ },
+ {
+  "code": "PI2",
+  "name": "PAYER.INSTITUTION.ROUTE MUST BE PRESENT AMONG MTSS|RDA",
+  "type": "Business"
+ },
+ {
+  "code": "PI3",
+  "name": "PAYER.INSTITUTION.NAME MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PI4",
+  "name": "PAYER.INSTITUTION.NAME.VALUE MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 100",
+  "type": "Business"
+ },
+ {
+  "code": "PI5",
+  "name": "PAYER.INSTITUTION.NAME.ACNUM MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "PI6",
+  "name": "PAYER.INSTITUTION.PURPOSE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PI7",
+  "name": "PAYER.INSTITUTION.PURPOSE.CODE MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "PI8",
+  "name": "PAYER.INSTITUTION.ORIGINATOR MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PI9",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.NAME MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "PJ1",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.REFNO MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "PJ2",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.ADDRESS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PJ3",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.ADDRESS.LOCATION MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 40",
+  "type": "Business"
+ },
+ {
+  "code": "PJ4",
+  "name": "PAYER.INSTITUTION.BENEFICIARY MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PJ5",
+  "name": "PAYER.INSTITUTION.BENEFICIARY.NAME MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "PJ6",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.TYPE MUST BE PRESENT, INDIVIDUAL|COMPANY",
+  "type": "Business"
+ },
+ {
+  "code": "PJ7",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.ADDRESS.CITYMUST BE PRESENT,MINLENGTH 1 MAXLENGTH 100",
+  "type": "Business"
+ },
+ {
+  "code": "PJ8",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.ADDRESS.COUNTRY MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 100",
+  "type": "Business"
+ },
+ {
+  "code": "PJ9",
+  "name": "PAYER.INSTITUTION.ORIGINATOR.ADDRESS.GEOCODE MUST BE PRESENT, IN nn.nnnn,nn.nnnn FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "PJ0",
+  "name": "PAYER.INSTITUTION.PURPOSE.NOTE MUST BE PRESENT,MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "PK0",
+  "name": "INSTITUTION TAG SHOULD NOT BE PRESENT IF INITIATIONMODE OTHER THAN 12",
+  "type": "Business"
+ },
+ {
+  "code": "T12",
+  "name": "TXN.CUSTREF MUST BE PRESENT; LENGTH 12",
+  "type": "Business"
+ },
+ {
+  "code": "T17",
+  "name": "TXN.TYPE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "IM3",
+  "name": "CRED BLOCK SHOULD BE UPIMANDATE OR PREAPPROVED IF INITIATIONMODE=11",
+  "type": "Business"
+ },
+ {
+  "code": "R01",
+  "name": "PAYER NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "R02",
+  "name": "PAYER.ADDR MUST BE VALID VPA MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "R03",
+  "name": "PAYER.NAME ALPHANUMERIC MINLEGTH 1 MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "R04",
+  "name": "PAYER.SEQNUM NUMERIC MINLEGTH 1 MAXLENGTH 3",
+  "type": "Business"
+ },
+ {
+  "code": "R05",
+  "name": "PAYER.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "R06",
+  "name": "PAYER.CODE NUMERIC OF LENGTH 4",
+  "type": "Business"
+ },
+ {
+  "code": "T20",
+  "name": "PAYER.INSTITUTION SHOULD NOT BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "B01",
+  "name": "PAYEES NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "B02",
+  "name": "PAYEE NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "B03",
+  "name": "PAYEE.ADDR MUST BE VALID VPA MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "B04",
+  "name": "PAYEE.SEQNUM NUMERIC MINLEGTH 1 MAXLENGTH 3",
+  "type": "Business"
+ },
+ {
+  "code": "B05",
+  "name": "PAYEE.NAME ALPHANUMERIC MINLEGTH 1 MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "B06",
+  "name": "PAYEE.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "B07",
+  "name": "PAYEE.CODE NUMERIC OF LENGTH 4",
+  "type": "Business"
+ },
+ {
+  "code": "B09",
+  "name": "MULTIPLE PAYEES NOT ALLOWED",
+  "type": "Business"
+ },
+ {
+  "code": "I01",
+  "name": "PAYER/PAYEE.INFO MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "I02",
+  "name": "PAYER/PAYEE .INFO.IDENTITY MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "I03",
+  "name": "PAYER/PAYEE.INFO.IDENTITY.TYPE MUST BE PRESENT MINLEGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "I04",
+  "name": "PAYER/PAYEE .INFO.IDENTITY VERIFIEDNAME MUST BE PRESENT ALPHANUMERIC MINLEGTH 1 MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "I05",
+  "name": "PAYER/PAYEE .INFO.RATING WHITELISTED MUST BE PRESENT MINLEGTH 1 MAXLENGTH 5",
+  "type": "Business"
+ },
+ {
+  "code": "D01",
+  "name": "PAYER/PAYEE.DEVICE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "D02",
+  "name": "PAYER/PAYEE. DEVICE.TAGS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "D03",
+  "name": "PAYER/PAYEE.TAG.DEVICE.NAME/VALUE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "D12",
+  "name": "TELECOM VALUE MUST BE MINLENGTH 1 MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "D13",
+  "name": "TELECOM TAG IS ALLOWED ONLY FOR TYPE=USDC/USDB",
+  "type": "Business"
+ },
+ {
+  "code": "A01",
+  "name": "PAYER/PAYEE.AC MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "A02",
+  "name": "PAYER/PAYEE .AC.ADDRTYPE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "A03",
+  "name": "PAYER/PAYEE .AC.DETAIL MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "A04",
+  "name": "PAYER/PAYEE .AC.NAME MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "A05",
+  "name": "PAYER/PAYEE .AC.DETAIL.AADHAR MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "A06",
+  "name": "PAYER/PAYEE .AC.DETAIL.ACCOUNT MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "A07",
+  "name": "PAYER/PAYEE .AC.DETAIL.MOBILE MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "A08",
+  "name": "PAYER/PAYEE .AC.DETAIL.CARD MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "A09",
+  "name": "PAYER/PAYEE .AC.DETAIL.VALUE INCORRECT FORMAT FOR / NAME",
+  "type": "Business"
+ },
+ {
+  "code": "A10",
+  "name": "PAYER/PAYEE .AC.DETAIL.VALUE MUST BE PRESENT FOR / NAME",
+  "type": "Business"
+ },
+ {
+  "code": "A11",
+  "name": "PAYER/PAYEE AADHAAR BASED TRANSACTIONS ARE NOT SUPPORTED PRESENTLY",
+  "type": "Business"
+ },
+ {
+  "code": "A12",
+  "name": "PAYER/PAYEE IFSC BASED TRANSACTIONS ARE NOT SUPPORTED PRESENTLY",
+  "type": "Business"
+ },
+ {
+  "code": "A13",
+  "name": "PAYER/PAYEE MMID BASED TRANSACTIONS ARE NOT SUPPORTED PRESENTLY",
+  "type": "Business"
+ },
+ {
+  "code": "A14",
+  "name": "PAYER/PAYEE CARD BASED TRANSACTIONS ARE NOT SUPPORTED PRESENTLY",
+  "type": "Business"
+ },
+ {
+  "code": "C11",
+  "name": "PAYER/PAYEE.CRED. SHOULD NOT BE SENT",
+  "type": "Business"
+ },
+ {
+  "code": "C12",
+  "name": "PAYER/PAYEE.CRED.CODE SHOULD NOT BE PRESENT AND BE EITHER NPCI OR UIDAI",
+  "type": "Business"
+ },
+ {
+  "code": "V02",
+  "name": "PAYER/PAYEE .AMOUNT.CUR MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "V04",
+  "name": "PAYER/PAYEE .AMOUNT.SPLIT.NAME MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "V05",
+  "name": "PAYER/PAYEE .AMOUNT.SPLIT.VALUE MUST BE PRESENT MINLENGTH 1 MAXLENGTH 18",
+  "type": "Business"
+ },
+ {
+  "code": "M01",
+  "name": "PAYEE.AMOUNT.CUR MUST BE CONSISTENT",
+  "type": "Business"
+ },
+ {
+  "code": "M02",
+  "name": "PAYER.AMOUNT.CUR MUST BE MATCHED WITH PAYEE.AMOUNT.CUR",
+  "type": "Business"
+ },
+ {
+  "code": "M03",
+  "name": "PAYER & PAYEE TOTAL AMOUNT NOT MATCHING",
+  "type": "Business"
+ },
+ {
+  "code": "M04",
+  "name": "ONE OR MORE PAYEE AMOUNT IS MISSING",
+  "type": "Business"
+ },
+ {
+  "code": "PM0",
+  "name": "MERCHANT TAG IS MANDATORY IF PAYER/PAYEE IS ENTITY",
+  "type": "Business"
+ },
+ {
+  "code": "PM1",
+  "name": "PAYER/PAYEE.MERCHANT.IDENTIFIER.SUBCODE MUST BE OF LENGTH 4",
+  "type": "Business"
+ },
+ {
+  "code": "PM2",
+  "name": "PAYER/PAYEE.MERCHANT.IDENTIFIER.MID MUST BE OF MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "PM3",
+  "name": "PAYER/PAYEE.MERCHANT.IDENTIFIER.SID MUST BE OF MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "PM4",
+  "name": "PAYER/PAYEE.MERCHANT.IDENTIFIER.TID MUST BE OF MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "PM5",
+  "name": "PAYER/PAYEE.MERCHANT.NAME.BRAND MUST BE OF MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "PM6",
+  "name": "PAYER/PAYEE.MERCHANT.NAME.LEGAL MUST BE OF MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "PM7",
+  "name": "PAYER/PAYEE.MERCHANT.NAME.FRANCHISE MUST BE OF MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "PM8",
+  "name": "PAYER/PAYEE.MERCHANT.OWNERSHIP MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PM9",
+  "name": "PAYER/PAYEE.MERCHANT.OWNERSHIP.TYPE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PN0",
+  "name": "MERCHANT TAG SHOULD NOT BE PRESENT IF PAYER/PAYEE IS PERSON",
+  "type": "Business"
+ },
+ {
+  "code": "PN1",
+  "name": "PAYER/PAYEE.MERCHANT.IDENTIFIER.MERCHANT.TYPE MUST BE VALID",
+  "type": "Business"
+ },
+ {
+  "code": "PN2",
+  "name": "PAYER.MERCHANT.TYPE MUST BE PRESENT AMONG SMALL|LARGE",
+  "type": "Business"
+ },
+ {
+  "code": "H02",
+  "name": "VER NUMERIC/DECIMAL MIN LENGTH 1 MAX LENGTH 6",
+  "type": "Business"
+ },
+ {
+  "code": "H03",
+  "name": "TS MUST BE ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "H06",
+  "name": "MSGID MUST BE PRESENT MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "T01",
+  "name": "TXN NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "T02",
+  "name": "TXN.ID MUST BE PRESENT MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "T03",
+  "name": "TXN.NOTE ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "T04",
+  "name": "TXN.REFID ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "T06",
+  "name": "TXN.TS MUST BE ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "T07",
+  "name": "TXN.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "T13",
+  "name": "TXN.SUBTYPE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "TR1",
+  "name": "TXN RISKSCORE PROVIDER MUST BE PRESENT ALPHANUMERIC MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "TR2",
+  "name": "TXN RISKSCORE TYPE MUST BE PRESENT ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "TR3",
+  "name": "TXN RISKSCORE VALUE MUST BE PRESENT NUMERIC; MINLENGTH 1 MAXLENGTH 5",
+  "type": "Business"
+ },
+ {
+  "code": "E01",
+  "name": "<RESP> MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "E02",
+  "name": "RESP.MSGID MUST BE PRESENT MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "E03",
+  "name": "RESP.RESULT MUST BE PRESENT ALPHANUMERIC MIN LENGTH 1 MAX LENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "E04",
+  "name": "RESP.ERRORCODE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "E05",
+  "name": "RESP.ERRORCODE SHOULD NOT BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "E06",
+  "name": "RESP.ERRORCODE MUST BE SUCCESS OR FAILURE",
+  "type": "Business"
+ },
+ {
+  "code": "E07",
+  "name": "TYPE IS MANDATORY & ALPHANUMERIC",
+  "type": "Business"
+ },
+ {
+  "code": "E08",
+  "name": "SEQNUM IS MANDATORY & NUMERIC",
+  "type": "Business"
+ },
+ {
+  "code": "E09",
+  "name": "ADDR IS MANDATORY & ALPHANUMERIC",
+  "type": "Business"
+ },
+ {
+  "code": "E10",
+  "name": "SETTLEAMOUNT IS MANDATORY & DECIMAL",
+  "type": "Business"
+ },
+ {
+  "code": "E11",
+  "name": "SETTLECURRENCY IS MANDATORY & TEXT",
+  "type": "Business"
+ },
+ {
+  "code": "E12",
+  "name": "APPROVALNUM IS MANDATORY & TEXT",
+  "type": "Business"
+ },
+ {
+  "code": "E13",
+  "name": "RESPCODE IS MANDATORY & ALPHANUMERIC AND MUST BE VALID",
+  "type": "Business"
+ },
+ {
+  "code": "E14",
+  "name": "SETTLEAMOUNT OF FAILURE CASES CANNOT BE MORE THAN ZERO",
+  "type": "Business"
+ },
+ {
+  "code": "E15",
+  "name": "INVALID RESPONSE CODE FOR THIS API",
+  "type": "Business"
+ },
+ {
+  "code": "E16",
+  "name": "REF.ACNUM MUST BE OF MINLENGTH 1 MAXLENGTH 16",
+  "type": "Business"
+ },
+ {
+  "code": "E17",
+  "name": "REF.CODE MUST BE OF LENGTH 4",
+  "type": "Business"
+ },
+ {
+  "code": "E18",
+  "name": "REF.IFSC MUST BE OF LENGTH 11",
+  "type": "Business"
+ },
+ {
+  "code": "E19",
+  "name": "REF.ACCTYPE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "Z02",
+  "name": "VER NUMERIC/DECIMAL MIN LENGTH 1 MAX LENGTH 6",
+  "type": "Business"
+ },
+ {
+  "code": "Z03",
+  "name": "TS MUST BE ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "Z06",
+  "name": "MSGID MUST BE PRESENT MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "P01",
+  "name": "PAYER NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "P02",
+  "name": "PAYER.ADDR MUST BE VALID VPA MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "P03",
+  "name": "PAYER.NAME ALPHANUMERIC MINLEGTH 1 MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "P04",
+  "name": "PAYER.SEQNUM NUMERIC MINLEGTH 1 MAXLENGTH 3",
+  "type": "Business"
+ },
+ {
+  "code": "P05",
+  "name": "PAYER.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "P06",
+  "name": "PAYER.CODE NUMERIC OF LENGTH 4",
+  "type": "Business"
+ },
+ {
+  "code": "P09",
+  "name": "PAYER.AADHAARCONSENT MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "Y01",
+  "name": "LINK NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "Y02",
+  "name": "LINK.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "Y03",
+  "name": "LINK.VALUE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "K01",
+  "name": "PAYER/PAYEE.AC MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "K02",
+  "name": "PAYER/PAYEE .AC.ADDRTYPE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "K03",
+  "name": "PAYER/PAYEE .AC.DETAIL MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "K04",
+  "name": "PAYER/PAYEE .AC.NAME MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "K05",
+  "name": "PAYER/PAYEE .AC.DETAIL.AADHAR MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "K06",
+  "name": "PAYER/PAYEE .AC.DETAIL.ACCOUNT MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "K07",
+  "name": "PAYER/PAYEE .AC.DETAIL.MOBILE MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "K08",
+  "name": "PAYER/PAYEE .AC.DETAIL.CARD MUST BE PRESENT OR NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "K09",
+  "name": "PAYER/PAYEE .AC.DETAIL.VALUE MUST BE PRESENT FOR / NAME",
+  "type": "Business"
+ },
+ {
+  "code": "W01",
+  "name": "PAYER/PAYEE .CREDS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W02",
+  "name": "PAYER/PAYEE .CREDS.CRED MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W03",
+  "name": "PAYER/PAYEE.CRED DATA IS WRONG",
+  "type": "Business"
+ },
+ {
+  "code": "W04",
+  "name": "PAYER/PAYEE .CRED.AADHAR MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W05",
+  "name": "PAYER/PAYEE .CRED.OTP MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W06",
+  "name": "PAYER/PAYEE .CRED.PIN MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W07",
+  "name": "PAYER/PAYEE .CRED.CARD MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W08",
+  "name": "PAYER/PAYEE .CRED.PREAPPROVED MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W09",
+  "name": "PAYER/PAYEE .CRED.DATA MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "W10",
+  "name": "PAYER/PAYEE . .CRED.DATA ENCRYPTED AUTHENTICATION MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "X01",
+  "name": "TXN NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "X02",
+  "name": "TXN.ID MUST BE PRESENT MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "X03",
+  "name": "TXN.NOTE ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 50",
+  "type": "Business"
+ },
+ {
+  "code": "X04",
+  "name": "TXN.REFID ALPHANUMERIC; MINLENGTH 1 MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "X06",
+  "name": "TXN.TS MUST BE ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "X07",
+  "name": "TXN.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "X08",
+  "name": "TXN.ORGTXNDATE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "X09",
+  "name": "TXN.ORGTXNDATE SHOULD BE WITHIN 90 DAYS",
+  "type": "Business"
+ },
+ {
+  "code": "IM0",
+  "name": "INITIATIONMODE SHOULD BE PRESENT AND VALUE(00-14)",
+  "type": "Business"
+ },
+ {
+  "code": "T16",
+  "name": "IF SUBTYPE = MANDATE, THENUMN IS MANDATORY",
+  "type": "Business"
+ },
+ {
+  "code": "BA1",
+  "name": "TXN.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "BA2",
+  "name": "AMOUNT TAG MUST BE PRESENT.",
+  "type": "Business"
+ },
+ {
+  "code": "BA3",
+  "name": "BAL.DATA SHOULD BE PRESENT/VALID IF TXN.TYPE=BALCHK",
+  "type": "Business"
+ },
+ {
+  "code": "F01",
+  "name": "REGDETAILS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F02",
+  "name": "REGDETAILS.DETAIL MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F03",
+  "name": "REGDETAILS.DETAIL NAME/VALUE SHOULD BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F04",
+  "name": "REGDETAILS.DETAIL NAME NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "F05",
+  "name": "REGDETAILS.CRED NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F06",
+  "name": "REGDETAILS.CRED DATA IS WRONG",
+  "type": "Business"
+ },
+ {
+  "code": "F07",
+  "name": "REGDETAILS.CRED.OTP MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F08",
+  "name": "REGDETAILS.CRED.PINMUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F09",
+  "name": "REGDETAILS.CRED.DATA MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "F10",
+  "name": "REGDETAILS.CRED.DATA ENCRYPTED AUTHENTICATION MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "FM2",
+  "name": "REGDETAILS.TYPE MUST BE FORMAT2",
+  "type": "Business"
+ },
+ {
+  "code": "G01",
+  "name": "HBTMSG MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G02",
+  "name": "HBTMSG.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G03",
+  "name": "VALUE NOT VALID FOR HBTMSG.TYPE",
+  "type": "Business"
+ },
+ {
+  "code": "G04",
+  "name": "VALUE NOT VALID FOR HBTMSGRESP.RESULT",
+  "type": "Business"
+ },
+ {
+  "code": "G05",
+  "name": "VALUE NOT VALID FOR HBTMSGRESP.ERRORCODE",
+  "type": "Business"
+ },
+ {
+  "code": "G11",
+  "name": "VAELIST.VAE.OP/NAME MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G12",
+  "name": "VAELIST.VAE.NAME MUST BE PRESENT, MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "G13",
+  "name": "VAELIST.VAE.ADDR MUST BE VALID VPA, MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "G14",
+  "name": "VAELIST.VAE.LOGO MUST BE VALID, MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "G15",
+  "name": "VAELIST.VAE.URL MUST BE VALID URL, MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "G17",
+  "name": "VAELIST.VAE.KEY.CODE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G18",
+  "name": "VAELIST.VAE.KEY.TYPE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G19",
+  "name": "VAELIST.VAE.KEY.KI MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G20",
+  "name": "VAELIST.VAE.KEY.KEYVALUE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G21",
+  "name": "REQMSG MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G22",
+  "name": "REQMSG.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G23",
+  "name": "VALUE NOT VALID FOR REQMSG.TYPE",
+  "type": "Business"
+ },
+ {
+  "code": "G24",
+  "name": "REQMSG.ADDR MUST BE VALID VPA, MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "G25",
+  "name": "CERTIFICATE NOT FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "G26",
+  "name": "SIGNATURE ERROR",
+  "type": "Business"
+ },
+ {
+  "code": "G27",
+  "name": "SIGNATURE MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "G51",
+  "name": "RESP.MERCHANT MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G52",
+  "name": "RESP.MSGID MUST BE PRESENT, MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "G53",
+  "name": "RESP.RESULT MUST BE PRESENT ALPHANUMERIC, MIN LENGTH 1, MAX LENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "G54",
+  "name": "RESP.ERRORCODE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G55",
+  "name": "RESP.ERRORCODE SHOULD NOT BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G56",
+  "name": "RESP.MASKNAME MUST BE PRESENT; MINLENGTH 1, MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "G61",
+  "name": "PAYER.INFO MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G62",
+  "name": "PAYER.INFO.IDENTITY MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G63",
+  "name": "PAYER.INFO.IDENTITY.TYPE MUST BE PRESENT,MINLENGTH 1, MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "G64",
+  "name": "PAYER.INFO.IDENTITY VERIFIEDNAME MUST BE PRESENT, ALPHANUMERIC, MINLENGTH 1, MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "G65",
+  "name": "PAYER.INFO.RATING VERIFIEDADDRESS MUST BE PRESENT, MINLENGTH 1, MAXLENGTH 5",
+  "type": "Business"
+ },
+ {
+  "code": "G66",
+  "name": "ACCOUNT REFERENCE NUMBER MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G67",
+  "name": "ACCOUNT TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G68",
+  "name": "ACCOUNT AEBA MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G69",
+  "name": "ACCOUNT MBEBA MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G70",
+  "name": "ACCOUNT IFSC MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G71",
+  "name": "MASKED ACCOUNT NUMBER MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G72",
+  "name": "ACCOUNT MMID MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G73",
+  "name": "CREDS ALLOWED MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G74",
+  "name": "INCORRECT CRED SUBTYPE FOR THE MOBILE BANKING REGISTRATION FORMAT USED",
+  "type": "Business"
+ },
+ {
+  "code": "G75",
+  "name": "ACCOUNT NAME MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G76",
+  "name": "AADHAAR NUMBER MUST BE PRESENT IF AEBA=Y AND AADHAARCONSENT=Y",
+  "type": "Business"
+ },
+ {
+  "code": "G77",
+  "name": "RESP.CODE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G78",
+  "name": "RESP.TYPE MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G79",
+  "name": "RESP.IFSC MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G80",
+  "name": "RESP.IIN MUST BE PRESENT/VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G81",
+  "name": "RESP.SECUREPINURL MUST BE OF MINLENGTH 1 MAXLENGTH 100",
+  "type": "Business"
+ },
+ {
+  "code": "G82",
+  "name": "PAYER REQIDDETAILS. NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G83",
+  "name": "PAYER REQIDDETAILS.IDS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G84",
+  "name": "REQIDDETAILS.ID.NAME VALUE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G85",
+  "name": "REQIDDETAILS.ID.NAME VALUE MUST BE PRESENT MINLENGTH M,MAXLENGTH N",
+  "type": "Business"
+ },
+ {
+  "code": "G86",
+  "name": "RESPIDDETATILS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G87",
+  "name": "RESPIDDETAILS.ID NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G88",
+  "name": "RESPIDDETAILS.ID DETAILS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "G89",
+  "name": "PAYER RESPIDDETAILS.ID NAME/VALUE MUST BE PRESENT AND VALID",
+  "type": "Business"
+ },
+ {
+  "code": "G90",
+  "name": "ID DETAILS VALUE MUST BE PRESENT FOR DETAIL NAME",
+  "type": "Business"
+ },
+ {
+  "code": "G91",
+  "name": "ID DETAIL VALUE INCORRECT FORMAT FOR DETAIL NAME",
+  "type": "Business"
+ },
+ {
+  "code": "G94",
+  "name": "PAYER PAN DIFFERS FROM ORGIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "G95",
+  "name": "PAYER UMN DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "G96",
+  "name": "ID PAN/AADHAR/VOTERID/DRIVINGLICENSE ALLOWED ONLY IF TXNTYPE IS VALCUST",
+  "type": "Business"
+ },
+ {
+  "code": "G97",
+  "name": "ID UMN ALLOWED ONLY IF TXNTYPE IS MANDATE NOTIFICATION",
+  "type": "Business"
+ },
+ {
+  "code": "G98",
+  "name": "ID ACNATURE/ACHOLDER ALLOWED ONLY IF TXNTYPE IS VALCUST",
+  "type": "Business"
+ },
+ {
+  "code": "J01",
+  "name": "PAYEE NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "J02",
+  "name": "PAYEE.ADDR MUST BE VALID VPA, MAXLENGTH 255",
+  "type": "Business"
+ },
+ {
+  "code": "J03",
+  "name": "PAYEE.NAME ALPHANUMERIC, MINLENGTH 1 MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "J04",
+  "name": "PAYEE.SEQNUM NUMERIC, MINLENGTH 1 MAXLENGTH 3",
+  "type": "Business"
+ },
+ {
+  "code": "J07",
+  "name": "PAYEE.CODE NUMERIC OF LENGTH 4",
+  "type": "Business"
+ },
+ {
+  "code": "J08",
+  "name": "PAYEE.TYPE MUST BE VALID",
+  "type": "Business"
+ },
+ {
+  "code": "KI1",
+  "name": "VAE.KEY.TAGS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "KI2",
+  "name": "KEY.CODE MUST BE PRESENT, MINLENGTH 1, MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "KI3",
+  "name": "KEY.TYPE MUST BE PRESENT, MINLENGTH 1, MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "KI4",
+  "name": "KEY.KI MUST BE PRESENT IN FORMAT YYYYMMDD",
+  "type": "Business"
+ },
+ {
+  "code": "KI5",
+  "name": "KEY.KEYVALUE MUST BE PRESENT.",
+  "type": "Business"
+ },
+ {
+  "code": "O01",
+  "name": "PAYER/PAYEE.INFO MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "O02",
+  "name": "PAYER/PAYEE .INFO.IDENTITY MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "O03",
+  "name": "PAYER/PAYEE.INFO.IDENTITY.TYPE MUST BE PRESENT, MINLENGTH 1, MAXLENGTH 20",
+  "type": "Business"
+ },
+ {
+  "code": "O04",
+  "name": "PAYER/PAYEE .INFO.IDENTITY VERIFIEDNAME MUST BE PRESENT, ALPHANUMERIC, MINLENGTH 1, MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "O05",
+  "name": "PAYER/PAYEE .INFO.RATING WHITELISTED MUST BE PRESENT, MINLENGTH 1, MAXLENGTH 5",
+  "type": "Business"
+ },
+ {
+  "code": "P07",
+  "name": "PAYER.BAL MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "P08",
+  "name": "PAYER.BAL.DATA MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "PT1",
+  "name": "PTYPE TAG VALUE SHOULD BE UPIMANDATE",
+  "type": "Business"
+ },
+ {
+  "code": "PV1",
+  "name": "PSP DOES NOT SUPPORT VERSION VALCUST 2.4",
+  "type": "Business"
+ },
+ {
+  "code": "PV2",
+  "name": "PAYER PSP DOES NOT SUPPORT VERSION VALCUST 2.4",
+  "type": "Business"
+ },
+ {
+  "code": "PV3",
+  "name": "PAYEE PSP DOES NOT SUPPORT VERSION VALCUST 2.4",
+  "type": "Business"
+ },
+ {
+  "code": "PV4",
+  "name": "REMIT PSP DOES NOT SUPPORT VERSION VALCUST 2.4",
+  "type": "Business"
+ },
+ {
+  "code": "PV5",
+  "name": "BENEFICIARY PSP DOES NOT SUPPORT VERSION VALCUST 2.4",
+  "type": "Business"
+ },
+ {
+  "code": "Q01",
+  "name": "PAYER/PAYEE.DEVICE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "Q02",
+  "name": "PAYER/PAYEE. DEVICE.TAGS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "Q03",
+  "name": "PAYER/PAYEE.TAG.DEVICE.NAME/VALUE MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "Q13",
+  "name": "PAYEE.AMOUNT IS NOT ALLOWED ONLY IF TXNTYPE IS NOT MANDATE NOTIFICATION",
+  "type": "Business"
+ },
+ {
+  "code": "Q14",
+  "name": "PAYER AMOUNT IS NOT ALLOWED ONLY IF TXNTYPE IS VALCUST/MANDATENOTIFICATION",
+  "type": "Business"
+ },
+ {
+  "code": "TT4",
+  "name": "VERSION 2.0 LIST_PSP_KEYS TAGS NOT SUPPORTED IN 1.0",
+  "type": "Business"
+ },
+ {
+  "code": "UH1",
+  "name": "HEADER VERSION MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "UV2",
+  "name": "REQRESP VERSION MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "HV0",
+  "name": "HEADER MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "HV1",
+  "name": "HEADER VER DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "HV2",
+  "name": "HEADER TS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "HV3",
+  "name": "ORGID DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "HV4",
+  "name": "HEADER MSGID DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MA0",
+  "name": "MANDATE NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MA1",
+  "name": "MANDATE.NAME ALPHANUMERIC; MINLENGTH 1 , MAXLENGTH 99",
+  "type": "Business"
+ },
+ {
+  "code": "MA2",
+  "name": "MANDATE.TXNID MUST BE PRESENT, MUST BE 35 CHARACTERS OF ALPHANUMERIC",
+  "type": "Business"
+ },
+ {
+  "code": "MA3",
+  "name": "MANDATE.TXNID AND TXN.ID MUST BE SAME",
+  "type": "Business"
+ },
+ {
+  "code": "MA4",
+  "name": "MANDATE.UMNMUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MA5",
+  "name": "MANDATE.UMNMUST BE PRESENT, LENGTH 32",
+  "type": "Business"
+ },
+ {
+  "code": "MA6",
+  "name": "MANDATE.TS MUST BE PRESENT AND SHOULD BE IN ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "MA7",
+  "name": "MANDATE.REVOKEABLE MUST BE PRESENT, REVOKABLE.TYPE MUST BE Y OR N",
+  "type": "Business"
+ },
+ {
+  "code": "MA8",
+  "name": "MANDATE.SHARETOPAYEE 'N' IS APPLICABLE ONLY FOR ONETIME RECURRENCE PATTERN AS WELL AS FOR PAYER INITIATED TRANSACTIONS ONLY",
+  "type": "Business"
+ },
+ {
+  "code": "MA9",
+  "name": "MANDATE.VALIDITY MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MA10",
+  "name": "MANDATE.UMNMUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MA11",
+  "name": "MANDATE.UMNSHOULD NOT BE PRESENT FOR PAYEE INITIATED TRANSACTION",
+  "type": "Business"
+ },
+ {
+  "code": "MB0",
+  "name": "MANDATE.VALIDITY.START MUST BE PRESENT, DATE FORMAT DDMMYYYY, START DATE MUST BE TODAY'S DATE OR LATER",
+  "type": "Business"
+ },
+ {
+  "code": "MB1",
+  "name": "MANDATE.VALIDITY.END MUST BE PRESENT, DATE FORMAT DDMMYYYY, END DATE MUST BE GREATER THAN TODAY'S DATE",
+  "type": "Business"
+ },
+ {
+  "code": "MB2",
+  "name": "MANDATE.AMOUNT MUST BE PRESENT, VALUE AND RULE SHOULD NOT BE EMPTY",
+  "type": "Business"
+ },
+ {
+  "code": "MB3",
+  "name": "MANDATE.AMOUNT.RULE MUST BE PRESENT, RULE MUST BE EXACT/MAX",
+  "type": "Business"
+ },
+ {
+  "code": "MB4",
+  "name": "MANDATE.RECURRENCE MUST BE PRESENT, MANDATE.RECURRENCE.PATTERN MUST BE ONETIME OR DAILY OR WEEKLY",
+  "type": "Business"
+ },
+ {
+  "code": "MB5",
+  "name": "MANDATE.RECURRENCE.RULE MUST BE PRESENT, MANDATE.RECURRENCE.RULE.TYPE MUST BE AFTER OR ON OR BEFORE",
+  "type": "Business"
+ },
+ {
+  "code": "MB6",
+  "name": "MANDATE.RECURRENCE.RULE MUST BE PRESENT, MANDATE.RECURRENCE.RULE.VALUE IN BETWEEN 1 TO 7 ONLY WHEN MANDATE.RECURRENCE.PATTERN IS WEEKLY",
+  "type": "Business"
+ },
+ {
+  "code": "MB7",
+  "name": "MANDATE.RECURRENCE.RULE NOT APPLICABLE FOR MANDATE.RECURRENCE.PATTERN ONETIME/DAILY/WEEKLY/FORTNIGHTLY/MONTHLY/ BIMONTHLY/QUARTERLY/HALFYEARLY/YEARLY/ASPRESENTED",
+  "type": "Business"
+ },
+ {
+  "code": "MB8",
+  "name": "MANDATE RECURRENCE PATTERN.BLOCK=N IS ALLOWED ONLY IF THE PURPOSE CODE=14",
+  "type": "Business"
+ },
+ {
+  "code": "MB9",
+  "name": "MANDATE RECURRENCE PATTERN. REVOKABLE=Y, ONLY Y IS ALLOWED IF THE PURPOSE CODE=14",
+  "type": "Business"
+ },
+ {
+  "code": "MC3",
+  "name": "MANDATE.UMNCANNOT BE GENERATED BY PAYEE",
+  "type": "Business"
+ },
+ {
+  "code": "MC4",
+  "name": "GLOBAL ADDRESS NOT SUPPORTED IN MANDATE",
+  "type": "Business"
+ },
+ {
+  "code": "MN0",
+  "name": "MANDATE TAG DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN1",
+  "name": "MANDATE.NAME DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN2",
+  "name": "MANDATE.TXNID DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN3",
+  "name": "MANDATE.UMNDIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN4",
+  "name": "MANDATE.TS DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN5",
+  "name": "MANDATE.REVOKEABLE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN6",
+  "name": "MANDATE.SHARETOPAYEE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN7",
+  "name": "MANDATE.BLOCKFUND DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN8",
+  "name": "MANDATE.TYPE DIFFERS FROM ORIGINAL REQUEST, MANDATE.AMOUNT DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MN9",
+  "name": "MANDATE.RECURRENCE.PATTERN DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "VZ1",
+  "name": "MANDATE.RECURRENCE RULE TAG SHOULD NOT BE PRESENT-REMITTER BANK NOT CERTIFIED FOR 2.7",
+  "type": "Business"
+ },
+ {
+  "code": "VZ2",
+  "name": "MANDATE.RECURRENCE RULE TAG SHOULD NOT BE PRESENT- BENEFICIARY BANK NOT CERTIFIED FOR 2.7",
+  "type": "Business"
+ },
+ {
+  "code": "VZ3",
+  "name": "MANDATE RECURRENCE RULE TAG SHOULD NOT BE PRESENT- PAYER PSP NOT CERTIFIED FOR 2.7",
+  "type": "Business"
+ },
+ {
+  "code": "VZ4",
+  "name": "MANDATE RECURRENCE RULE TAG SHOULD NOT BE PRESENT \u2013PAYEE PSP NOT CERTIFIED FOR 2.7",
+  "type": "Business"
+ },
+ {
+  "code": "MP0",
+  "name": "BLOCKFUND IS ALLOWED ONLY IF THE PURPOSE=01",
+  "type": "Business"
+ },
+ {
+  "code": "MP1",
+  "name": "BLOCKFUND=Y IS ALLOWED FOR CREATE/UPDATE AND BLOCKFUND=N IS ALLOWED FOR REVOKE",
+  "type": "Business"
+ },
+ {
+  "code": "MP2",
+  "name": "MANDATE.AMOUNT CAN ONLY BE UPDATED IF PURPOSE=01",
+  "type": "Business"
+ },
+ {
+  "code": "MP3",
+  "name": "RECURRENCE PATTERN IS ALWAYS ONETIME IF PURPOSE=01",
+  "type": "Business"
+ },
+ {
+  "code": "MP4",
+  "name": "AMOUNT RULE SHOULD BE ALWAYS MAX IF PURPOSE=01",
+  "type": "Business"
+ },
+ {
+  "code": "MP5",
+  "name": "SHARETOPAYEE=Y FOR PAYER INITIATED IF PURPOSE=01",
+  "type": "Business"
+ },
+ {
+  "code": "MP6",
+  "name": "PAYER PSP DOES NOT SUPPORT VERSION MANDATE 2.1",
+  "type": "Business"
+ },
+ {
+  "code": "MP7",
+  "name": "PAYEE PSP DOES NOT SUPPORT VERSION MANDATE 2.1",
+  "type": "Business"
+ },
+ {
+  "code": "MP8",
+  "name": "REMITTER BANK DOES NOT SUPPORT VERSION MANDATE 2.1",
+  "type": "Business"
+ },
+ {
+  "code": "MP9",
+  "name": "BENIFICIARY BANK DOES NOT SUPPORTS VERSION MANDATE 2.1",
+  "type": "Business"
+ },
+ {
+  "code": "MV0",
+  "name": "MANDATE.VALIDITY DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MV1",
+  "name": "MANDATE.VALIDITY.START DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "MV2",
+  "name": "MANDATE.VALIDITY.END DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PA0",
+  "name": "PAYER/PAYEES.AC DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PA1",
+  "name": "PAYER/PAYEES.AC.ADDRTYPE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PA2",
+  "name": "PAYER/PAYEES.AC.DETAILS DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PA3",
+  "name": "PAYER/PAYEES.ACCOUNT DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PR0",
+  "name": "PAYER DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PR1",
+  "name": "PAYER.ADDR DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PR2",
+  "name": "PAYER.NAME DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PR3",
+  "name": "PAYER.CODE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PR4",
+  "name": "PAYER.SEQNUM DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PR5",
+  "name": "PAYER.TYPE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PY1",
+  "name": "PAYEES.NAME DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PY2",
+  "name": "PAYEES.ADDR DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PY3",
+  "name": "PAYEES.SEQNUM DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PY4",
+  "name": "PAYEE CODE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "PY5",
+  "name": "PAYEES.TYPE DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "RM1",
+  "name": "REQMANDATE MUST BE PRESENT, UMN SHOULD BE ALWAYS CREATED BY PAYER (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM2",
+  "name": "UMN HANDLER AND ORG ID SHOULD BE SAME (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM3",
+  "name": "TXNID AND MANDATE TXNID SHOULD BE SAME (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM5",
+  "name": "PAYEE INITIATED MANDATE SHOULD NOT HAVE SHARETOPAYEE TAG (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM7",
+  "name": "VALIDITY START DATE SHOULD BE GREATER THAN OR EQUAL TO THE CURRENT DATE (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM8",
+  "name": "VALIDITY END DATE SHOULD BE GREATER THAN OR EQUAL TO THE CURRENT DATE (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM9",
+  "name": "SHARETOPAYEE SHOULD BE ALLOWED ONLY FOR PAYER AND RECURRENCE PATTERN SHOULD BE 'ONETIME' FOR BOTH PAYER/PAYEE (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "RM11",
+  "name": "BLOCKFUND SHOULD BE 'Y' WHEN MANDATE IS CREATE/UPDATE (REQAUTHMANDATE)",
+  "type": "Business"
+ },
+ {
+  "code": "UO3",
+  "name": "PSP does not supports version mandate 2.1",
+  "type": "Business"
+ },
+ {
+  "code": "UO4",
+  "name": "ReqMandateConfirmation negative Ack receivedfrom Payee",
+  "type": "Technical"
+ },
+ {
+  "code": "UO5",
+  "name": "Final Response Mandate negative Ack received from Payer",
+  "type": "Technical"
+ },
+ {
+  "code": "UO7",
+  "name": "Mandate OrgId or UMN address not matchedwith Payer VPA Address",
+  "type": "Business"
+ },
+ {
+  "code": "UO8",
+  "name": "Mandate UMN address either not Active or not Exists",
+  "type": "Business"
+ },
+ {
+  "code": "UO9",
+  "name": "Mandate UMN address exists already",
+  "type": "Business"
+ },
+ {
+  "code": "MX0",
+  "name": "ReqAuthMandate API Not Supported By Bank",
+  "type": "Business"
+ },
+ {
+  "code": "MX1",
+  "name": "RespAuthMandate API Not Supported By Bank",
+  "type": "Business"
+ },
+ {
+  "code": "MX2",
+  "name": "RespMandate API Not Supported By Bank",
+  "type": "Business"
+ },
+ {
+  "code": "MX3",
+  "name": "RespMandateConfirmation API Not Supported By Bank",
+  "type": "Business"
+ },
+ {
+  "code": "MX4",
+  "name": "ReqAuthMandate API Not Supported By Bank",
+  "type": "Business"
+ },
+ {
+  "code": "MX5",
+  "name": "ReqMandateConfirmation API Not Supported By Bank",
+  "type": "Business"
+ },
+ {
+  "code": "VZ6",
+  "name": "Payer PSP not certified for Mandate use case",
+  "type": "Business"
+ },
+ {
+  "code": "VZ8",
+  "name": "Remitter bank not certified for Mandate use case",
+  "type": "Business"
+ },
+ {
+  "code": "OR1",
+  "name": "REFUND IS ALLOWED ONLY FOR 2.0",
+  "type": "Business"
+ },
+ {
+  "code": "OR2",
+  "name": "TXN.ORGTNXID MUST BE PRESENT/ VALID FOR REFUND; ALPHANUMERIC; MINLENGTH 1 , MAXLENGTH 35 GOING SUCCESS",
+  "type": "Business"
+ },
+ {
+  "code": "OR3",
+  "name": "TXN.ORGTNXDATE MUST BE PRESENT/ VALID FOR REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "OR4",
+  "name": "TXN.ORGRRN MUST BE PRESENT/ VALID FOR REFUND; NUMERIC; LENGTH 12",
+  "type": "Business"
+ },
+ {
+  "code": "OR5",
+  "name": "PAYEE.GLOBAL ADDRESS MUST BE ACCT NUMBER AND IFSC ONLY FOR REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "OR6",
+  "name": "PAYEE ACCOUNT DETAILS MUST BE PRESENT OR VPA MUST BE GLOBAL ADDRESS(A/C NO &AMP; IFSC) .",
+  "type": "Business"
+ },
+ {
+  "code": "OR7",
+  "name": "PAYER MUST BE ENTITY FOR TYPE REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "OR8",
+  "name": "PAYEE MUST BE PERSON FOR TYPE REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "OR9",
+  "name": "PAYER.CRED.PREAPPROVED MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "R10",
+  "name": "Payee redundant or duplicate payment instrument",
+  "type": "Business"
+ },
+ {
+  "code": "R13",
+  "name": "TXN.ORGTNXID MUST BE PRESENT/ VALID FOR REFUND; ALPHANUMERIC; MINLENGTH 1 , MAXLENGTH 35",
+  "type": "Business"
+ },
+ {
+  "code": "R14",
+  "name": "TXN.ORGTNXDATE MUST BE PRESENT/ VALID FOR REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "R15",
+  "name": "TXN.ORGRRN MUST BE PRESENT/ VALID FOR REFUND; NUMERIC; LENGTH 12",
+  "type": "Business"
+ },
+ {
+  "code": "R19",
+  "name": "INITIATOR PSP MUST SUPPORT VERSION 2.2 FOR REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "R20",
+  "name": "BENEFICIARY BANK MUST SUPPORT VERSION 2.2 FOR REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "R21",
+  "name": "ONLINE REFUND IS DISABLED IN UPI",
+  "type": "Business"
+ },
+ {
+  "code": "R23",
+  "name": "PAYER AND PAYEE AMOUNT MUST BE SAME",
+  "type": "Business"
+ },
+ {
+  "code": "R24",
+  "name": "PAYER ACCOUNT DETAILS MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "R25",
+  "name": "MULTIPLE PAYEES NOT ALLOWED FOR REFUND",
+  "type": "Business"
+ },
+ {
+  "code": "R26",
+  "name": "TXN.UMNEXECTS MUST BE PRESENT/VALID AND ISO_ZONE FORMAT",
+  "type": "Business"
+ },
+ {
+  "code": "X10",
+  "name": "TXN.ORGTXNID/ORGRRN/UMNEXECTS ALLOWED ONLY IF TXN.TYPE IS MANDATENOTIFICATION",
+  "type": "Business"
+ },
+ {
+  "code": "A15",
+  "name": "Response Received before Ack",
+  "type": "Technical"
+ },
+ {
+  "code": "UC1",
+  "name": "No response for ReqAuthValCust",
+  "type": "Technical"
+ },
+ {
+  "code": "UC3",
+  "name": "Null Ack for ReqValCust",
+  "type": "Technical"
+ },
+ {
+  "code": "UC4",
+  "name": "Neg Ack for ReqValCust",
+  "type": "Technical"
+ },
+ {
+  "code": "UC5",
+  "name": "No response for ReqValCust",
+  "type": "Technical"
+ },
+ {
+  "code": "UG1",
+  "name": "Response Activation TimeOut",
+  "type": "Technical"
+ },
+ {
+  "code": "UG3",
+  "name": "Response ValQR TimeOut",
+  "type": "Technical"
+ },
+ {
+  "code": "UG5",
+  "name": "FOREX Error in ValQR",
+  "type": "Business"
+ },
+ {
+  "code": "UG6",
+  "name": "QR Payload not found",
+  "type": "Business"
+ },
+ {
+  "code": "PM12",
+  "name": "PAYEE_FOREX_INFO_INVALID",
+  "type": "Business"
+ },
+ {
+  "code": "PM14",
+  "name": "Request timeout scenario for UPI International",
+  "type": "Business"
+ },
+ {
+  "code": "PM15",
+  "name": "INCORRECT_AMOUNT_CALCULATION",
+  "type": "Business"
+ },
+ {
+  "code": "T14",
+  "name": "PURPOSE SHOULD BE PRESENT VALID VALUE",
+  "type": "Business"
+ },
+ {
+  "code": "V01",
+  "name": "PAYER/PAYEE. AMOUNT MUST BE PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "V03",
+  "name": "PAYER/PAYEE.AMOUNT.VALUE MUST BE WITHIN 18 DIGITS INCLUDING TWO DECIMAL",
+  "type": "Business"
+ },
+ {
+  "code": "UU1",
+  "name": "Remitter version not supported",
+  "type": "Business"
+ },
+ {
+  "code": "UU2",
+  "name": "Beneficiary version not supported",
+  "type": "Business"
+ },
+ {
+  "code": "UU3",
+  "name": "Remitter/beneficiary not supported",
+  "type": "Business"
+ },
+ {
+  "code": "UU4",
+  "name": "Payee not supported",
+  "type": "Business"
+ },
+ {
+  "code": "C30",
+  "name": "Consent not present",
+  "type": "Business"
+ },
+ {
+  "code": "C31",
+  "name": "Cannot process request with Consent value other than Y",
+  "type": "Business"
+ },
+ {
+  "code": "C32",
+  "name": "Consent name shouldbe CMREGISTRATION",
+  "type": "Business"
+ },
+ {
+  "code": "C33",
+  "name": "Please input proper Consent type",
+  "type": "Business"
+ },
+ {
+  "code": "V30",
+  "name": "RegIdDetails must be present",
+  "type": "Business"
+ },
+ {
+  "code": "V31",
+  "name": "Id must be present",
+  "type": "Business"
+ },
+ {
+  "code": "V32",
+  "name": "Id name must be present",
+  "type": "Business"
+ },
+ {
+  "code": "V33",
+  "name": "Id value must be present",
+  "type": "Business"
+ },
+ {
+  "code": "V34",
+  "name": "Id must consist of alphanumeric characters only (Numeric ID)",
+  "type": "Business"
+ },
+ {
+  "code": "V35",
+  "name": "Id must be larger than 6 digits",
+  "type": "Business"
+ },
+ {
+  "code": "V36",
+  "name": "Id must not be of length 10/11/12",
+  "type": "Business"
+ },
+ {
+  "code": "V37",
+  "name": "Id must be shorter than 16 digits",
+  "type": "Business"
+ },
+ {
+  "code": "V38",
+  "name": "Id must not start with 0",
+  "type": "Business"
+ },
+ {
+  "code": "V39",
+  "name": "Id must not end with same last three digits",
+  "type": "Business"
+ },
+ {
+  "code": "V40",
+  "name": "Id must not contain same digits",
+  "type": "Business"
+ },
+ {
+  "code": "V41",
+  "name": "Id must consist of alphanumeric characters only (Mobile Number)",
+  "type": "Business"
+ },
+ {
+  "code": "V42",
+  "name": "Id must consist of proper 10 digit mobile number",
+  "type": "Business"
+ },
+ {
+  "code": "MM1",
+  "name": "MAPPING_EXISTS",
+  "type": "Business"
+ },
+ {
+  "code": "MM2",
+  "name": "MAPPING_DOES_NOT_EXIST",
+  "type": "Business"
+ },
+ {
+  "code": "MM3",
+  "name": "MAPPING_BLOCKED",
+  "type": "Business"
+ },
+ {
+  "code": "MM4",
+  "name": "MAPPING_INACTIVE",
+  "type": "Business"
+ },
+ {
+  "code": "MM5",
+  "name": "VPA_MAPPED_TO_ANOTHER_MOBILE",
+  "type": "Business"
+ },
+ {
+  "code": "MM6",
+  "name": "VPA_OF_DIFFERENT_ORG",
+  "type": "Business"
+ },
+ {
+  "code": "MM7",
+  "name": "MAPPING_ACTIVATION_NOT_ALLOWED",
+  "type": "Business"
+ },
+ {
+  "code": "MM8",
+  "name": "PREVVPA_NOT_SAME_AS_CACHE",
+  "type": "Business"
+ },
+ {
+  "code": "MM9",
+  "name": "CANNOT_ACTIVATE_DEREGISTERED_MOBILE",
+  "type": "Business"
+ },
+ {
+  "code": "MM10",
+  "name": "COOLING_PERIOD_NOT_OVER",
+  "type": "Business"
+ },
+ {
+  "code": "MM11",
+  "name": "TYPE_NOT_SUPPORTED_FOR_GETADD",
+  "type": "Business"
+ },
+ {
+  "code": "MM12",
+  "name": "TXN_SUBTYPE_ID_NO_REGIDDETAILS_PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MM13",
+  "name": "PROPER_TXN_SUBTYPE_NOT_PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MM14",
+  "name": "PROPER_TXN_TYPE_NOT_PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "MM15",
+  "name": "MAPPING_AGAINST_VPA_ABSENT",
+  "type": "Business"
+ },
+ {
+  "code": "MM16",
+  "name": "CANNOT_PORT_NUMERIC_ID",
+  "type": "Business"
+ },
+ {
+  "code": "MM17",
+  "name": "CHECK_ACTION_NOT_PERMITTED",
+  "type": "Business"
+ },
+ {
+  "code": "MM18",
+  "name": "ID_MAPPED_TO_DIFFERENT_VPA",
+  "type": "Business"
+ },
+ {
+  "code": "MM19",
+  "name": "PORT_ACTION_PROHIBITED",
+  "type": "Business"
+ },
+ {
+  "code": "MM20",
+  "name": "VAULT_INACCESSIBLE",
+  "type": "Business"
+ },
+ {
+  "code": "MM21",
+  "name": "CMID_ADDITION_PROHIBITED_BEYOND_THREE",
+  "type": "Business"
+ },
+ {
+  "code": "M16",
+  "name": "AI MODEL DECLINE",
+  "type": "Business"
+ },
+ {
+  "code": "U01",
+  "name": "THE REQUEST IS DUPLICATE",
+  "type": "Business"
+ },
+ {
+  "code": "U02",
+  "name": "AMOUNT CAP IS EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "U03",
+  "name": "NET DEBIT CAP IS EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "U04",
+  "name": "REQUEST IS NOT FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "U05",
+  "name": "FORMATION IS NOT PROPER",
+  "type": "Business"
+ },
+ {
+  "code": "U06",
+  "name": "TRANSACTION ID IS MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "U07",
+  "name": "VALIDATION ERROR",
+  "type": "Business"
+ },
+ {
+  "code": "U08",
+  "name": "SYSTEM EXCEPTION",
+  "type": "Technical"
+ },
+ {
+  "code": "U09",
+  "name": "REQAUTH TIME OUT FOR PAY",
+  "type": "Technical"
+ },
+ {
+  "code": "U10",
+  "name": "ILLEGAL OPERATION",
+  "type": "Business"
+ },
+ {
+  "code": "U11",
+  "name": "CREDENTIALS IS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "U12",
+  "name": "AMOUNT OR CURRENCY MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "U13",
+  "name": "EXTERNAL ERROR",
+  "type": "Business"
+ },
+ {
+  "code": "U14",
+  "name": "ENCRYPTION ERROR",
+  "type": "Business"
+ },
+ {
+  "code": "U15",
+  "name": "CHECKSUM FAILED",
+  "type": "Business"
+ },
+ {
+  "code": "U16",
+  "name": "RISK THRESHOLD EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "U17",
+  "name": "PSP IS NOT REGISTERED",
+  "type": "Business"
+ },
+ {
+  "code": "U18",
+  "name": "REQUEST AUTHORISATION ACKNOWLEDGEMENT IS NOT RECEIVED",
+  "type": "Technical"
+ },
+ {
+  "code": "U19",
+  "name": "REQUEST AUTHORISATION IS DECLINED",
+  "type": "Business"
+ },
+ {
+  "code": "U20",
+  "name": "REQUEST AUTHORISATION TIMEOUT",
+  "type": "Technical"
+ },
+ {
+  "code": "U21",
+  "name": "REQUEST AUTHORISATION IS NOT FOUND",
+  "type": "Technical"
+ },
+ {
+  "code": "U22",
+  "name": "CM REQUEST IS DECLINED",
+  "type": "Technical"
+ },
+ {
+  "code": "U23",
+  "name": "CM REQUEST TIMEOUT",
+  "type": "Technical"
+ },
+ {
+  "code": "U24",
+  "name": "CM REQUEST ACKNOWLEDGEMENT IS NOT RECEIVED",
+  "type": "Technical"
+ },
+ {
+  "code": "U25",
+  "name": "CM URL IS NOT FOUND",
+  "type": "Technical"
+ },
+ {
+  "code": "U26",
+  "name": "PSP REQUEST CREDIT PAY ACKNOWLEDGEMENT IS NOT RECEIVED",
+  "type": "Technical"
+ },
+ {
+  "code": "U27",
+  "name": "NO RESPONSE FROM PSP",
+  "type": "Technical"
+ },
+ {
+  "code": "U28",
+  "name": "REMITTER BANK NOT AVAILABLE",
+  "type": "Technical"
+ },
+ {
+  "code": "U29",
+  "name": "ADDRESS RESOLUTION IS FAILED",
+  "type": "Technical"
+ },
+ {
+  "code": "U30",
+  "name": "DEBIT HAS BEEN FAILED",
+  "type": "Technical"
+ },
+ {
+  "code": "U31",
+  "name": "CREDIT HAS BEEN FAILED",
+  "type": "Technical"
+ },
+ {
+  "code": "U32",
+  "name": "CREDIT REVERT HAS BEEN FAILED",
+  "type": "Technical"
+ },
+ {
+  "code": "U33",
+  "name": "DEBIT REVERT HAS BEEN FAILED",
+  "type": "Technical"
+ },
+ {
+  "code": "U34",
+  "name": "REVERTED",
+  "type": "Business"
+ },
+ {
+  "code": "U35",
+  "name": "RESPONSE IS ALREADY BEEN RECEIVED",
+  "type": "Business"
+ },
+ {
+  "code": "U36",
+  "name": "REQUEST IS ALREADY BEEN SENT",
+  "type": "Business"
+ },
+ {
+  "code": "U37",
+  "name": "REVERSAL HAS BEEN SENT",
+  "type": "Business"
+ },
+ {
+  "code": "U38",
+  "name": "RESPONSE IS ALREADY BEEN SENT",
+  "type": "Business"
+ },
+ {
+  "code": "U39",
+  "name": "TRANSACTION IS ALREADY BEEN FAILED",
+  "type": "Business"
+ },
+ {
+  "code": "U40",
+  "name": "IMPS PROCESSING FAILED IN UPI",
+  "type": "Business"
+ },
+ {
+  "code": "U41",
+  "name": "IMPS IS SIGNED OFF",
+  "type": "Business"
+ },
+ {
+  "code": "U42",
+  "name": "IMPS TRANSACTION IS ALREADY BEEN PROCESSED",
+  "type": "Business"
+ },
+ {
+  "code": "U43",
+  "name": "IMPS IS DECLINED",
+  "type": "Business"
+ },
+ {
+  "code": "U44",
+  "name": "FORM HAS BEEN SIGNED OFF",
+  "type": "Business"
+ },
+ {
+  "code": "U45",
+  "name": "FORM PROCESSING HAS BEEN FAILED IN UPI",
+  "type": "Business"
+ },
+ {
+  "code": "U46",
+  "name": "REQUEST CREDIT IS NOT FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "U47",
+  "name": "REQUEST DEBIT IS NOT FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "U48",
+  "name": "TRANSACTION ID IS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "U49",
+  "name": "REQUEST MESSAGE ID IS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "U50",
+  "name": "IFSC IS NOT PRESENT",
+  "type": "Business"
+ },
+ {
+  "code": "U51",
+  "name": "REQUEST REFUND IS NOT FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "U52",
+  "name": "PSP ORGID NOT FOUND",
+  "type": "Business"
+ },
+ {
+  "code": "U53",
+  "name": "PSP REQUEST PAY DEBIT ACKNOWLEDGEMENT NOT RECEIVED",
+  "type": "Business"
+ },
+ {
+  "code": "U54",
+  "name": "TRANSACTION ID OR AMOUNT IN CREDENTIAL BLOCK DOES NOT MATCH WITH THAT IN REQPAY",
+  "type": "Business"
+ },
+ {
+  "code": "U55",
+  "name": "MESSAGE INTEGRITY FAILED DUE TO ORGID MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "U56",
+  "name": "NUMBER OF PAYEES DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U57",
+  "name": "PAYEE AMOUNT DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U58",
+  "name": "PAYER AMOUNT DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U59",
+  "name": "PAYEE ADDRESS DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U60",
+  "name": "PAYER ADDRESS DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U61",
+  "name": "PAYEE INFO DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U62",
+  "name": "PAYER INFO DIFFERS FROM ORIGINAL REQUEST",
+  "type": "Business"
+ },
+ {
+  "code": "U63",
+  "name": "DEVICE REGISTRATION FAILED IN UPI",
+  "type": "Business"
+ },
+ {
+  "code": "U64",
+  "name": "DATA TAG SHOULD CONTAIN 4 PARTS DURING DEVICE REGISTRATION",
+  "type": "Business"
+ },
+ {
+  "code": "U65",
+  "name": "CREDS BLOCK SHOULD CONTAIN CORRECT ELEMENTS DURING DEVICE REGISTRATION",
+  "type": "Business"
+ },
+ {
+  "code": "U66",
+  "name": "DEVICE FINGERPRINT MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "U67",
+  "name": "DEBIT TIMEOUT",
+  "type": "Technical"
+ },
+ {
+  "code": "U68",
+  "name": "CREDIT TIMEOUT",
+  "type": "Technical"
+ },
+ {
+  "code": "U69",
+  "name": "COLLECT EXPIRED",
+  "type": "Business"
+ },
+ {
+  "code": "U70",
+  "name": "RECEIVED LATE RESPONSE",
+  "type": "Business"
+ },
+ {
+  "code": "U71",
+  "name": "MERCHANT CREDIT NOT SUPPORTED IN IMPS",
+  "type": "Business"
+ },
+ {
+  "code": "U72",
+  "name": "VAE FAILED",
+  "type": "Business"
+ },
+ {
+  "code": "U74",
+  "name": "PAYER ACCOUNT MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "U75",
+  "name": "PAYEE ACCOUNT MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "U76",
+  "name": "MOBILE BANKING REGISTRATION FORMAT NOT SUPPORTED BY THE ISSUER BANK",
+  "type": "Business"
+ },
+ {
+  "code": "U77",
+  "name": "MERCHANT BLOCKED",
+  "type": "Business"
+ },
+ {
+  "code": "U78",
+  "name": "BENEFICIARY BANK OFFLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U80",
+  "name": "PAYER PSP THROTTLE DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U82",
+  "name": "READ TIMEOUT IN REQPAY CREDIT",
+  "type": "Technical"
+ },
+ {
+  "code": "U84",
+  "name": "BENEFICIARY BANK DEEMED CHECK DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U85",
+  "name": "CONNECTION TIMEOUT IN REQPAY DEBIT",
+  "type": "Technical"
+ },
+ {
+  "code": "U86",
+  "name": "REMITTER BANK THROTTLING DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U87",
+  "name": "READ TIMEOUT IN REQPAY DEBIT",
+  "type": "Technical"
+ },
+ {
+  "code": "U88",
+  "name": "CONNECTION TIMEOUT IN REQPAY CREDIT",
+  "type": "Technical"
+ },
+ {
+  "code": "U89",
+  "name": "BENEFICIARY BANK THROTTLING DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U90",
+  "name": "REMITTER BANK DEEMED HIGH RESPONSE TIME CHECK DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U91",
+  "name": "BENEFICIARY BANK DEEMED HIGH RESPONSE TIME CHECK DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U92",
+  "name": "PAYER PSP NOT AVAILABLE",
+  "type": "Technical"
+ },
+ {
+  "code": "U93",
+  "name": "PAYEE PSP NOT AVAILABLE",
+  "type": "Technical"
+ },
+ {
+  "code": "U94",
+  "name": "PAYEE PSP THROTTLE DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U95",
+  "name": "PAYEE VPA AADHAAR OR IIN VPA IS DISABLED",
+  "type": "Business"
+ },
+ {
+  "code": "U96",
+  "name": "PAYER AND PAYEE IFSC/ACNUM CAN'T BE SAME",
+  "type": "Business"
+ },
+ {
+  "code": "U97",
+  "name": "PSP REQUEST META ACKNOWLEDGEMENT NOT RECEIVED",
+  "type": "Technical"
+ },
+ {
+  "code": "U98",
+  "name": "NULL ACK RECEIVED BY UPI FOR META TRANSACTION",
+  "type": "Technical"
+ },
+ {
+  "code": "U99",
+  "name": "NEGATIVE ACK RECEIVED BY UPI FOR META TRANSACTION",
+  "type": "Technical"
+ },
+ {
+  "code": "U79",
+  "name": "UIDAI FAILURE",
+  "type": "Business"
+ },
+ {
+  "code": "U81",
+  "name": "REMITTER BANK DEEMED CHECK DECLINE",
+  "type": "Technical"
+ },
+ {
+  "code": "U83",
+  "name": "ACCTYPE IS NOT SUPPORTED (OD)",
+  "type": "Business"
+ },
+ {
+  "code": "UA1",
+  "name": "HEADER & URL VERSION IS MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "UA2",
+  "name": "VERSION/TAGS SENT NOT SUPPORTED BY PSP/BANK",
+  "type": "Business"
+ },
+ {
+  "code": "UA3",
+  "name": "PAYER/PAYEE PSP,HEADER OR URL VERSION MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "UA4",
+  "name": "PAYER/PAYEE PSP,REQUEST & RESPONSE HEADER VERSION MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "UA5",
+  "name": "PAYER/PAYEE PSP,VERSION/TAGS NOT SUPPORTED BY PSP/BANK",
+  "type": "Business"
+ },
+ {
+  "code": "UA6",
+  "name": "URL VERSION MISMATCHED (NEG ACK FOR RESPAUTH. ERROR CODE U18 IN FINAL RESPPAY.)",
+  "type": "Business"
+ },
+ {
+  "code": "UA7",
+  "name": "REMITTER BANK,REQUEST & RESPONSE HEADER VERSION MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "UA8",
+  "name": "REMITTER BANK,HEADER OR URL VERSION MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "UA9",
+  "name": "REMITTER BANK,VERSION/TAGS SENT NOT SUPPORTED BY BANK",
+  "type": "Business"
+ },
+ {
+  "code": "UB1",
+  "name": "BENIFICIARY BANK,REQUEST & RESPONSE HEADER VERSION MISMATCH",
+  "type": "Business"
+ },
+ {
+  "code": "UB2",
+  "name": "BENIFICIARY BANK,HEADER OR URL VERSION MISMATCHED",
+  "type": "Business"
+ },
+ {
+  "code": "UB3",
+  "name": "BENIFICIARY BANK,VERSION/TAGS SENT NOT SUPPORTED BY BANK",
+  "type": "Business"
+ },
+ {
+  "code": "UB7",
+  "name": "OTHER BANK/PSP IS NOT SUPPORTED IN 2.0 VERSION",
+  "type": "Business"
+ },
+ {
+  "code": "UB8",
+  "name": "PAYER PSP DOES NOT SUPPORTS VERSION",
+  "type": "Business"
+ },
+ {
+  "code": "UB9",
+  "name": "REMITTER BANK DOES NOT SUPPORT VERSION",
+  "type": "Business"
+ },
+ {
+  "code": "UC2",
+  "name": "No Ack for ReqValCust",
+  "type": "Technical"
+ },
+ {
+  "code": "UM0",
+  "name": "REQAUTHMANDATE ACK NOT RECEIVED",
+  "type": "Technical"
+ },
+ {
+  "code": "UM1",
+  "name": "RESPAUTHMANDATE DECLINED BY PSP",
+  "type": "Technical"
+ },
+ {
+  "code": "UM2",
+  "name": "RESPAUTHMANDATE TIMEOUT",
+  "type": "Technical"
+ },
+ {
+  "code": "UM3",
+  "name": "RESPAUTHMANDATE EXPIRED",
+  "type": "Business"
+ },
+ {
+  "code": "UM4",
+  "name": "REQAUTHMANDATE NEGATIVE ACK RECEIVED FROM PSP",
+  "type": "Technical"
+ },
+ {
+  "code": "UM5",
+  "name": "RESPAUTHMANDATE NEGATIVE ACK SENT FROM UPI TO PSP",
+  "type": "Technical"
+ },
+ {
+  "code": "UM6",
+  "name": "ORIGINAL REQAUTHMANDATE NOT FOUND",
+  "type": "Technical"
+ },
+ {
+  "code": "UM7",
+  "name": "REQMANDATE ACK NOT RECEIVED FROM REMITTER BANK",
+  "type": "Technical"
+ },
+ {
+  "code": "UM8",
+  "name": "RESPMANDATE DECLINED BY REMITTER BANK",
+  "type": "Technical"
+ },
+ {
+  "code": "UM9",
+  "name": "RESPMANDATE TIMEOUT AT REMITTER END",
+  "type": "Technical"
+ },
+ {
+  "code": "UN0",
+  "name": "REQMANDATE NEGATIVE ACK RECEIVED FROM REMITTER BANK",
+  "type": "Technical"
+ },
+ {
+  "code": "UN1",
+  "name": "RESPMANDATE NEGATIVE ACK SENT FROM UPI TO REMITTER BANK",
+  "type": "Technical"
+ },
+ {
+  "code": "UN2",
+  "name": "ORIGINAL REQMANDATE NOT FOUND",
+  "type": "Technical"
+ },
+ {
+  "code": "UN3",
+  "name": "RESPMANDATE ACK NOT RECEIVED FROM PAYER",
+  "type": "Technical"
+ },
+ {
+  "code": "UN4",
+  "name": "REQMANDATECONFIRMATIONACK NOT RECEIVED FROM PAYER",
+  "type": "Technical"
+ },
+ {
+  "code": "UN5",
+  "name": "PAYER PSP NOT AVAILABLE",
+  "type": "Technical"
+ },
+ {
+  "code": "UN6",
+  "name": "PAYEE PSP NOT AVAILABLE",
+  "type": "Technical"
+ },
+ {
+  "code": "UN7",
+  "name": "REMITTER BANK NOT AVAILABLE",
+  "type": "Technical"
+ },
+ {
+  "code": "UN8",
+  "name": "PAYER PSP NOT REGISTERED",
+  "type": "Technical"
+ },
+ {
+  "code": "UN9",
+  "name": "PAYEE PSP NOT REGISTERED",
+  "type": "Technical"
+ },
+ {
+  "code": "UO0",
+  "name": "REMITTER BANK NOT REGISTERED (MANDATE)",
+  "type": "Technical"
+ },
+ {
+  "code": "UO1",
+  "name": "BENEFICIARY BANK NOT REGISTERED (MANDATE)",
+  "type": "Technical"
+ },
+ {
+  "code": "UP2",
+  "name": "MANDATE AMOUNT CAP IS EXCEEDED",
+  "type": "Business"
+ },
+ {
+  "code": "S99",
+  "name": "Graceful decline",
+  "type": "Business"
+ },
+ {
+  "code": "HS1",
+  "name": "HSM is offline",
+  "type": "Technical"
+ },
+ {
+  "code": "HS2",
+  "name": "HSM Time out",
+  "type": "Technical"
+ },
+ {
+  "code": "HS3",
+  "name": "HSM communication error",
+  "type": "Technical"
+ },
+ {
+  "code": "L05",
+  "name": "TECHNICAL ISSUE, PLEASE TRY AFTER SOME TIME",
+  "type": "Technical"
+ },
+ {
+  "code": "L06",
+  "name": "KEY CODE HAS NOT BEEN PROVIDED IN INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L07",
+  "name": "ERROR WHILE PARSING KEY CODE FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L08",
+  "name": "XML PAYLOAD HAS NOT BEEN PROVIDED IN INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L09",
+  "name": "ERROR WHILE PARSING XML PAYLOAD FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L10",
+  "name": "ERROR WHILE PARSING CONTROLS FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L11",
+  "name": "ERROR WHILE PARSING CONFIGURATION FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L12",
+  "name": "SALT HAS NOT BEEN PROVIDED IN INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L13",
+  "name": "ERROR WHILE PARSING SALT FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L14",
+  "name": "ERROR WHILE PARSING PAY INFO FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L15",
+  "name": "ERROR WHILE PARSING LOCALE FROM INPUT",
+  "type": "Business"
+ },
+ {
+  "code": "L16",
+  "name": "UNKNOWN ERROR OCCURRED",
+  "type": "Technical"
+ },
+ {
+  "code": "L17",
+  "name": "TRUST HAS NOT BEEN PROVIDED",
+  "type": "Business"
+ },
+ {
+  "code": "L18",
+  "name": "MANDATORY SALT VALUES HAVE NOT BEEN PROVIDED",
+  "type": "Business"
+ },
+ {
+  "code": "L19",
+  "name": "ERROR WHILE PARSING MANDATORY SALT VALUES",
+  "type": "Business"
+ },
+ {
+  "code": "L20",
+  "name": "TRUST IS NOT VALID",
+  "type": "Business"
+ },
+ {
+  "code": "MD00",
+  "name": "Request Processed Successfully",
+  "type": "Business"
+ },
+ {
+  "code": "MD200",
+  "name": "Mandate Request Pending",
+  "type": "Business"
+ },
+ {
+  "code": "MD202",
+  "name": "Mandate Request Approved",
+  "type": "Business"
+ },
+ {
+  "code": "MD300",
+  "name": "Invalid NPCI TxnId",
+  "type": "Business"
+ },
+ {
+  "code": "MD301",
+  "name": "Invalid Payee Name",
+  "type": "Business"
+ },
+ {
+  "code": "MD302",
+  "name": "Invalid Revokeable Flag",
+  "type": "Business"
+ },
+ {
+  "code": "MD303",
+  "name": "Invalid IIN number",
+  "type": "Business"
+ },
+ {
+  "code": "MD304",
+  "name": "Same Payer and Payee virtual address cannot be allowed for transaction",
+  "type": "Business"
+ },
+ {
+  "code": "MD305",
+  "name": "Mandate recurrence not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD306",
+  "name": "Invalid Mandate Recurrence Pattern",
+  "type": "Business"
+ },
+ {
+  "code": "MD307",
+  "name": "Invalid Mandate Recurrence Rule Type",
+  "type": "Business"
+ },
+ {
+  "code": "MD308",
+  "name": "Invalid Mandate Recurrence Rule value",
+  "type": "Business"
+ },
+ {
+  "code": "MD309",
+  "name": "Invalid Mandate Start Date",
+  "type": "Business"
+ },
+ {
+  "code": "MD310",
+  "name": "Invalid Mandate End Date",
+  "type": "Business"
+ },
+ {
+  "code": "MD311",
+  "name": "Invalid Mandate Amount Rule Type",
+  "type": "Business"
+ },
+ {
+  "code": "MD312",
+  "name": "Invalid Mandate Amount Value",
+  "type": "Business"
+ },
+ {
+  "code": "MD313",
+  "name": "shareToPayee 'N' is applicable only for ONETIME recurrence pattern as well as for PAYER initiated transactions only",
+  "type": "Business"
+ },
+ {
+  "code": "MD314",
+  "name": "Rule type unapplicable for the mentioned frequency",
+  "type": "Business"
+ },
+ {
+  "code": "MD316",
+  "name": "Invalid Mandate Date Rule Type",
+  "type": "Business"
+ },
+ {
+  "code": "MD317",
+  "name": "Invalid Mandate Date Rule Value",
+  "type": "Business"
+ },
+ {
+  "code": "MD318",
+  "name": "Invalid Mandate Start Date Format",
+  "type": "Business"
+ },
+ {
+  "code": "MD319",
+  "name": "Invalid Mandate End Date Format",
+  "type": "Business"
+ },
+ {
+  "code": "MD320",
+  "name": "Mandate Start Date should be greater than present date",
+  "type": "Business"
+ },
+ {
+  "code": "MD321",
+  "name": "Expired Mandate End Date",
+  "type": "Business"
+ },
+ {
+  "code": "MD322",
+  "name": "Invalid Mandate Date Range",
+  "type": "Business"
+ },
+ {
+  "code": "MD323",
+  "name": "Invalid Transaction date: Transaction already done for this Mandate period",
+  "type": "Business"
+ },
+ {
+  "code": "MD324",
+  "name": "onBehalf_Of type is invalid",
+  "type": "Business"
+ },
+ {
+  "code": "MD325",
+  "name": "Mandate Request Expiry time must be valid and min 1, Max 6400 mins",
+  "type": "Business"
+ },
+ {
+  "code": "MD326",
+  "name": "Invalid mandate action_type",
+  "type": "Business"
+ },
+ {
+  "code": "MD327",
+  "name": "Invalid Virtual Address",
+  "type": "Business"
+ },
+ {
+  "code": "MD328",
+  "name": "Invalid PSP Reference number and min length 10, max length 35",
+  "type": "Business"
+ },
+ {
+  "code": "MD329",
+  "name": "Duplicate Request(PSP Reference Number must be unique for every request)",
+  "type": "Business"
+ },
+ {
+  "code": "MD330",
+  "name": "Mandate on behalf of is invalid",
+  "type": "Business"
+ },
+ {
+  "code": "MD331",
+  "name": "Invalid Mandate Search Date Range",
+  "type": "Business"
+ },
+ {
+  "code": "MD332",
+  "name": "Invalid Account ID",
+  "type": "Business"
+ },
+ {
+  "code": "MD333",
+  "name": "UMN must be present and max length 32",
+  "type": "Business"
+ },
+ {
+  "code": "MD334",
+  "name": "Duplicate UMN",
+  "type": "Business"
+ },
+ {
+  "code": "MD335",
+  "name": "Invalid Payee Virtual Address",
+  "type": "Business"
+ },
+ {
+  "code": "MD336",
+  "name": "Invalid Payee Beneficiary Account number",
+  "type": "Business"
+ },
+ {
+  "code": "MD337",
+  "name": "Invalid Payee Beneficiary Mobile number",
+  "type": "Business"
+ },
+ {
+  "code": "MD338",
+  "name": "Invalid Payee Beneficiary MMID",
+  "type": "Business"
+ },
+ {
+  "code": "MD339",
+  "name": "Invalid Beneficiary Aadhar number",
+  "type": "Business"
+ },
+ {
+  "code": "MD340",
+  "name": "Payee Block not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD341",
+  "name": "Ref Url is not valid or proper format. e.g. http://www.yyy.zzz",
+  "type": "Business"
+ },
+ {
+  "code": "MD342",
+  "name": "Invalid Payer Virtual Address",
+  "type": "Business"
+ },
+ {
+  "code": "MD343",
+  "name": "Invalid Cred block",
+  "type": "Business"
+ },
+ {
+  "code": "MD344",
+  "name": "Invalid Transaction date",
+  "type": "Business"
+ },
+ {
+  "code": "MD345",
+  "name": "Invalid Transaction date as per Mandate Recurr rule",
+  "type": "Business"
+ },
+ {
+  "code": "MD346",
+  "name": "Recurrence Amount should not be more than Mandate Amount",
+  "type": "Business"
+ },
+ {
+  "code": "MD347",
+  "name": "Recurrence Amount should not be less than Mandate Amount for Amount Rule: EXACT",
+  "type": "Business"
+ },
+ {
+  "code": "MD901",
+  "name": "Request Payload not in proper format",
+  "type": "Business"
+ },
+ {
+  "code": "MD909",
+  "name": "Invalid Merchant ID",
+  "type": "Business"
+ },
+ {
+  "code": "MD911",
+  "name": "ShareToPayee must be present and valid",
+  "type": "Business"
+ },
+ {
+  "code": "MD912",
+  "name": "purpose_code must be valid and length of 2",
+  "type": "Business"
+ },
+ {
+  "code": "MD913",
+  "name": "orgPspRefNo must be valid and min length 10, max length 35",
+  "type": "Business"
+ },
+ {
+  "code": "MD914",
+  "name": "Either UMN or orgPspRefNo must be present for mandate status",
+  "type": "Business"
+ },
+ {
+  "code": "MD500",
+  "name": "Merchant not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD501",
+  "name": "Merchant Account details not found or configured",
+  "type": "Business"
+ },
+ {
+  "code": "MD502",
+  "name": "Merchant not allowed on behalf of PAYER",
+  "type": "Business"
+ },
+ {
+  "code": "MD503",
+  "name": "Mandate Obj not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD504",
+  "name": "Minimum Mandate amount value should INR 1.00",
+  "type": "Business"
+ },
+ {
+  "code": "MD505",
+  "name": "Customer account details not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD506",
+  "name": "Customer data not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD507",
+  "name": "No pending request found to approve",
+  "type": "Business"
+ },
+ {
+  "code": "MD508",
+  "name": "No record found for Recurrence Payment",
+  "type": "Business"
+ },
+ {
+  "code": "MD509",
+  "name": "No Mandate data found to Revoke",
+  "type": "Business"
+ },
+ {
+  "code": "MD510",
+  "name": "Mandate is not allowed for Revoke",
+  "type": "Business"
+ },
+ {
+  "code": "MD511",
+  "name": "Invalid Beneficiary IFSC",
+  "type": "Business"
+ },
+ {
+  "code": "MD512",
+  "name": "No Mandate Update data found to Approve",
+  "type": "Business"
+ },
+ {
+  "code": "MD513",
+  "name": "Old Mandate record not found",
+  "type": "Business"
+ },
+ {
+  "code": "MD514",
+  "name": "Mandate Update Request already initiated for Same UMN",
+  "type": "Business"
+ },
+ {
+  "code": "MD515",
+  "name": "No Mandate data found to Modify",
+  "type": "Business"
+ },
+ {
+  "code": "MD520",
+  "name": "Mandate status not active for Recurrence Payment",
+  "type": "Business"
+ },
+ {
+  "code": "MD521",
+  "name": "Recurrence Payment is in progress",
+  "type": "Business"
+ },
+ {
+  "code": "MD522",
+  "name": "Recurrence Payment is already completed",
+  "type": "Business"
+ },
+ {
+  "code": "MD523",
+  "name": "VPA is not available for transaction",
+  "type": "Business"
+ },
+ {
+  "code": "MD524",
+  "name": "VPA is available for transaction",
+  "type": "Business"
+ },
+ {
+  "code": "MD525",
+  "name": "VPA is available for transaction",
+  "type": "Business"
+ },
+ {
+  "code": "MD526",
+  "name": "Payee-initiated mandate can\u2019t be revoked by Payer",
+  "type": "Business"
+ },
+ {
+  "code": "MD527",
+  "name": "Mandate Payee VPA mismatch with the request payee VPA",
+  "type": "Business"
+ },
+ {
+  "code": "MD528",
+  "name": "Remarks allowed only alphanumeric, special characters @ and dot(.)",
+  "type": "Business"
+ },
+ {
+  "code": "MD600",
+  "name": "Sign or Verify action_type is invalid",
+  "type": "Business"
+ },
+ {
+  "code": "MD601",
+  "name": "intent_url must be present and valid",
+  "type": "Business"
+ },
+ {
+  "code": "MD602",
+  "name": "intent_url not in proper format",
+  "type": "Business"
+ },
+ {
+  "code": "MD603",
+  "name": "Key not found to sign/verify intent. Kindly contact the service provider",
+  "type": "Business"
+ },
+ {
+  "code": "MD604",
+  "name": "Signature is not valid or tampered",
+  "type": "Business"
+ },
+ {
+  "code": "MD615",
+  "name": "Only Amount and End Date Can Be Modified",
+  "type": "Business"
+ },
+ {
+  "code": "MD628",
+  "name": "Notification Not completed for current Execution",
+  "type": "Technical"
+ },
+ {
+  "code": "MD921",
+  "name": "UMN num must be present for notify mandate",
+  "type": "Business"
+ },
+ {
+  "code": "MD616",
+  "name": "Amount has exceeded for As presented limit",
+  "type": "Business"
+ },
+ {
+  "code": "K16",
+  "name": "REQUESTED PSP KEY IS NOT PRESENT IN UPI",
+  "type": "Business"
+ },
+ {
+  "code": "MD203",
+  "name": "Request has been timed out",
+  "type": "Technical"
+ },
+ {
+  "code": "MD902",
+  "name": "Crypto error, Unable to decrypt payload",
+  "type": "Technical"
+ },
+ {
+  "code": "MD903",
+  "name": "Crypto error, Unable to build payload response",
+  "type": "Technical"
+ },
+ {
+  "code": "MD904",
+  "name": "Internal Server Error",
+  "type": "Technical"
+ },
+ {
+  "code": "MD905",
+  "name": "PSP not found or configured",
+  "type": "Technical"
+ },
+ {
+  "code": "MD906",
+  "name": "Technical issues while processing the request",
+  "type": "Technical"
+ },
+ {
+  "code": "MD907",
+  "name": "Invalid PSP ID",
+  "type": "Technical"
+ },
+ {
+  "code": "MD908",
+  "name": "Mismatch between PSP ID in wrapper request and encrypted object",
+  "type": "Technical"
+ },
+ {
+  "code": "MD910",
+  "name": "Mismatch between MID in wrapper request and encrypted object",
+  "type": "Technical"
+ },
+ {
+  "code": "MD915",
+  "name": "Unable to post request to NPCI",
+  "type": "Technical"
+ }
+]

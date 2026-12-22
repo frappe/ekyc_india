@@ -1,0 +1,499 @@
+[
+ {
+  "code": "01",
+  "name": "Account Closed",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "02",
+  "name": "No Such Account",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "04",
+  "name": "Balance Insufficient",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "05",
+  "name": "Not Arranged For",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "06",
+  "name": "Payment Stopped by Drawer",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "07",
+  "name": "Payment Stopped under Court Order/Account Under Litigation",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "08",
+  "name": "Mandate Not Received",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "11",
+  "name": "Invalid IFSC/MICR Code",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "12",
+  "name": "Mismatch in mandate frequency",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "13",
+  "name": "Duplicate transaction - transaction already debited either under ACH or NACH debit (ECS)",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "14",
+  "name": "Mandate expired",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "15",
+  "name": "Incorrect amount-Mismatch between mandate & transaction",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "16",
+  "name": "Customer name mismatch",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "17",
+  "name": "Returned as per customer request",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "51",
+  "name": "KYC Documents Pending",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "52",
+  "name": "Documents Pending for Account Holder turning Major",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "53",
+  "name": "Account Inoperative",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "54",
+  "name": "Dormant Account",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "55",
+  "name": "A/c in Zero Balance/No Transactions have Happened, First Transaction in Cash or Self Cheque",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "56",
+  "name": "Small account, First Transaction to be from Base Branch",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "57",
+  "name": "Amount Exceeds limit set on Account by Bank for Debit per Transaction",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "58",
+  "name": "Account reached maximum Debit limit set on account by Bank",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "59",
+  "name": "Network Failure (CBS)",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "60",
+  "name": "Account Holder Expired",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "61",
+  "name": "Mandate Cancelled",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "68",
+  "name": "A/c Blocked or Frozen",
+  "type": "Return",
+  "represent": true,
+  "limit": 2
+ },
+ {
+  "code": "69",
+  "name": "Customer Insolvent / Insane",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "70",
+  "name": "Customer to refer to the branch",
+  "type": "Return",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "98",
+  "name": "Bank extension case",
+  "type": "Return",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "21",
+  "name": "Invalid UMRN or inactive mandate",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "22",
+  "name": "Mandate not valid for Debit transaction",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "23",
+  "name": "Mismatch in mandate debtor account number",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "24",
+  "name": "Mismatch in mandate debtor bank",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "25",
+  "name": "Mismatch in mandate currency",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "26",
+  "name": "Amount exceeds mandate max amount",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "27",
+  "name": "Mandate amount mismatch",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "28",
+  "name": "Date before mandate start date",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "29",
+  "name": "Date after mandate end date",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "30",
+  "name": "Mandate user number mismatch",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "31",
+  "name": "Duplicate Reference Number",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "32",
+  "name": "Invalid date",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "33",
+  "name": "Item unwound",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "34",
+  "name": "Invalid amount",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "72",
+  "name": "Item cancelled",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "73",
+  "name": "Settlement failed",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "74",
+  "name": "Invalid file format",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "75",
+  "name": "Transaction has been cancelled by user",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "76",
+  "name": "Invalid Aadhaar Format",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "77",
+  "name": "Invalid currency",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "78",
+  "name": "Invalid Bank Identifier",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "79",
+  "name": "Item sent before SOD or after FC",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "80",
+  "name": "Wrong IIN",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "81",
+  "name": "Product is missing",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "82",
+  "name": "Item marked pending",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "83",
+  "name": "Unsupported field",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "84",
+  "name": "Invalid data format",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "85",
+  "name": "Participant not mapped to the product",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "86",
+  "name": "Invalid transaction code",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "87",
+  "name": "Missing original transaction",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "88",
+  "name": "Invalid original transaction",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "89",
+  "name": "Original date Mismatch",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "90",
+  "name": "Amount does not match with original",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "91",
+  "name": "Information does not match with original",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "92",
+  "name": "Core error",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "93",
+  "name": "Wrong clearing house name in SFG",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "94",
+  "name": "Amount is Zero",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "95",
+  "name": "Inactive Aadhaar",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "96",
+  "name": "Aadhaar mapping does not exist/Aadhaar number not mapped to IIN",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "97",
+  "name": "Bad batch corporate user number/name",
+  "type": "Reject",
+  "represent": true,
+  "limit": 1
+ },
+ {
+  "code": "98",
+  "name": "Bad item corporate user number/name",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ },
+ {
+  "code": "99",
+  "name": "Too many mark pending returns",
+  "type": "Reject",
+  "represent": false,
+  "limit": 0
+ }
+]
