@@ -6,7 +6,7 @@ import unittest
 
 import frappe
 from frappe.tests import IntegrationTestCase, UnitTestCase
-from frappe.utils import add_days, getdate
+from frappe.utils import add_days, add_months, getdate
 
 from ekyc_india.kfs import acknowledge_kfs, add_working_days, build_kfs, set_kfs_validity
 
@@ -121,6 +121,17 @@ class IntegrationTestKFSOnLoanApplication(IntegrationTestCase):
 		last_row = doc.kfs_schedule[-1]
 		closing_balance = last_row.outstanding_principal - last_row.principal_amount
 		self.assertAlmostEqual(closing_balance, 0, delta=1)
+
+	def test_kfs_shows_the_instalments_of_a_quarterly_loan(self):
+		# 18 months on the application are 6 quarterly instalments on the loan
+		doc = self.quarterly_application()
+
+		self.assertEqual(len(doc.kfs_schedule), 6)
+		self.assertEqual(getdate(doc.kfs_schedule[1].payment_date), getdate(add_months(getdate(), 3)))
+		self.assertEqual(doc.kfs_schedule[1].instalment_amount, doc.repayment_amount)
+
+		template = frappe.db.get_value("Print Format", "Key Facts Statement", "html")
+		self.assertIn("6 quarterly instalments of", frappe.render_template(template, {"doc": doc}))
 
 	def test_kfs_validity_is_one_working_day_for_short_tenor(self):
 		doc = self.make_application()

@@ -112,9 +112,9 @@ def build_kfs_schedule(doc, schedule):
 def get_proposed_repayment_schedule(doc):
 	repayment_schedule = frappe.new_doc("Loan Repayment Schedule")
 	repayment_schedule.loan_product = doc.loan_product
-	repayment_schedule.repayment_frequency = "Monthly"
+	repayment_schedule.repayment_frequency = doc.get("repayment_frequency") or "Monthly"
 	repayment_schedule.repayment_method = "Repay Over Number of Periods"
-	repayment_schedule.repayment_periods = doc.repayment_periods
+	repayment_schedule.repayment_periods = loan_instalments(doc)
 	repayment_schedule.rate_of_interest = doc.rate_of_interest
 	repayment_schedule.posting_date = getdate()
 	repayment_schedule.repayment_start_date = getdate()
